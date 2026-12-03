@@ -1,0 +1,242 @@
+---
+const options = [
+  { title: 'Presupuesto a medida', text: 'Cuéntanos qué necesitas y valoramos el trabajo según sus medidas, materiales y características.', href: 'tel:+34675731867', action: 'Llamar para consultar un presupuesto' },
+  { title: 'Diseño personalizado', text: 'Busca inspiración en nuestros trabajos de rejas, puertas y barandas de hierro.', href: '#galeria', action: 'Explorar la galería' },
+  { title: 'Materiales y acabados', text: 'Cada encargo es diferente. Elegimos las soluciones de hierro y chapa según el uso y el espacio.', href: '#estructuras', action: 'Conocer las estructuras y cubiertas' },
+  { title: 'De la idea al montaje', text: 'Hablamos contigo sobre las medidas, la fabricación y el montaje que requiere tu proyecto.', href: '#proceso', action: 'Descubrir el proceso de trabajo' }
+];
+const steps = [
+  { n: '1', title: 'Consulta y presupuesto', text: 'Cuéntanos tu idea, dónde se realizará el trabajo y qué necesitas. Valoramos las medidas y las opciones disponibles.' },
+  { n: '2', title: 'Fabricación a medida', text: 'Preparamos y trabajamos el hierro según las características acordadas para tu puerta, reja, cubierta o estructura.' },
+  { n: '3', title: 'Montaje y entrega', text: 'Coordinamos la entrega y, cuando el encargo lo requiere, el montaje en su ubicación.' }
+];
+---
+<section class="project-process" id="presupuesto" aria-labelledby="project-process-heading">
+  <div class="process-inner">
+    <div class="options-block">
+      <h2 id="project-process-heading">Tu proyecto, a tu medida</h2>
+      <div class="option-grid">
+        {options.map((option, i) => (
+          <a class:list={['option-card', { 'option-dark': i % 2 === 1 }]} href={option.href} aria-label={option.action}>
+            <h3>{option.title}</h3>
+            <p>{option.text}</p>
+            <span class="option-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="steps-block" id="proceso" aria-labelledby="steps-heading">
+      <h2 id="steps-heading">Tres pasos para tu próximo trabajo de hierro</h2>
+      <ol class="steps-grid">
+        {steps.map(step => (
+          <li class="step-item">
+            <div class="step-head">
+              <span class="step-number" aria-hidden="true">
+                <svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                  <path d="M6 22V6h16M50 6h16v16M66 50v16H50M22 66H6V50"/>
+                </svg>
+                <span>{step.n}</span>
+              </span>
+              <h3>{step.title}</h3>
+            </div>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+<style>
+  .project-process{
+    background:#fff;
+    color:#18221d;
+    padding:clamp(35px,5vh,58px) clamp(22px,3.1vw,54px);
+    scroll-margin-top:82px;
+  }
+  .process-inner{width:100%;max-width:1530px;margin-inline:auto;min-width:0}
+  .options-block>h2,.steps-block>h2{
+    margin:0;
+    font-weight:650;
+    font-size:clamp(29px,2.85vw,45px);
+    line-height:1.13;
+    letter-spacing:-.048em;
+  }
+  .options-block>h2{text-align:center}
+  .option-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:clamp(11px,1.3vw,20px);
+    margin-top:clamp(21px,3.5vh,35px);
+  }
+  .option-card{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    min-height:clamp(190px,29vh,275px);
+    padding:clamp(18px,1.8vw,28px);
+    border-radius:clamp(15px,1.7vw,23px);
+    text-decoration:none;
+    color:#202924;
+    background:#f2f3f2;
+    border:1px solid #e9ebe9;
+    transition:background-color .45s ease,box-shadow .45s ease;
+  }
+  .option-card.option-dark{
+    background:linear-gradient(145deg,#303733,#212724);
+    border-color:#2b332d;
+    color:#fff;
+  }
+  .option-card h3{
+    margin:0 0 clamp(10px,1.5vh,17px);
+    font-size:clamp(16px,1.28vw,20px);
+    font-weight:700;
+    line-height:1.28;
+    letter-spacing:-.025em;
+  }
+  .option-card p{
+    margin:0;
+    font-size:clamp(13px,1.02vw,15px);
+    font-weight:480;
+    line-height:1.55;
+    color:#4c5650;
+    overflow-wrap:break-word;
+  }
+  .option-dark p{color:#d9dfdb}
+  .option-arrow{
+    width:34px;
+    height:34px;
+    display:grid;
+    place-items:center;
+    align-self:flex-end;
+    margin-top:auto;
+    border-radius:50%;
+    background:#202924;
+    color:#fff;
+    flex:none;
+  }
+  .option-card p{padding-bottom:14px}
+  .option-dark .option-arrow{background:#fff;color:#202924}
+  .option-arrow svg{
+    width:17px;
+    height:17px;
+    transition:transform .48s cubic-bezier(.22,1,.36,1);
+  }
+  .option-card:focus-visible{
+    outline:3px solid #587362;
+    outline-offset:3px;
+  }
+  .option-card:focus-visible .option-arrow svg{transform:translate(1.5px,-1.5px)}
+  .steps-block{
+    margin-top:clamp(32px,5.8vh,64px);
+    scroll-margin-top:94px;
+  }
+  .steps-block>h2{font-size:clamp(27px,2.6vw,41px)}
+  .steps-grid{
+    list-style:none;
+    padding:0;
+    margin:clamp(22px,3.7vh,38px) 0 0;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(24px,4.2vw,68px);
+  }
+  .step-item{min-width:0}
+  .step-head{
+    display:flex;
+    align-items:center;
+    gap:clamp(14px,1.7vw,26px);
+    margin-bottom:clamp(13px,2vh,20px);
+  }
+  .step-number{
+    position:relative;
+    display:grid;
+    place-items:center;
+    flex:none;
+    width:clamp(51px,5vw,76px);
+    aspect-ratio:1;
+    color:#dce1dd;
+  }
+  .step-number svg{position:absolute;inset:0;width:100%;height:100%}
+  .step-number span{
+    color:#748479;
+    font-size:clamp(29px,3.4vw,47px);
+    font-weight:500;
+    line-height:1;
+    letter-spacing:-.06em;
+  }
+  .step-head h3{
+    margin:0;
+    max-width:210px;
+    color:#26302a;
+    font-weight:700;
+    font-size:clamp(15px,1.27vw,20px);
+    line-height:1.32;
+    letter-spacing:-.02em;
+  }
+  .step-item>p{
+    max-width:410px;
+    margin:0;
+    color:#535e56;
+    font-size:clamp(13px,1.05vw,15px);
+    line-height:1.6;
+  }
+  @media(hover:hover) and (pointer:fine){
+    .option-card:hover{background:#eaeeeb;box-shadow:0 4px 15px #172a1910}
+    .option-card.option-dark:hover{background:#303a34}
+    .option-card:hover .option-arrow svg{transform:translate(1.5px,-1.5px)}
+  }
+  @media(min-width:960px) and (min-height:650px){
+    .project-process{
+      min-height:100svh;
+      display:flex;
+      align-items:center;
+      padding-top:clamp(86px,11vh,106px);
+      padding-bottom:clamp(24px,4vh,42px);
+    }
+    .option-card{min-height:clamp(190px,29vh,255px)}
+    .options-block>h2{font-size:clamp(30px,min(2.85vw,5.5vh),45px)}
+    .steps-block>h2{font-size:clamp(27px,min(2.6vw,5vh),41px)}
+  }
+  @media(min-width:960px) and (max-height:740px){
+    .option-card{padding:clamp(16px,1.6vw,22px)}
+    .option-grid{margin-top:20px}
+    .steps-block{margin-top:30px}
+    .steps-grid{margin-top:20px}
+    .step-head{margin-bottom:12px}
+  }
+  @media(max-width:959px){
+    .option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .option-card{min-height:180px}
+    .steps-grid{gap:20px}
+  }
+  @media(max-width:740px){
+    .project-process{padding:34px 18px 40px;scroll-margin-top:70px}
+    .options-block>h2{text-align:left;font-size:clamp(30px,7vw,40px)}
+    .option-grid{margin-top:22px;gap:12px}
+    .option-card{padding:17px;min-height:180px;border-radius:17px}
+    .option-card h3{font-size:17px}
+    .option-card p{font-size:14px}
+    .option-arrow{width:32px;height:32px}
+    .steps-block{margin-top:36px;scroll-margin-top:82px}
+    .steps-block>h2{font-size:clamp(27px,6.6vw,36px)}
+    .steps-grid{grid-template-columns:1fr;gap:0;margin-top:22px}
+    .step-item{padding:17px 0;border-bottom:1px solid #e7ebe7}
+    .step-item:first-child{padding-top:0}
+    .step-item:last-child{border-bottom:0;padding-bottom:0}
+    .step-head{gap:17px;margin-bottom:10px}
+    .step-head h3{font-size:17px;max-width:none}
+    .step-number{width:51px}
+    .step-item>p{font-size:14px;max-width:none}
+  }
+  @media(max-width:480px){
+    .option-grid{grid-template-columns:1fr;gap:10px}
+    .option-card{min-height:0;padding:17px 17px 14px}
+    .option-card h3{margin-bottom:8px}
+    .option-card p{padding-bottom:9px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .option-card,.option-arrow svg{transition:none}
+    .option-card:hover .option-arrow svg,.option-card:focus-visible .option-arrow svg{transform:none}
+  }
+</style>
