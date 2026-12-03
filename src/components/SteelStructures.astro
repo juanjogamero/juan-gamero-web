@@ -1,0 +1,191 @@
+---
+import structure from '../assets/steel-frame.svg?url';
+import roof from '../assets/steel-roof.svg?url';
+import frame from '../assets/steel-post.svg?url';
+import detail from '../assets/steel-joint.svg?url';
+
+const cards = [
+  { title: 'Estructuras a medida', text: 'Fabricamos entramados de hierro adaptados al espacio y a las necesidades de cada encargo.', image: frame },
+  { title: 'Tejados de chapa', text: 'Cubiertas metálicas para patios, porches, cocheras y otras zonas exteriores.', image: roof },
+  { title: 'Soluciones para fincas y naves', text: 'Trabajos de hierro para usos agrícolas, viviendas y espacios de trabajo.', image: detail }
+];
+---
+<section id="estructuras" class="steel-section" aria-labelledby="steel-heading">
+  <div class="steel-inner">
+    <div class="steel-main">
+      <div class="steel-intro">
+        <h2 id="steel-heading">Estructuras y cubiertas<br class="desktop-break" /> de hierro a medida</h2>
+        <p>Fabricamos estructuras metálicas y tejados de chapa adaptados a cada proyecto. Trabajamos para viviendas, patios, fincas y naves en Casariche y los pueblos cercanos.</p>
+      </div>
+      <figure class="steel-figure">
+        <img src={structure} alt="Ilustración conceptual de una estructura metálica con cubierta a dos aguas" width="810" height="435" loading="lazy" decoding="async" />
+        <figcaption>Ilustración orientativa de una estructura metálica.</figcaption>
+      </figure>
+    </div>
+    <div class="steel-cards">
+      {cards.map(card => (
+        <article class="steel-card">
+          <div class="steel-thumbnail">
+            <img src={card.image} alt="" width="128" height="128" loading="lazy" decoding="async" />
+          </div>
+          <div class="steel-copy">
+            <h3>{card.title}</h3>
+            <p>{card.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .steel-section{
+    background:#fff;
+    color:#18221d;
+    padding:clamp(35px,5.6vh,60px) clamp(22px,3.1vw,54px);
+    scroll-margin-top:82px;
+  }
+  .steel-inner{
+    display:grid;
+    grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);
+    gap:clamp(24px,4.8vw,82px);
+    align-items:center;
+    width:100%;
+    max-width:1530px;
+    margin-inline:auto;
+  }
+  .steel-main{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    min-width:0;
+    gap:clamp(16px,2.5vh,30px);
+  }
+  .steel-intro{padding-inline:clamp(0px,2.4vw,36px);}
+  .steel-intro h2{
+    margin:0;
+    font-size:clamp(31px,3.05vw,49px);
+    line-height:1.13;
+    letter-spacing:-.05em;
+    font-weight:650;
+  }
+  .steel-intro p{
+    max-width:580px;
+    margin:clamp(12px,1.7vh,19px) 0 0;
+    color:#4b554f;
+    font-size:clamp(13px,1.1vw,16px);
+    line-height:1.58;
+    font-weight:500;
+  }
+  .steel-figure{
+    margin:0;
+    min-width:0;
+    width:100%;
+  }
+  .steel-figure img{
+    display:block;
+    width:100%;
+    height:auto;
+    max-height:clamp(245px,44vh,445px);
+    object-fit:contain;
+    object-position:center bottom;
+  }
+  .steel-figure figcaption{
+    color:#6c746f;
+    font-size:10px;
+    line-height:1.4;
+    text-align:center;
+    margin-top:5px;
+  }
+  .steel-cards{
+    display:grid;
+    gap:clamp(12px,1.5vh,18px);
+    min-width:0;
+  }
+  .steel-card{
+    display:grid;
+    grid-template-columns:clamp(84px,8.2vw,126px) minmax(0,1fr);
+    align-items:center;
+    min-height:clamp(112px,16vh,148px);
+    gap:clamp(12px,1.25vw,22px);
+    padding:6px clamp(13px,1.35vw,22px) 6px 6px;
+    background:#252c29;
+    color:white;
+    border-radius:clamp(16px,1.6vw,23px);
+    overflow:hidden;
+    transition:background-color .45s ease, box-shadow .45s ease;
+  }
+  .steel-thumbnail{
+    align-self:stretch;
+    min-width:0;
+    background:linear-gradient(145deg,#fff,#e7e9e7);
+    border-radius:clamp(12px,1.2vw,17px);
+    overflow:hidden;
+    display:grid;
+    place-items:center;
+  }
+  .steel-thumbnail img{
+    display:block;
+    width:100%;
+    height:100%;
+    max-height:136px;
+    object-fit:cover;
+    transition:transform .65s cubic-bezier(.4,0,.2,1);
+  }
+  .steel-copy h3{
+    margin:0 0 7px;
+    font-size:clamp(15px,1.3vw,20px);
+    font-weight:650;
+    line-height:1.22;
+    letter-spacing:-.025em;
+  }
+  .steel-copy p{
+    margin:0;
+    font-size:clamp(12px,1.05vw,15px);
+    line-height:1.48;
+    font-weight:450;
+    color:#d5dbd7;
+  }
+  @media(hover:hover) and (pointer:fine){
+    .steel-card:hover{background:#303a34;box-shadow:0 4px 14px #25372a0d}
+    .steel-card:hover .steel-thumbnail img{transform:scale(1.025)}
+  }
+  @media(min-width:960px) and (min-height:650px){
+    .steel-section{
+      min-height:100svh;
+      display:flex;
+      align-items:center;
+      padding-top:clamp(83px,11vh,106px);
+      padding-bottom:clamp(26px,4.5vh,48px);
+    }
+    .steel-inner{align-items:center}
+  }
+  @media(min-width:960px) and (max-height:760px){
+    .steel-intro h2{font-size:clamp(29px,min(3vw,5.6vh),43px)}
+    .steel-card{min-height:clamp(104px,17vh,130px)}
+    .steel-thumbnail img{max-height:119px}
+    .steel-figure img{max-height:38vh}
+  }
+  @media(max-width:959px){
+    .steel-inner{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:22px}
+    .steel-card{grid-template-columns:76px minmax(0,1fr);padding:5px 13px 5px 5px;min-height:112px;gap:12px}
+    .steel-intro{padding:0}
+    .desktop-break{display:none}
+  }
+  @media(max-width:740px){
+    .steel-section{padding:34px 18px 42px;scroll-margin-top:70px}
+    .steel-inner{grid-template-columns:1fr;gap:22px}
+    .steel-main{gap:16px}
+    .steel-intro h2{font-size:clamp(30px,7.6vw,42px)}
+    .steel-intro p{font-size:15px;line-height:1.6}
+    .steel-figure img{max-height:270px}
+    .steel-cards{gap:11px}
+    .steel-card{grid-template-columns:clamp(78px,25vw,112px) minmax(0,1fr);min-height:110px;gap:14px;border-radius:17px}
+    .steel-copy h3{font-size:16px}
+    .steel-copy p{font-size:13px;line-height:1.5}
+    .steel-thumbnail img{max-height:118px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .steel-card,.steel-thumbnail img{transition:none}
+    .steel-card:hover .steel-thumbnail img{transform:none}
+  }
+</style>
