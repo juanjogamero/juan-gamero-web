@@ -1,32 +1,53 @@
 ---
-const links = [
-  { title: 'Diseño personalizado', text: 'Explora ideas para rejas, puertas y barandas.', href: '#galeria' },
-  { title: 'Materiales y acabados', text: 'Conoce nuestras estructuras y cubiertas.', href: '#estructuras' },
-  { title: 'De la idea al montaje', text: 'Descubre cómo realizamos cada encargo.', href: '#proceso' }
+const faqs = [
+  {
+    question: '¿Qué trabajos de carpintería metálica realizáis?',
+    answer: 'Fabricamos rejas, puertas y cancelas de hierro, barandas, trabajos de forja, tejados de chapa, cubiertas y estructuras metálicas. También realizamos trabajos de soldadura y reparaciones.'
+  },
+  {
+    question: '¿Trabajáis en pueblos cercanos a Casariche?',
+    answer: 'Sí. Además de Casariche, trabajamos en localidades cercanas como Herrera, Estepa, Pedrera, La Roda de Andalucía, Puente Genil y Osuna. Si estás en otro pueblo, consúltanos.'
+  },
+  {
+    question: '¿Realizáis trabajos de hierro a medida?',
+    answer: 'Sí. Adaptamos cada encargo a las medidas, el uso y las características del espacio. Podemos valorar contigo el diseño, los materiales y los acabados.'
+  },
+  {
+    question: '¿Cuánto cuesta un trabajo de carpintería metálica?',
+    answer: 'El precio depende de las medidas, los materiales, el diseño y las necesidades de montaje. Contacta con nosotros para valorar tu proyecto y preparar un presupuesto personalizado.'
+  },
+  {
+    question: '¿También realizáis el montaje y las reparaciones?',
+    answer: 'Realizamos trabajos de soldadura y reparación de elementos metálicos. Cuando el encargo lo requiere, coordinamos también el montaje en su ubicación.'
+  },
+  {
+    question: '¿Cómo puedo pedir un presupuesto?',
+    answer: 'Llámanos y cuéntanos qué necesitas, en qué localidad se realizará el trabajo y, si las tienes, las medidas aproximadas. Las fotografías del espacio o del elemento que quieres fabricar o reparar también pueden ayudarnos a valorar el encargo.'
+  }
 ];
 ---
-<section class="project-contact" id="presupuesto" aria-labelledby="contact-heading">
-  <div class="contact-panel">
+<section class="project-contact" id="presupuesto" aria-labelledby="faq-heading">
+  <div class="contact-panel" id="preguntas-frecuentes">
     <div class="contact-main">
-      <p class="contact-kicker"><span aria-hidden="true"></span> HABLEMOS DE TU PROYECTO</p>
-      <h2 id="contact-heading">Tu proyecto,<br class="contact-break" /> a tu medida.</h2>
-      <p>¿Necesitas un trabajo de hierro en Casariche o alrededores? Cuéntanos tu idea y valoramos las medidas, los materiales y el presupuesto.</p>
+      <p class="contact-kicker"><span aria-hidden="true"></span> RESOLVEMOS TUS DUDAS</p>
+      <h2 id="faq-heading">Preguntas<br class="contact-break" /> frecuentes.</h2>
+      <p>Todo lo que necesitas saber antes de encargar un trabajo de hierro en Casariche y alrededores. Si tienes alguna otra duda, habla directamente con nosotros.</p>
       <a class="contact-button" href="tel:+34675731867">
         <span>Pedir presupuesto</span>
         <span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
       </a>
     </div>
-    <nav class="contact-links" aria-label="Información para preparar tu proyecto">
-      {links.map(link=>(
-        <a class="contact-link" href={link.href}>
-          <div>
-            <h3>{link.title}</h3>
-            <p>{link.text}</p>
-          </div>
-          <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-        </a>
+    <div class="faq-list">
+      {faqs.map(faq=>(
+        <details class="faq-item" name="home-faq">
+          <summary class="faq-question">
+            <span>{faq.question}</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 12h12"/><path class="vertical-line" d="M12 6v12"/></svg></span>
+          </summary>
+          <div class="faq-answer"><p>{faq.answer}</p></div>
+        </details>
       ))}
-    </nav>
+    </div>
   </div>
 </section>
 <style>
@@ -36,13 +57,14 @@ const links = [
   }
   .contact-panel{
     max-width:var(--content-max);width:100%;margin-inline:auto;
-    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);
-    gap:clamp(30px,5vw,78px);align-items:center;
+    display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);
+    gap:clamp(30px,5vw,78px);align-items:start;
     padding:clamp(30px,4vw,65px);
     background:#252e29;color:#fff;
     border-radius:var(--section-card-radius);
+    scroll-margin-top:94px;
   }
-  .contact-main{min-width:0}
+  .contact-main{min-width:0;align-self:start;padding-top:clamp(8px,2vh,20px)}
   .contact-kicker{
     display:flex;align-items:center;gap:10px;margin:0 0 14px;
     color:#d5ded7;font-size:11px;line-height:1.3;font-weight:750;letter-spacing:.025em;
@@ -64,44 +86,64 @@ const links = [
     font-size:14px;font-weight:750;line-height:1.2;
     transition:background-color .4s ease;
   }
-  .button-icon,.link-icon{display:grid;place-items:center;flex:none;border-radius:50%}
+  .button-icon,.faq-icon{display:grid;place-items:center;flex:none;border-radius:50%}
   .button-icon{width:30px;height:30px;background:#e9ede9;color:#26302a}
-  .button-icon svg,.link-icon svg{width:17px;height:17px;transition:transform .48s cubic-bezier(.22,1,.36,1)}
-  .contact-links{display:grid;min-width:0;border-top:1px solid #ffffff30}
-  .contact-link{
+  .button-icon svg{width:17px;height:17px;transition:transform .48s cubic-bezier(.22,1,.36,1)}
+  .faq-list{min-width:0;border-top:1px solid #ffffff30}
+  .faq-item{min-width:0;border-bottom:1px solid #ffffff30}
+  .faq-question{
     display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:clamp(15px,2.3vh,24px) 0;
-    border-bottom:1px solid #ffffff30;
-    text-decoration:none;color:#fff;min-width:0;
+    padding:clamp(13px,1.8vh,19px) 0;
+    min-height:58px;
+    cursor:pointer;list-style:none;color:#fff;
+    font-size:clamp(16px,1.25vw,20px);line-height:1.35;
+    font-weight:650;letter-spacing:-.025em;
+    -webkit-tap-highlight-color:transparent;
   }
-  .contact-link>div{min-width:0}
-  .contact-link h3{
-    margin:0 0 5px;font-size:clamp(17px,1.3vw,21px);line-height:1.2;
-    font-weight:650;letter-spacing:-.03em;color:#fff;
-  }
-  .contact-link p{margin:0;color:#d4ded6;font-size:var(--section-card-copy);line-height:1.5}
-  .link-icon{
+  .faq-question::-webkit-details-marker{display:none}
+  .faq-question::marker{content:''}
+  .faq-question>span:first-child{min-width:0;overflow-wrap:break-word}
+  .faq-icon{
     width:34px;height:34px;border:1px solid #ffffff55;color:#fff;
-    transition:background-color .4s ease,border-color .4s ease;
+    transition:background-color .4s ease,border-color .4s ease,color .4s ease;
   }
-  .contact-button:focus-visible,.contact-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  .faq-icon svg{width:17px;height:17px}
+  .vertical-line{transition:opacity .28s ease}
+  .faq-item[open] .vertical-line{opacity:0}
+  .faq-item[open] .faq-icon{background:#e9ede9;color:#26302a;border-color:#e9ede9}
+  .faq-answer{
+    padding:0 44px 18px 0;
+    color:#d4ded6;font-size:var(--section-card-copy);line-height:1.65;
+  }
+  .faq-answer p{margin:0;max-width:650px}
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+    .faq-item{interpolate-size:allow-keywords}
+    .faq-item::details-content{
+      block-size:0;overflow:clip;opacity:0;
+      transition:block-size .38s cubic-bezier(.4,0,.2,1),opacity .3s ease,content-visibility .38s allow-discrete;
+    }
+    .faq-item[open]::details-content{block-size:auto;opacity:1}
+  }
+  .contact-button:focus-visible,.faq-question:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+  .contact-button:focus-visible{border-radius:999px}
   @media(hover:hover) and (pointer:fine){
     .contact-button:hover{background:#edf1ed}
-    .contact-link:hover .link-icon{background:#ffffff18;border-color:#fff9}
-    .contact-button:hover svg,.contact-link:hover svg{transform:translate(1.5px,-1.5px)}
+    .faq-item:not([open]) .faq-question:hover .faq-icon{background:#ffffff18;border-color:#fff9}
+    .contact-button:hover svg{transform:translate(1.5px,-1.5px)}
   }
   @media(max-width:740px){
     .project-contact{padding:24px var(--content-gutter) 32px;scroll-margin-top:82px}
-    .contact-panel{grid-template-columns:1fr;gap:27px;padding:24px 20px}
+    .contact-panel{grid-template-columns:1fr;gap:25px;padding:24px 20px;scroll-margin-top:82px}
+    .contact-main{padding:0}
     .contact-break{display:none}
     .contact-main>p:not(.contact-kicker){margin:14px 0 20px}
     .contact-button{min-height:48px;justify-content:space-between}
-    .contact-link h3{font-size:18px}
-    .contact-link p{font-size:14px}
-    .contact-link{min-height:64px}
+    .faq-question{font-size:16px;min-height:64px;gap:12px;padding:14px 0}
+    .faq-icon{width:32px;height:32px}
+    .faq-answer{font-size:14px;padding-right:0;padding-bottom:16px}
   }
   @media(prefers-reduced-motion:reduce){
-    .contact-button,.link-icon,.button-icon svg,.link-icon svg{transition:none}
-    .contact-button:hover svg,.contact-link:hover svg{transform:none}
+    .contact-button,.faq-icon,.button-icon svg,.vertical-line,.faq-item::details-content{transition:none!important}
+    .contact-button:hover svg{transform:none}
   }
 </style>
