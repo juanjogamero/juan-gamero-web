@@ -239,4 +239,56 @@ const steps = [
     .option-card,.option-arrow svg{transition:none}
     .option-card:hover .option-arrow svg,.option-card:focus-visible .option-arrow svg{transform:none}
   }
+  /* Mismos márgenes, tipografía y ritmo que Nuestro oficio. */
+  .project-process{
+    display:block;
+    min-height:0;
+    height:auto;
+    padding:var(--section-space) var(--content-gutter);
+  }
+  .process-inner{max-width:var(--content-max)}
+  .options-block>h2,.steps-block>h2{
+    font-family:inherit;
+    font-size:var(--section-heading);
+    font-weight:var(--section-heading-weight);
+    line-height:var(--section-heading-leading);
+    letter-spacing:var(--section-heading-tracking);
+    color:#151d18;
+  }
+  .option-grid{gap:var(--section-card-gap);margin-top:clamp(18px,3vh,28px)}
+  .option-card{
+    border-radius:var(--section-card-radius);
+    min-height:clamp(190px,29vh,255px);
+    padding:clamp(17px,1.5vw,23px);
+  }
+  .option-card h3,.step-head h3{
+    font-family:inherit;
+    font-size:var(--section-card-heading);
+    font-weight:650;
+    line-height:1.15;
+    letter-spacing:-.04em;
+  }
+  .option-card h3{margin-bottom:10px;text-wrap:balance}
+  .option-card p,.step-item>p{
+    font-size:var(--section-card-copy);
+    font-weight:460;
+    line-height:1.5;
+  }
+  .steps-block{margin-top:clamp(28px,5vh,48px)}
+  .steps-grid{margin-top:clamp(18px,3vh,28px);gap:clamp(20px,3vw,44px)}
+  .step-number{width:clamp(48px,4.2vw,64px)}
+  .step-number span{font-size:clamp(29px,2.8vw,42px)}
+  .step-head{margin-bottom:12px}
+  @media(max-width:740px){
+    .options-block>h2{text-align:left}
+    .option-card{min-height:0;padding:17px}
+    .option-card h3,.step-head h3{font-size:19px}
+    .steps-grid{gap:0}
+    .step-number{width:51px}
+    .step-item>p{font-size:15px}
+  }
+  @media(max-width:480px){
+    .option-grid{grid-template-columns:1fr}
+    .option-card{padding:18px}
+  }
 </style>
