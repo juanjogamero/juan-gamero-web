@@ -1,0 +1,107 @@
+---
+const links = [
+  { title: 'Diseño personalizado', text: 'Explora ideas para rejas, puertas y barandas.', href: '#galeria' },
+  { title: 'Materiales y acabados', text: 'Conoce nuestras estructuras y cubiertas.', href: '#estructuras' },
+  { title: 'De la idea al montaje', text: 'Descubre cómo realizamos cada encargo.', href: '#proceso' }
+];
+---
+<section class="project-contact" id="presupuesto" aria-labelledby="contact-heading">
+  <div class="contact-panel">
+    <div class="contact-main">
+      <p class="contact-kicker"><span aria-hidden="true"></span> HABLEMOS DE TU PROYECTO</p>
+      <h2 id="contact-heading">Tu proyecto,<br class="contact-break" /> a tu medida.</h2>
+      <p>¿Necesitas un trabajo de hierro en Casariche o alrededores? Cuéntanos tu idea y valoramos las medidas, los materiales y el presupuesto.</p>
+      <a class="contact-button" href="tel:+34675731867">
+        <span>Pedir presupuesto</span>
+        <span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+      </a>
+    </div>
+    <nav class="contact-links" aria-label="Información para preparar tu proyecto">
+      {links.map(link=>(
+        <a class="contact-link" href={link.href}>
+          <div>
+            <h3>{link.title}</h3>
+            <p>{link.text}</p>
+          </div>
+          <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</section>
+<style>
+  .project-contact{
+    padding:var(--section-space) var(--content-gutter) clamp(36px,6vh,68px);
+    background:#fff;scroll-margin-top:94px;
+  }
+  .contact-panel{
+    max-width:var(--content-max);width:100%;margin-inline:auto;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);
+    gap:clamp(30px,5vw,78px);align-items:center;
+    padding:clamp(30px,4vw,65px);
+    background:#252e29;color:#fff;
+    border-radius:var(--section-card-radius);
+  }
+  .contact-main{min-width:0}
+  .contact-kicker{
+    display:flex;align-items:center;gap:10px;margin:0 0 14px;
+    color:#d5ded7;font-size:11px;line-height:1.3;font-weight:750;letter-spacing:.025em;
+  }
+  .contact-kicker>span{width:10px;height:10px;background:#95aa9a;border-radius:50%;flex:none}
+  .contact-main h2{
+    margin:0;font-family:inherit;color:#fff;
+    font-size:var(--section-heading);font-weight:var(--section-heading-weight);
+    letter-spacing:var(--section-heading-tracking);line-height:var(--section-heading-leading);
+  }
+  .contact-main>p:not(.contact-kicker){
+    color:#e0e6e1;max-width:510px;margin:16px 0 24px;
+    font-size:var(--section-body);line-height:1.55;font-weight:460;
+  }
+  .contact-button{
+    display:inline-flex;align-items:center;gap:15px;
+    background:#fff;color:#26302a;text-decoration:none;
+    padding:7px 8px 7px 17px;border-radius:999px;min-height:44px;
+    font-size:14px;font-weight:750;line-height:1.2;
+    transition:background-color .4s ease;
+  }
+  .button-icon,.link-icon{display:grid;place-items:center;flex:none;border-radius:50%}
+  .button-icon{width:30px;height:30px;background:#e9ede9;color:#26302a}
+  .button-icon svg,.link-icon svg{width:17px;height:17px;transition:transform .48s cubic-bezier(.22,1,.36,1)}
+  .contact-links{display:grid;min-width:0;border-top:1px solid #ffffff30}
+  .contact-link{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:clamp(15px,2.3vh,24px) 0;
+    border-bottom:1px solid #ffffff30;
+    text-decoration:none;color:#fff;min-width:0;
+  }
+  .contact-link>div{min-width:0}
+  .contact-link h3{
+    margin:0 0 5px;font-size:clamp(17px,1.3vw,21px);line-height:1.2;
+    font-weight:650;letter-spacing:-.03em;color:#fff;
+  }
+  .contact-link p{margin:0;color:#d4ded6;font-size:var(--section-card-copy);line-height:1.5}
+  .link-icon{
+    width:34px;height:34px;border:1px solid #ffffff55;color:#fff;
+    transition:background-color .4s ease,border-color .4s ease;
+  }
+  .contact-button:focus-visible,.contact-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  @media(hover:hover) and (pointer:fine){
+    .contact-button:hover{background:#edf1ed}
+    .contact-link:hover .link-icon{background:#ffffff18;border-color:#fff9}
+    .contact-button:hover svg,.contact-link:hover svg{transform:translate(1.5px,-1.5px)}
+  }
+  @media(max-width:740px){
+    .project-contact{padding:24px var(--content-gutter) 32px;scroll-margin-top:82px}
+    .contact-panel{grid-template-columns:1fr;gap:27px;padding:24px 20px}
+    .contact-break{display:none}
+    .contact-main>p:not(.contact-kicker){margin:14px 0 20px}
+    .contact-button{min-height:48px;justify-content:space-between}
+    .contact-link h3{font-size:18px}
+    .contact-link p{font-size:14px}
+    .contact-link{min-height:64px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .contact-button,.link-icon,.button-icon svg,.link-icon svg{transition:none}
+    .contact-button:hover svg,.contact-link:hover svg{transform:none}
+  }
+</style>
