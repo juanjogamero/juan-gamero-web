@@ -34,26 +34,26 @@ const images = {
         <a class="portfolio-photo portfolio-roof" href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Ver trabajos reales de cubiertas y estructuras en el Instagram del taller">
           <img src={images.roof.src} alt={images.roof.alt} width="850" height="1050" loading="lazy" decoding="async"/>
           <span class="photo-label">{images.roof.label}</span>
-          <span class="photo-arrow" aria-hidden="true">↗</span>
+          <span class="photo-arrow" aria-hidden="true"><span class="arrow-glyph">↗</span></span>
         </a>
       </div>
       <div class="portfolio-col portfolio-col-center">
         <a class="portfolio-photo portfolio-grille" href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Ver trabajos reales de rejas y forja en el Instagram del taller">
           <img src={images.grille.src} alt={images.grille.alt} width="850" height="740" loading="lazy" decoding="async"/>
           <span class="photo-label">{images.grille.label}</span>
-          <span class="photo-arrow" aria-hidden="true">↗</span>
+          <span class="photo-arrow" aria-hidden="true"><span class="arrow-glyph">↗</span></span>
         </a>
         <a class="portfolio-photo portfolio-railing" href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Ver trabajos reales de barandas en el Instagram del taller">
           <img src={images.railing.src} alt={images.railing.alt} width="850" height="640" loading="lazy" decoding="async"/>
           <span class="photo-label">{images.railing.label}</span>
-          <span class="photo-arrow" aria-hidden="true">↗</span>
+          <span class="photo-arrow" aria-hidden="true"><span class="arrow-glyph">↗</span></span>
         </a>
       </div>
       <div class="portfolio-col portfolio-col-right">
         <a class="portfolio-photo portfolio-gate" href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Ver trabajos reales de puertas y cancelas en el Instagram del taller">
           <img src={images.gate.src} alt={images.gate.alt} width="850" height="1140" loading="lazy" decoding="async"/>
           <span class="photo-label">{images.gate.label}</span>
-          <span class="photo-arrow" aria-hidden="true">↗</span>
+          <span class="photo-arrow" aria-hidden="true"><span class="arrow-glyph">↗</span></span>
         </a>
         <a class="portfolio-more" href={instagram} target="_blank" rel="noopener noreferrer">
           <span>Ver más trabajos</span>
@@ -115,14 +115,29 @@ const images = {
     font-weight:760;letter-spacing:-.02em;line-height:1.2;text-shadow:0 2px 8px #0007;
     transition:transform .35s cubic-bezier(.2,.8,.2,1);
   }
+  /* La flecha circular siempre indica que la fotografía es un enlace.
+     Al pasar el ratón solo avanza un par de píxeles, sin giros ni saltos. */
   .photo-arrow{
     position:absolute;z-index:1;left:18px;bottom:17px;width:34px;height:34px;
     display:grid;place-items:center;border-radius:50%;background:white;color:#233028;
-    font-size:19px;opacity:0;transform:translateY(9px) rotate(-20deg);
-    transition:opacity .3s,transform .38s cubic-bezier(.2,.8,.2,1);
+    font-size:19px;opacity:.94;
+    box-shadow:0 2px 8px rgba(0,0,0,.10);
+    transition:background-color .42s ease,box-shadow .42s ease,opacity .42s ease;
+  }
+  .arrow-glyph{
+    display:block;
+    line-height:1;
+    transition:transform .48s cubic-bezier(.22,1,.36,1);
   }
   .portfolio-photo:is(:hover,:focus-visible) .photo-label{transform:translateY(-3px)}
-  .portfolio-photo:is(:hover,:focus-visible) .photo-arrow{opacity:1;transform:translateY(0) rotate(0)}
+  .portfolio-photo:is(:hover,:focus-visible) .photo-arrow{
+    background:#f4f6f3;
+    opacity:1;
+    box-shadow:0 3px 11px rgba(0,0,0,.13);
+  }
+  .portfolio-photo:is(:hover,:focus-visible) .arrow-glyph{
+    transform:translate(2px,-2px);
+  }
   .portfolio-more{
     min-height:56px;flex:none;
     display:flex;align-items:center;justify-content:center;gap:12px;
@@ -216,7 +231,8 @@ const images = {
     .photo-arrow{left:10px;bottom:10px;width:27px;height:27px;font-size:16px}
   }
   @media(prefers-reduced-motion:reduce){
-    .portfolio-photo img,.photo-label,.photo-arrow,.portfolio-more,.portfolio-more span{transition:none!important}
+    .portfolio-photo img,.photo-label,.photo-arrow,.arrow-glyph,.portfolio-more,.portfolio-more span{transition:none!important}
+    .portfolio-photo:is(:hover,:focus-visible) .arrow-glyph{transform:none!important}
     .portfolio-photo:is(:hover,:focus-visible) img,
     .portfolio-photo:is(:hover,:focus-visible) .photo-label,.portfolio-more:hover{transform:none!important}
   }
