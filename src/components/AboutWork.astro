@@ -350,8 +350,49 @@ const workCards = [
     }
     .photo-caption{flex:0 0 auto;margin:7px 0 0;font-size:9px;line-height:1.3;}
   }
+  /*
+   * Galería interactiva inspirada en la referencia: las cuatro tarjetas
+   * comparten una fila y la que se señala gana anchura suavemente.
+   * Solo aplica con ratón/trackpad y donde existe una fila de 4 tarjetas.
+   * En móvil/tablet táctil se conserva el diseño legible sin expansión.
+   */
+  @media (min-width:1101px) and (hover:hover) and (pointer:fine),
+         (min-width:960px) and (min-height:650px) and (hover:hover) and (pointer:fine) {
+    .work-cards{
+      display:flex;
+      align-items:stretch;
+    }
+    .work-card{
+      flex:1 1 0;
+      min-width:0;
+      transition:
+        flex-grow .68s cubic-bezier(.22,1,.36,1),
+        box-shadow .48s ease;
+      will-change:flex-grow;
+    }
+    .work-card:hover{
+      flex-grow:1.9;
+      box-shadow:0 16px 38px rgba(13,25,17,.15);
+    }
+    .work-card .card-copy p{
+      transition:opacity .32s ease,transform .45s cubic-bezier(.22,1,.36,1);
+    }
+    .work-cards:hover .work-card:not(:hover) .card-copy p{
+      opacity:.72;
+    }
+    .work-card:hover .card-copy p{
+      opacity:1;
+      transform:translateY(-2px);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .work-photo, .card-icon, .work-shade { transition: none; }
-    .work-card:hover .work-photo, .work-card:hover .card-icon { transform: none; }
+    .work-photo, .card-icon, .work-shade, .work-card, .card-copy p {
+      transition: none !important;
+    }
+    .work-card:hover { flex-grow: 1; box-shadow: 0 2px 4px rgba(0,0,0,.045); }
+    .work-cards:hover .work-card:not(:hover) .card-copy p { opacity: 1; }
+    .work-card:hover .work-photo, .work-card:hover .card-icon, .work-card:hover .card-copy p {
+      transform: none;
+    }
   }
 </style>
