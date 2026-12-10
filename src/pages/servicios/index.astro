@@ -34,16 +34,16 @@ const schema = {
           <p class="kicker"><span></span> NUESTRO OFICIO · CASARICHE</p>
           <h1 id="services-title">El hierro, hecho<br class="desktop-break" /> a tu medida.</h1>
           <p>Carpintería metálica en Casariche y alrededores. Fabricamos rejas, puertas, barandas, cubiertas y estructuras. También hacemos soldadura, arreglos y piezas especiales, por pequeño que sea el encargo.</p>
-          <div class="actions"><a class="pill primary" href="#catalogo">Explorar servicios <span aria-hidden="true">↓</span></a><a class="pill outline" href={'tel:'+phone}>Pedir presupuesto <span aria-hidden="true">↗</span></a></div>
+          <div class="actions"><a class="pill primary" href="#catalogo">Explorar servicios <span aria-hidden="true">↓</span></a><a class="pill outline" href={home+"contacto/"}>Pedir presupuesto <span aria-hidden="true">↗</span></a></div>
         </div>
         <div class="hero-visual">
           <img src="https://images.pexels.com/photos/15016479/pexels-photo-15016479.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Imagen ilustrativa de un trabajo de soldadura en metal" width="1000" height="950" fetchpriority="high" decoding="async" />
           <div class="visual-caption"><span>Hierro · Forja · Soldadura</span><small>Imagen ilustrativa</small></div>
         </div>
       </div>
-      <div class="quick-nav" aria-label="Categorías de servicios">
+      <nav class="quick-nav" id="categorias" aria-label="Categorías de servicios">
         {groups.map((group,i)=><a href={'#'+group.id}><span class="quick-num">0{i+1}</span><span>{group.title}</span><span class="quick-arrow" aria-hidden="true">↗</span></a>)}
-      </div>
+      </nav>
     </section>
     <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
       <div class="catalog-intro"><div><p class="kicker"><span></span> QUÉ HACEMOS</p><h2 id="catalog-title">Un taller, muchas<br class="desktop-break" /> soluciones.</h2></div><p>Desde una reja para una ventana hasta una estructura para una nave. Encuentra el trabajo que buscas por tipo de encargo y consulta directamente con Juan Gamero.</p></div>
@@ -58,12 +58,13 @@ const schema = {
                 <p>{service.desc}</p>
                 <ul>{service.uses.map(use=><li>{use}</li>)}</ul>
                 <div class="service-actions">
-                  <a class="service-link" href={'tel:'+phone} aria-label={'Consultar presupuesto de '+service.title}>Consultar <span aria-hidden="true">↗</span></a>
+                  <a class="service-link" href={home+"contacto/"} aria-label={'Consultar presupuesto de '+service.title}>Consultar <span aria-hidden="true">↗</span></a>
                   {service.post && <a class="example-link" href={home+"galeria/#"+service.post}>Ver trabajo real ↗</a>}
                 </div>
               </article>
             ))}
           </div>
+          <a class="category-return" href="#categorias">Volver a categorías <span aria-hidden="true">↑</span></a>
         </section>
       ))}
     </section>
@@ -78,7 +79,7 @@ const schema = {
       <div><p class="kicker"><span></span> CERCA DE TI</p><h2 id="area-title">Desde Casariche,<br/> para toda la zona.</h2><p>Atendemos encargos de carpintería metálica para viviendas, fincas, naves y negocios en localidades cercanas. Si estás en otro municipio, consulta la disponibilidad para tu proyecto.</p></div>
       <div class="town-list">{towns.map(town=><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{town}</span>)}</div>
     </section>
-    <section class="service-faq" aria-labelledby="service-faq-title"><div class="faq-panel"><div><p class="kicker"><span></span> ANTES DE EMPEZAR</p><h2 id="service-faq-title">¿Tienes dudas?</h2><p>Cuéntanos qué necesitas y lo vemos contigo. Presupuestos sin compromiso.</p><a class="pill primary" href={'tel:'+phone}>Pedir presupuesto <span aria-hidden="true">↗</span></a></div><div class="questions">
+    <section class="service-faq" aria-labelledby="service-faq-title"><div class="faq-panel"><div><p class="kicker"><span></span> ANTES DE EMPEZAR</p><h2 id="service-faq-title">¿Tienes dudas?</h2><p>Cuéntanos qué necesitas y lo vemos contigo. Presupuestos sin compromiso.</p><a class="pill primary" href={home+"contacto/"}>Pedir presupuesto <span aria-hidden="true">↗</span></a></div><div class="questions">
       <details name="services-faq"><summary>¿También hacéis arreglos pequeños?<span aria-hidden="true">+</span></summary><p>Sí, podemos valorar pequeños arreglos, trabajos de soldadura y piezas de hierro a medida. Indícanos qué elemento necesitas reparar o fabricar.</p></details>
       <details name="services-faq"><summary>¿Podéis cerrar una nave que ya tiene estructura?<span aria-hidden="true">+</span></summary><p>Sí, realizamos cerramientos laterales y frontales de chapa en estructuras existentes. Es necesario valorar el estado de la estructura, las dimensiones y los accesos.</p></details>
       <details name="services-faq"><summary>¿Qué información necesito para pedir presupuesto?<span aria-hidden="true">+</span></summary><p>Indícanos la localidad, el tipo de trabajo y, si las tienes, las medidas aproximadas. Una fotografía del espacio o de la pieza también ayuda a valorar el encargo.</p></details>
@@ -161,4 +162,21 @@ const schema = {
   @media(max-width:740px){.services-page{padding-top:82px}.service-hero{padding-top:22px}.hero-layout,.catalog-intro,.real-work,.service-area,.faq-panel{grid-template-columns:1fr;gap:22px}.hero-visual{height:clamp(230px,65vw,350px)}.hero-copy>p:not(.kicker){font-size:15px;margin:17px 0 20px}.desktop-break{display:none}h1{font-size:clamp(39px,10vw,59px)}.crumb{margin-bottom:20px}.quick-nav{gap:9px;margin-top:14px}.quick-nav a{font-size:12px;padding:11px 9px;min-height:60px;gap:7px}.quick-num{font-size:13px}.catalog-intro{gap:6px;margin-bottom:24px}.catalog-intro>p{margin-top:0}.service-card{padding:18px}.service-card h3{font-size:21px}.service-card p,.service-card ul{font-size:14px}.group-heading{gap:12px}.group-heading h2{font-size:25px}.real-photos{height:240px}.faq-panel{padding:23px 20px}.town-list span{font-size:13px;padding:12px 9px}.service-group,.service-card{scroll-margin-top:88px}}
   @media(max-width:540px){.service-grid{grid-template-columns:1fr}.actions .pill{flex:1 1 auto}.service-card{padding:19px}.real-photos{height:200px}.visual-caption{font-size:12px;left:14px;right:14px;bottom:14px}}
   @media(prefers-reduced-motion:reduce){.pill span,.quick-arrow,.service-card,.service-link span,.questions summary span{transition:none!important}.pill:hover span,.quick-nav a:hover .quick-arrow,.service-link:hover span{transform:none}}
+  .category-return{display:none}
+  .quick-nav{scroll-margin-top:94px}
+  @media(max-width:740px){
+    .services-page{padding-top:var(--mobile-header-height)}
+    .service-hero{display:flex;flex-direction:column}
+    .hero-layout{display:contents}.hero-copy{order:0}.quick-nav{order:1;margin:20px 0 14px;scroll-margin-top:var(--mobile-anchor-offset)}.hero-visual{order:2;height:clamp(180px,50vw,280px)}
+    .hero-copy>p:not(.kicker){font-size:16px}
+    .quick-nav a{min-height:62px;font-size:13px;padding:12px 9px}
+    .actions .pill{min-height:48px;font-size:14px}
+    .service-card p,.service-card ul,.questions details p{font-size:15px;line-height:1.6}
+    .service-actions a{min-height:44px;font-size:14px}
+    .category-return{display:flex;align-items:center;gap:9px;min-height:44px;justify-content:flex-end;color:#52675a;font-size:14px;font-weight:700;text-decoration:none;margin-top:8px}
+    .category-return span{font-size:17px}
+    .service-group,.service-card,.catalog,.service-area{scroll-margin-top:var(--mobile-anchor-offset)}
+    .real-copy>p:not(.kicker),.service-area p:not(.kicker){font-size:16px}
+  }
+  @media(max-width:390px){.quick-nav a{font-size:12px}.actions .pill{flex:1 1 100%}}
 </style>

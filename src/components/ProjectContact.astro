@@ -1,4 +1,5 @@
 ---
+const contact = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'contacto/';
 const faqs = [
   {
     question: '¿Qué trabajos de carpintería metálica realizáis?',
@@ -32,7 +33,7 @@ const faqs = [
       <p class="contact-kicker"><span aria-hidden="true"></span> RESOLVEMOS TUS DUDAS</p>
       <h2 id="faq-heading">Preguntas<br class="contact-break" /> frecuentes.</h2>
       <p>Todo lo que necesitas saber antes de encargar un trabajo de hierro en Casariche y alrededores. Si tienes alguna otra duda, habla directamente con nosotros.</p>
-      <a class="contact-button" href="tel:+34675731867">
+      <a class="contact-button" href={contact}>
         <span>Pedir presupuesto</span>
         <span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
       </a>
@@ -146,4 +147,5 @@ const faqs = [
     .contact-button,.faq-icon,.button-icon svg,.vertical-line,.faq-item::details-content{transition:none!important}
     .contact-button:hover svg{transform:none}
   }
+  @media(max-width:740px){.contact-button{width:100%;font-size:15px}.faq-answer{font-size:15px}.contact-main>p:not(.contact-kicker){font-size:16px}}
 </style>

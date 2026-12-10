@@ -382,4 +382,18 @@ const workCards = [
   /* Retícula común: conservamos la composición y el hover existentes. */
   .about-work{padding-inline:var(--content-gutter)}
   .about-inner{max-width:var(--content-max)}
+  @media(max-width:740px){
+    .about-work{padding:var(--section-space) var(--content-gutter);min-height:0;height:auto}
+    .section-intro{grid-template-columns:1fr;gap:12px}
+    .wide-only{display:none}
+    .intro-description{font-size:16px;line-height:1.6;margin:0}
+    .work-cards{margin-top:22px;gap:12px}
+    .work-card{height:clamp(235px,64vw,300px);min-height:0}
+    .card-content{padding:19px;gap:12px}
+    .card-icon{width:44px;height:44px;border-radius:10px}
+    .card-copy h3{font-size:23px;line-height:1.16}
+    .card-copy p{font-size:15px;line-height:1.45}
+    .photo-caption{font-size:11px;line-height:1.5}
+  }
+  @media(max-width:350px){.work-card{height:265px}.card-content{padding:16px}.card-copy h3{font-size:21px}}
 </style>

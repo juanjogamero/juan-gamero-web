@@ -22,6 +22,7 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
     </section>
     <section class="project-gallery" aria-labelledby="works-title">
       <div class="gallery-heading"><h2 id="works-title">Nuestros trabajos</h2><p data-result-count role="status">{projects.length} publicaciones</p></div>
+      <div class="mobile-filter"><label for="gallery-category">Tipo de trabajo</label><select id="gallery-category" data-category-select>{categories.map(c=><option value={c.id}>{c.label}{c.id==='todos'?' ('+projects.length+')':' ('+projects.filter(p=>p.category===c.id).length+')'}</option>)}</select></div>
       <div class="filters" aria-label="Filtrar por tipo de trabajo">
         {categories.map(c=><button type="button" class:list={['filter',{'active':c.id==='todos'}]} data-filter={c.id} aria-pressed={c.id==='todos'?'true':'false'}>{c.label}</button>)}
       </div>
@@ -48,7 +49,7 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
       <div class="empty-state" data-empty hidden><h3>Próximamente, más trabajos en esta categoría.</h3><p>Mientras tanto, consulta los servicios del taller o explora las publicaciones en Instagram.</p><a class="pill" href={home+'servicios/'}>Ver servicios <span aria-hidden="true">↗</span></a></div>
       <div class="gallery-more"><p>Esta es una primera selección. Descubre más trabajos en nuestro perfil.</p><a class="pill outline" href={profile} target="_blank" rel="noopener noreferrer">Ver Instagram <span aria-hidden="true">↗</span></a></div>
     </section>
-    <section class="gallery-cta" aria-labelledby="cta-title"><div class="cta-panel"><div><p class="kicker"><span></span> TU PRÓXIMO PROYECTO</p><h2 id="cta-title">¿Tienes algo en mente?</h2><p>Enséñanos un trabajo que te guste o cuéntanos qué necesitas fabricar o reparar. Valoramos tu encargo en Casariche y alrededores.</p></div><a class="pill light" href={'tel:'+phone}>Pedir presupuesto <span aria-hidden="true">↗</span></a></div></section>
+    <section class="gallery-cta" aria-labelledby="cta-title"><div class="cta-panel"><div><p class="kicker"><span></span> TU PRÓXIMO PROYECTO</p><h2 id="cta-title">¿Tienes algo en mente?</h2><p>Enséñanos un trabajo que te guste o cuéntanos qué necesitas fabricar o reparar. Valoramos tu encargo en Casariche y alrededores.</p></div><a class="pill light" href={home+"contacto/"}>Pedir presupuesto <span aria-hidden="true">↗</span></a></div></section>
   </main>
   <FooterInteractive />
 </BaseLayout>
@@ -56,9 +57,11 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
   const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
   const cards = [...document.querySelectorAll<HTMLElement>('[data-project]')];
   const counter = document.querySelector<HTMLElement>('[data-result-count]');
+  const categorySelect=document.querySelector<HTMLSelectElement>('[data-category-select]');
   const empty = document.querySelector<HTMLElement>('[data-empty]');
   function select(category:string) {
     let count=0;
+    if(categorySelect)categorySelect.value=category;
     for(const button of filters){
       const active=button.dataset.filter===category;
       button.classList.toggle('active',active);
@@ -73,6 +76,7 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
     if(empty)empty.hidden=count!==0;
   }
   for(const button of filters)button.addEventListener('click',()=>select(button.dataset.filter||'todos'));
+  categorySelect?.addEventListener('change',()=>select(categorySelect.value));
 </script>
 <style>
   .gallery-page{padding-top:82px;background:#fff;color:#18221d}
@@ -124,4 +128,21 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
   @media(max-width:1100px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:740px){.intro-grid{grid-template-columns:1fr;gap:15px}.gallery-intro{padding-top:22px}h1{font-size:clamp(43px,11vw,65px)}.intro-copy p{font-size:15px}.gallery-heading h2{font-size:31px}.filters{gap:7px}.filter{font-size:12px;min-height:40px;padding:9px 13px}.source-note{font-size:12px}.gallery-grid{grid-template-columns:1fr;gap:16px}.project-media{aspect-ratio:1/1.26;max-height:650px}.project-info{padding:18px}.project-info h3{font-size:22px}.project-description{font-size:14px}.gallery-more,.cta-panel{align-items:flex-start;flex-direction:column}.cta-panel{padding:24px 20px}.cta-panel .pill{min-height:48px}}
   @media(prefers-reduced-motion:reduce){.pill span,.project-link span,.filter{transition:none!important}.pill:hover span,.project-link:hover span{transform:none}}
+  .mobile-filter{display:none}
+  @media(max-width:740px){
+    .gallery-page{padding-top:var(--mobile-header-height)}
+    .intro-copy p{font-size:16px;line-height:1.6}
+    .filters{display:none}
+    .mobile-filter{display:grid;gap:7px;margin-bottom:13px}
+    .mobile-filter label{font-size:13px;font-weight:750;color:#35473b}
+    .mobile-filter select{width:100%;min-height:48px;border:1px solid #b7c3ba;background:#f3f5f2;color:#26332b;border-radius:12px;padding:10px 12px;font-family:inherit;font-weight:650;font-size:16px}
+    .mobile-filter select:focus-visible{outline:2px solid #526c60;outline-offset:2px}
+    .gallery-heading p{font-size:12px}
+    .project-card{scroll-margin-top:var(--mobile-anchor-offset)}
+    .project-description{font-size:15px;line-height:1.55}
+    .project-actions a{min-height:44px;font-size:14px}
+    .project-media:has(iframe){aspect-ratio:1/1.4;min-height:390px;max-height:650px}
+    .cta-panel .pill{width:100%}
+  }
+  @media(max-width:350px){.gallery-heading h2{font-size:27px}.project-actions{justify-content:flex-start;gap:4px 14px}}
 </style>

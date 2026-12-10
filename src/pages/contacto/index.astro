@@ -95,4 +95,15 @@ const schema={'@context':'https://schema.org','@type':'ContactPage',name:'Contac
   @media(max-width:900px){.contact-layout,.request-section,.contact-area{grid-template-columns:1fr;gap:24px}.desktop-break{display:none}.channel{min-height:130px}.contact-intro>p:not(.kicker):not(.location){margin:17px 0}.contact-section{padding-bottom:32px}}
   @media(max-width:740px){h1{font-size:clamp(40px,10.5vw,60px)}.contact-section{padding-top:22px}.crumb{margin-bottom:23px}.channel{padding:18px 14px;min-height:132px;gap:12px}.channel-icon{width:43px;border-radius:12px}.channel-arrow{width:31px;height:31px;font-size:18px}.channel-copy h2{font-size:24px}.channel-copy p{font-size:14px}.request-list h3{font-size:19px}.request-list li{grid-template-columns:42px 1fr;gap:11px}.town-list li{font-size:13px;padding:12px 9px}}
   @media(prefers-reduced-motion:reduce){.channel,.channel-arrow{transition:none!important}.channel:hover .channel-arrow{transform:none}}
+  @media(max-width:740px){
+    .contact-page{padding-top:var(--mobile-header-height)}
+    .contact-section{padding-top:18px;padding-bottom:24px}
+    .crumb{margin-bottom:18px}
+    .contact-layout{gap:20px}
+    .contact-intro>p:not(.kicker):not(.location){font-size:16px;line-height:1.5;margin:15px 0}
+    .channel{min-height:118px}
+    .channel-copy p{font-size:15px;line-height:1.45}
+    .request-list p{font-size:15px}.request-intro>p:not(.kicker),.contact-area>div>p:not(.kicker){font-size:16px}
+  }
+  @media(max-width:350px){.channel{padding:15px 12px;gap:9px}.channel-icon{width:36px}.channel-arrow{width:26px;height:26px}.channel-copy h2{font-size:22px}.channel-copy p{font-size:14px}.town-list{grid-template-columns:1fr}}
 </style>

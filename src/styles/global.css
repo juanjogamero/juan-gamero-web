@@ -122,3 +122,15 @@ html {
     --section-card-radius:17px;
   }
 }
+
+/* Navegación móvil persistente. El pie fijo no tapa el contenido ni las áreas seguras de iOS. */
+:root{--mobile-header-height:64px;--mobile-tabbar-height:calc(63px + env(safe-area-inset-bottom,0px));--mobile-anchor-offset:78px}
+@media(max-width:740px){
+  :root{--content-gutter:clamp(14px,4.6vw,22px);--section-body:16px;--section-card-copy:15px}
+  body{padding-bottom:var(--mobile-tabbar-height)}
+  main{min-width:0}
+  main [id]:not(#inicio){scroll-margin-top:var(--mobile-anchor-offset)}
+  button,a,summary{-webkit-tap-highlight-color:transparent}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:3px}
+  img,svg,iframe{max-width:100%}
+}

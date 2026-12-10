@@ -1,5 +1,8 @@
 ---
 const phone = '+34675731867';
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const contact = home+'contacto/';
+const servicesUrl = home+'servicios/';
 const gallery = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'galeria/';
 const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
 const services = [
@@ -28,7 +31,7 @@ const services = [
     <h1 id="hero-title">Carpintería metálica. <span>Hierro hecho para durar.</span></h1>
     <p>Rejas, puertas, barandas y cubiertas de hierro a medida.<br class="desktop-break" /> En Casariche y pueblos cercanos.</p>
     <div class="hero-actions">
-      <a class="action action-primary" href={"tel:" + phone}><span class="action-label">Pedir presupuesto</span><span class="action-icon" aria-hidden="true">↗</span></a>
+      <a class="action action-primary" href={contact}><span class="action-label">Pedir presupuesto</span><span class="action-icon" aria-hidden="true">↗</span></a>
       <a class="action action-secondary" href={gallery}><span class="action-label">Ver trabajos</span><span class="action-icon action-icon-outline" aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -36,9 +39,9 @@ const services = [
   <div class="hero-bottom">
     <p class="bottom-intro">De una reja para casa a una cubierta para tu nave. Trabajos de hierro, forja y soldadura adaptados a lo que necesitas.</p>
     <div class="hero-services" aria-label="Especialidades de carpintería metálica">
-      <div><strong>Rejas</strong><span>Protección y diseño</span></div>
-      <div><strong>Puertas</strong><span>Accesos a medida</span></div>
-      <div><strong>Tejados</strong><span>Chapa y cubiertas</span></div>
+      <a href={servicesUrl+'#rejas'}><strong>Rejas</strong><span>Protección y diseño</span></a>
+      <a href={servicesUrl+'#puertas'}><strong>Puertas</strong><span>Accesos a medida</span></a>
+      <a href={servicesUrl+'#tejados'}><strong>Tejados</strong><span>Chapa y cubiertas</span></a>
     </div>
   </div>
 </section>
@@ -439,4 +442,22 @@ const services = [
     .dialog-contact:is(:hover,:focus-visible) .dialog-label,
     .dialog-contact:is(:hover,:focus-visible) .dialog-icon{transform:none!important}
   }
+  .hero-services a{min-width:0;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit}
+  .hero-services a:focus-visible{outline:2px solid white;outline-offset:4px;border-radius:4px}
+  @media(max-width:740px){
+    .home-hero{--inset:var(--content-gutter);min-height:calc(100svh - var(--mobile-tabbar-height));height:auto;padding-top:var(--mobile-header-height);display:flex;justify-content:space-between}
+    .hero-content{margin:clamp(25px,6vh,60px) var(--inset) 28px;flex:0 0 auto;max-width:none}
+    .hero-content h1{font-size:clamp(34px,9vw,49px);line-height:1.09}
+    .hero-content p{font-size:16px;line-height:1.55;max-width:480px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+    .hero-actions .action{min-height:48px;font-size:14px;justify-content:space-between;flex:1 1 auto;padding:7px 9px 7px 15px}
+    .hero-bottom{margin:0 var(--inset) 25px;padding-top:15px;gap:15px}
+    .bottom-intro{font-size:14px;line-height:1.5}
+    .hero-services{gap:9px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .hero-services a{padding:10px 0;min-height:48px}
+    .hero-services strong{font-size:clamp(19px,5.5vw,29px)}
+    .hero-services span{font-size:11px;line-height:1.4}
+    .hero-photo img{object-position:58% center}
+  }
+  @media(max-width:390px){.hero-actions .action{flex:1 1 100%}.hero-content{margin-top:24px;margin-bottom:23px}.hero-bottom{margin-bottom:20px}}
 </style>
