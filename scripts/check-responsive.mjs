@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 
 const base = 'http://127.0.0.1:4321/juan-gamero-web/';
-const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/'];
+const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/', 'servicios/puertas-de-hierro/'];
 const executablePath = ['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].find(existsSync);
 const browser = await chromium.launch({headless:true,...(executablePath?{executablePath}:{}),args:['--no-sandbox']});
 let checked=0;
@@ -76,6 +76,13 @@ try {
       await page.waitForURL('**/#tipos');
       await page.locator('.questions summary').first().click();
       assert.equal(await page.locator('.questions details[open]').count(),1);
+      await page.locator('.related-links').getByRole('link',{name:'Puertas y cancelas'}).click();
+      await page.waitForURL(base+'servicios/puertas-de-hierro/');
+      assert.match(await page.locator('h1').innerText(),/Puertas y cancelas de hierro/);
+      assert.equal(await nav.locator('[aria-current="page"]').innerText(),'Servicios');
+      assert.ok(await page.locator('.pill.wa').evaluateAll(els=>els.every(el=>getComputedStyle(el).color==='rgb(255, 255, 255)')));
+      await page.locator('.quick-nav a').first().click();
+      await page.waitForURL('**/#tipos');
       await nav.getByRole('link',{name:'Galería',exact:true}).click();
       await page.waitForURL(base+'galeria/');
       await page.locator('[data-category-select]').selectOption('rejas');
