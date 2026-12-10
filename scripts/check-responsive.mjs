@@ -31,6 +31,8 @@ try {
         assert.ok(await whatsapp.isVisible());
         assert.ok(!(await page.locator('.header-contact').isVisible()));
         assert.match(await whatsapp.getAttribute('href'),/^https:\/\/wa\.me\/34675731867/);
+        assert.equal(await whatsapp.locator('img.whatsapp-brand-icon').getAttribute('src'),'/juan-gamero-web/icons/whatsapp.svg');
+        assert.equal(await whatsapp.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(37, 211, 102)');
         await menu.click();
         assert.equal(await menu.getAttribute('aria-expanded'),'true');
         assert.ok(await dropdown.isVisible());
@@ -50,6 +52,13 @@ try {
       const nav=page.locator('.mobile-tabbar');
       await nav.getByRole('link',{name:'Servicios',exact:true}).click();
       await page.waitForURL(base+'servicios/');
+      assert.equal(await page.locator('.service-card').count(),13);
+      assert.equal(await page.locator('.service-card[open]').count(),0);
+      await page.locator('[data-service-select]').selectOption('soldadura');
+      await page.waitForURL('**/#soldadura');
+      assert.ok(await page.locator('#soldadura').evaluate(el=>el.open));
+      await page.locator('#soldadura summary').click();
+      assert.equal(await page.locator('.service-card[open]').count(),0);
       await page.locator('.quick-nav a').first().click();
       await page.waitForURL('**/#vivienda');
       const target=await page.locator('#vivienda').boundingBox();assert.ok(target&&target.y>=62);

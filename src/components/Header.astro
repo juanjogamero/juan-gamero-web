@@ -34,7 +34,7 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
 
     <div class="header-actions">
       <a class="header-contact" href={contactUrl} aria-label="Pedir presupuesto por teléfono o WhatsApp"><span class="contact-label">Pedir presupuesto</span><span class="contact-label-short">Presupuesto</span><span class="contact-icon" aria-hidden="true">↗</span></a>
-      <a class="header-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.8 7.5L3 20.5l1.3-4.6a8.6 8.6 0 1 1 16.2-4.3Z"/><path d="M8.2 7.5c-1.1.4-1.5 1.6-.7 3.2 1.1 2.2 3.1 4 5.5 4.8 1.4.5 2.5-.1 2.7-1.2l.1-.7-2.7-1.2-.8 1a7 7 0 0 1-3.4-3l.7-.9-1.1-2.1z"/></svg></a>
+      <a class="header-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"><img class="whatsapp-brand-icon" src={home+"icons/whatsapp.svg"} alt="" width="24" height="24" aria-hidden="true" /></a>
       <button class="header-menu-button" id="header-menu-button" type="button" aria-expanded="false" aria-controls="header-mobile-nav" aria-label="Abrir menú">
         <span></span><span></span><span></span>
       </button>
@@ -48,7 +48,7 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
     <a href={contactUrl} aria-current={isContact ? "page" : undefined}>Contacto</a>
     <div class="menu-contact">
       <a class="menu-budget" href={contactUrl}>Pedir presupuesto <span aria-hidden="true">↗</span></a>
-      <a class="menu-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.8 7.5L3 20.5l1.3-4.6a8.6 8.6 0 1 1 16.2-4.3Z"/><path d="M8.2 7.5c-1.1.4-1.5 1.6-.7 3.2 1.1 2.2 3.1 4 5.5 4.8 1.4.5 2.5-.1 2.7-1.2l.1-.7-2.7-1.2-.8 1a7 7 0 0 1-3.4-3l.7-.9-1.1-2.1z"/></svg><span>WhatsApp</span></a>
+      <a class="menu-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer"><img class="whatsapp-brand-icon" src={home+"icons/whatsapp.svg"} alt="" width="24" height="24" aria-hidden="true" /><span>WhatsApp</span></a>
     </div>
   </nav>
 </header>
@@ -432,12 +432,12 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
   .header-mobile-nav .menu-contact a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 12px;border:0;border-radius:999px;font-size:13px;font-weight:750;line-height:1.35;text-align:center}
   .header-mobile-nav .menu-budget{background:#26332b;color:#fff}
   .header-mobile-nav .menu-whatsapp{background:#25D366;color:#123d25}
-  .menu-whatsapp svg{width:21px;height:21px;flex:none}
+  .menu-whatsapp .whatsapp-brand-icon{width:23px;height:23px;flex:none}
   @media(max-width:900px){
     .header-contact,.header-contact .contact-label-short{display:none!important}
     .header-actions{gap:9px}
-    .header-whatsapp{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#25D366;color:#123d25;text-decoration:none}
-    .header-whatsapp svg{width:24px;height:24px}
+    .header-whatsapp{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#25D366;color:#fff;text-decoration:none}
+    .header-whatsapp .whatsapp-brand-icon{width:26px;height:26px}
     .header-menu-button{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #cbd4cc;background:#fff;color:#26332b;gap:5px}
     .header-menu-button:hover{transform:none}
     .header-menu-button[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
@@ -455,4 +455,5 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
   }
   @media(max-width:350px){.menu-contact{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){.header-menu-button span{transition:none!important}}
+  @media(hover:hover) and (pointer:fine){.header-whatsapp:hover,.header-mobile-nav .menu-whatsapp:hover{background:#20bd5a}}
 </style>

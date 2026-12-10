@@ -99,7 +99,7 @@ const nav = [
           <div class="footer-contact">
             <h3>Contacto</h3>
             <a href={'tel:'+phone}>675 731 867</a>
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="footer-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer"><span class="footer-whatsapp-mark"><img class="whatsapp-brand-icon" src={home+"icons/whatsapp.svg"} alt="" width="24" height="24" aria-hidden="true" /></span> WhatsApp <span aria-hidden="true">↗</span></a>
             <p>Casariche, Sevilla</p>
           </div>
         </div>
@@ -237,4 +237,8 @@ const nav = [
     .footer-bottom p{order:0;max-width:260px;line-height:1.55}
     .back-top{justify-content:center}
   }
+  .footer-contact .footer-whatsapp{display:inline-flex;align-items:center;gap:7px}
+  .footer-whatsapp-mark{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;background:#25D366}
+  .footer-whatsapp-mark .whatsapp-brand-icon{width:19px;height:19px;display:block}
+  @media(max-width:740px){.footer-contact .footer-whatsapp{background:#25D366;color:#123d25;border-color:#25D366}.footer-whatsapp-mark{width:24px;height:24px}.footer-whatsapp-mark .whatsapp-brand-icon{width:21px;height:21px}}
 </style>
