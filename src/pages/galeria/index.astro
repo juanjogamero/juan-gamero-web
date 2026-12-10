@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import FooterInteractive from '../../components/FooterInteractive.astro';
+import { projects, categories } from '../../data/projects';
+const home=import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const profile='https://www.instagram.com/carpinteriametalica.juangamero/';
+const phone='+34675731867';
+const label=(category:string)=>categories.find(c=>c.id===category)?.label || category;
+const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Galería de trabajos de Carpintería Metálica Juan Gamero',description:'Rejas, puertas, cubiertas, cerramientos y estructuras metálicas realizados por el taller de Casariche.',mainEntity:{'@type':'ItemList',itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork',name:p.title,description:p.description,url:profile+'p/'+p.code+'/'}}))}};
+---
+<BaseLayout title="Galería de trabajos de carpintería metálica en Casariche | Juan Gamero" description="Descubre trabajos reales de Juan Gamero: rejas, puertas de hierro, tejados de chapa, porches, cerramientos de naves y estructuras metálicas en Casariche y alrededores.">
+  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(schema)} /></Fragment>
+  <Header />
+  <main class="gallery-page" id="inicio">
+    <section class="gallery-intro" aria-labelledby="gallery-title">
+      <nav class="crumb" aria-label="Ruta de navegación"><a href={home}>Inicio</a><span aria-hidden="true">/</span><span>Galería</span></nav>
+      <div class="intro-grid">
+        <div><p class="kicker"><span></span> TRABAJOS REALES · CASARICHE</p><h1 id="gallery-title">El hierro toma forma.</h1></div>
+        <div class="intro-copy"><p>Descubre algunos de los trabajos de Carpintería Metálica Juan Gamero. Rejas, puertas, cubiertas, estructuras y soluciones de hierro para viviendas, patios, fincas y naves.</p><a class="pill" href={home+'servicios/'}>Conocer todos los servicios <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+    <section class="project-gallery" aria-labelledby="works-title">
+      <div class="gallery-heading"><h2 id="works-title">Nuestros trabajos</h2><p data-result-count role="status">{projects.length} publicaciones</p></div>
+      <div class="filters" aria-label="Filtrar por tipo de trabajo">
+        {categories.map(c=><button type="button" class:list={['filter',{'active':c.id==='todos'}]} data-filter={c.id} aria-pressed={c.id==='todos'?'true':'false'}>{c.label}</button>)}
+      </div>
+      <p class="source-note">Selección de publicaciones del Instagram del taller. Puedes recorrer las fotos de cada publicación o abrirla para verla completa. El contenido incrustado depende de Instagram.</p>
+      <div class="gallery-grid" data-gallery-grid>
+        {projects.map((p,i)=>(
+          <article class="project-card" id={p.code} data-project data-category={p.category}>
+            <div class="project-media">
+              {p.image ? <img src={home+p.image} alt={p.title} loading="lazy" decoding="async"/> :
+              <iframe src={'https://www.instagram.com/p/'+p.code+'/embed/'} title={'Publicación de Instagram: '+p.title} loading="lazy" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>}
+            </div>
+            <div class="project-info">
+              <p class="project-tag">{label(p.category)}</p>
+              <h3>{p.title}</h3>
+              <p class="project-description">{p.description}</p>
+              <div class="project-actions">
+                <a class="project-link" href={home+'servicios/#'+p.service}>Ver servicio <span aria-hidden="true">↗</span></a>
+                <a class="original-link" href={profile+'p/'+p.code+'/'} target="_blank" rel="noopener noreferrer">Ver publicación <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="empty-state" data-empty hidden><h3>Próximamente, más trabajos en esta categoría.</h3><p>Mientras tanto, consulta los servicios del taller o explora las publicaciones en Instagram.</p><a class="pill" href={home+'servicios/'}>Ver servicios <span aria-hidden="true">↗</span></a></div>
+      <div class="gallery-more"><p>Esta es una primera selección. Descubre más trabajos en nuestro perfil.</p><a class="pill outline" href={profile} target="_blank" rel="noopener noreferrer">Ver Instagram <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="gallery-cta" aria-labelledby="cta-title"><div class="cta-panel"><div><p class="kicker"><span></span> TU PRÓXIMO PROYECTO</p><h2 id="cta-title">¿Tienes algo en mente?</h2><p>Enséñanos un trabajo que te guste o cuéntanos qué necesitas fabricar o reparar. Valoramos tu encargo en Casariche y alrededores.</p></div><a class="pill light" href={'tel:'+phone}>Pedir presupuesto <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <FooterInteractive />
+</BaseLayout>
+<script>
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-project]')];
+  const counter = document.querySelector<HTMLElement>('[data-result-count]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  function select(category:string) {
+    let count=0;
+    for(const button of filters){
+      const active=button.dataset.filter===category;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',String(active));
+    }
+    for(const card of cards){
+      const visible=category==='todos'||card.dataset.category===category;
+      card.hidden=!visible;
+      if(visible)count++;
+    }
+    if(counter)counter.textContent=count+' '+(count===1?'publicación':'publicaciones');
+    if(empty)empty.hidden=count!==0;
+  }
+  for(const button of filters)button.addEventListener('click',()=>select(button.dataset.filter||'todos'));
+</script>
+<style>
+  .gallery-page{padding-top:82px;background:#fff;color:#18221d}
+  .gallery-intro,.project-gallery,.gallery-cta{max-width:calc(var(--content-max) + 2 * var(--content-gutter));padding-inline:var(--content-gutter);margin-inline:auto}
+  .gallery-intro{padding-top:clamp(24px,4vh,42px);padding-bottom:var(--section-space)}
+  .crumb{display:flex;align-items:center;gap:8px;font-size:12px;color:#657269;margin:0 0 clamp(20px,3vh,35px)}
+  .crumb a{color:inherit;text-decoration:none}
+  .intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(25px,5vw,75px);align-items:end}
+  .kicker{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:#526c60;font-size:11px;font-weight:750;letter-spacing:.025em;line-height:1.4}
+  .kicker span{width:10px;height:10px;background:#526c60;border-radius:50%;flex:none}
+  h1{margin:0;color:#151d18;font-size:clamp(44px,6.1vw,90px);font-weight:640;line-height:1.03;letter-spacing:-.065em;max-width:800px}
+  .intro-copy p,.cta-panel p:not(.kicker){margin:0 0 17px;font-size:var(--section-body);line-height:1.6;color:#46534a;max-width:610px}
+  .pill{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:46px;padding:7px 8px 7px 17px;border-radius:999px;background:#26332b;color:#fff;text-decoration:none;font-size:14px;font-weight:750;line-height:1.2}
+  .pill span{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#ffffff1a;transition:transform .48s cubic-bezier(.22,1,.36,1)}
+  .pill.outline{border:1px solid #aeb9b1;background:#fff;color:#26332b}
+  .pill.outline span,.pill.light span{background:#e8ede8}
+  .project-gallery{padding-top:var(--section-space);padding-bottom:var(--section-space)}
+  .gallery-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid #dfe5df;padding-top:20px;margin-bottom:18px}
+  h2{margin:0;font-size:var(--section-heading);font-weight:var(--section-heading-weight);line-height:var(--section-heading-leading);letter-spacing:var(--section-heading-tracking);color:#151d18}
+  .gallery-heading p{color:#64736a;font-size:13px;margin:0;white-space:nowrap}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .filter{border:1px solid #dce3dd;background:#f6f7f5;color:#35473b;border-radius:999px;padding:10px 15px;min-height:42px;font-size:13px;font-weight:650;cursor:pointer;transition:background .3s ease,color .3s ease,border .3s ease}
+  .filter.active{background:#26332b;color:#fff;border-color:#26332b}
+  .source-note{margin:0 0 20px;font-size:12px;line-height:1.55;color:#66746a}
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--section-card-gap);align-items:stretch}
+  .project-card{min-width:0;display:flex;flex-direction:column;border:1px solid #e4e9e4;background:#f5f7f4;border-radius:var(--section-card-radius);overflow:hidden;scroll-margin-top:100px}
+  .project-card[hidden],.empty-state[hidden]{display:none}
+  .project-media{background:#edf0ec;position:relative;min-width:0;aspect-ratio:1 / 1.18;overflow:hidden}
+  .project-media iframe,.project-media img{width:100%;height:100%;border:0;display:block}
+  .project-media img{object-fit:cover}
+  .project-info{display:flex;flex-direction:column;flex:1;padding:clamp(17px,1.8vw,25px)}
+  .project-tag{margin:0 0 8px;color:#61776a;font-size:11px;font-weight:750;letter-spacing:.02em}
+  .project-info h3{margin:0 0 10px;font-size:var(--section-card-heading);font-weight:650;line-height:1.2;letter-spacing:-.04em}
+  .project-description{margin:0 0 17px;color:#4c5950;font-size:var(--section-card-copy);line-height:1.55}
+  .project-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:13px;border-top:1px solid #dfe5df}
+  .project-link,.original-link{display:inline-flex;align-items:center;gap:6px;min-height:36px;color:#293d30;font-size:13px;font-weight:700;text-decoration:none}
+  .original-link{color:#52675a;text-decoration:underline;text-underline-offset:3px}
+  .project-link span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#26332b;color:#fff;transition:transform .4s ease}
+  .empty-state{padding:30px 20px;border:1px solid #dfe5df;border-radius:var(--section-card-radius);background:#f6f7f5}
+  .empty-state h3{margin:0 0 10px;font-size:21px}
+  .empty-state p{margin:0 0 15px;font-size:14px;color:#52675a;line-height:1.5}
+  .gallery-more{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:24px;padding-top:20px;border-top:1px solid #dfe5df}
+  .gallery-more p{margin:0;font-size:var(--section-body);color:#52675a}
+  .gallery-cta{padding-top:var(--section-space);padding-bottom:var(--section-space)}
+  .cta-panel{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:clamp(25px,4vw,55px);background:#252e29;color:#fff;border-radius:var(--section-card-radius)}
+  .cta-panel h2{color:#fff}.cta-panel .kicker,.cta-panel p:not(.kicker){color:#d4ded6}.cta-panel .kicker span{background:#a6b8a9}.cta-panel p:not(.kicker){margin:14px 0 0}.pill.light{background:#fff;color:#26332b;flex:none}
+  a:focus-visible,button:focus-visible{outline:2px solid #718a78;outline-offset:3px}
+  @media(hover:hover) and (pointer:fine){.filter:not(.active):hover{background:#e8ede8}.pill:hover span,.project-link:hover span{transform:translate(1.5px,-1.5px)}}
+  @media(max-width:1100px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:740px){.intro-grid{grid-template-columns:1fr;gap:15px}.gallery-intro{padding-top:22px}h1{font-size:clamp(43px,11vw,65px)}.intro-copy p{font-size:15px}.gallery-heading h2{font-size:31px}.filters{gap:7px}.filter{font-size:12px;min-height:40px;padding:9px 13px}.source-note{font-size:12px}.gallery-grid{grid-template-columns:1fr;gap:16px}.project-media{aspect-ratio:1/1.26;max-height:650px}.project-info{padding:18px}.project-info h3{font-size:22px}.project-description{font-size:14px}.gallery-more,.cta-panel{align-items:flex-start;flex-direction:column}.cta-panel{padding:24px 20px}.cta-panel .pill{min-height:48px}}
+  @media(prefers-reduced-motion:reduce){.pill span,.project-link span,.filter{transition:none!important}.pill:hover span,.project-link:hover span{transform:none}}
+</style>

@@ -59,7 +59,7 @@ const schema = {
                 <ul>{service.uses.map(use=><li>{use}</li>)}</ul>
                 <div class="service-actions">
                   <a class="service-link" href={'tel:'+phone} aria-label={'Consultar presupuesto de '+service.title}>Consultar <span aria-hidden="true">↗</span></a>
-                  {service.post && <a class="example-link" href={profile+'p/'+service.post+'/'} target="_blank" rel="noopener noreferrer">Ver trabajo real ↗</a>}
+                  {service.post && <a class="example-link" href={home+"galeria/#"+service.post}>Ver trabajo real ↗</a>}
                 </div>
               </article>
             ))}
@@ -72,7 +72,7 @@ const schema = {
         <img src="https://images.pexels.com/photos/19962638/pexels-photo-19962638.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=850" alt="Imagen ilustrativa de reja decorativa de hierro" width="850" height="650" loading="lazy" decoding="async"/>
         <img src="https://images.pexels.com/photos/26872298/pexels-photo-26872298.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=850" alt="Imagen ilustrativa de una estructura de cubierta metálica" width="850" height="650" loading="lazy" decoding="async"/>
       </div>
-      <div class="real-copy"><p class="kicker"><span></span> DEL TALLER A TU CASA</p><h2 id="real-title">El trabajo habla<br/> por sí mismo.</h2><p>En nuestro Instagram encontrarás ejemplos publicados de rejas, puertas, cubiertas de chapa, estructuras para el campo y cerramientos. Puedes enseñarnos un diseño que te guste o contarnos qué necesitas fabricar.</p><a class="pill dark" href={profile} target="_blank" rel="noopener noreferrer">Ver trabajos en Instagram <span aria-hidden="true">↗</span></a><p class="image-note">Las fotografías de esta sección son ilustrativas; los proyectos del taller están en el perfil enlazado.</p></div>
+      <div class="real-copy"><p class="kicker"><span></span> DEL TALLER A TU CASA</p><h2 id="real-title">El trabajo habla<br/> por sí mismo.</h2><p>En nuestro Instagram encontrarás ejemplos publicados de rejas, puertas, cubiertas de chapa, estructuras para el campo y cerramientos. Puedes enseñarnos un diseño que te guste o contarnos qué necesitas fabricar.</p><a class="pill dark" href={home+"galeria/"}>Ver galería de trabajos <span aria-hidden="true">↗</span></a><p class="image-note">Las fotografías de esta sección son ilustrativas; los proyectos del taller están en el perfil enlazado.</p></div>
     </section>
     <section class="service-area" id="zona-servicio" aria-labelledby="area-title">
       <div><p class="kicker"><span></span> CERCA DE TI</p><h2 id="area-title">Desde Casariche,<br/> para toda la zona.</h2><p>Atendemos encargos de carpintería metálica para viviendas, fincas, naves y negocios en localidades cercanas. Si estás en otro municipio, consulta la disponibilidad para tu proyecto.</p></div>

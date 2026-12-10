@@ -6,7 +6,7 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const nav = [
   { title: 'Inicio', href: home + '#inicio' },
   { title: 'Servicios', href: home + 'servicios/' },
-  { title: 'Galería', href: home + '#galeria' },
+  { title: 'Galería', href: home + 'galeria/' },
   { title: 'Contacto', href: '#contacto' }
 ];
 ---
@@ -105,7 +105,7 @@ const nav = [
       <div class="footer-bottom">
         <a class="footer-mark" href={home+"#inicio"}>Juan Gamero<span>CARPINTERÍA METÁLICA</span></a>
         <p>© {new Date().getFullYear()} Carpintería Metálica Juan Gamero</p>
-        <a class="back-top" href={home+"#inicio"}>Volver arriba <span aria-hidden="true">↑</span></a>
+        <a class="back-top" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </div>

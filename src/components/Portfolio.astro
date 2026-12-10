@@ -1,4 +1,5 @@
 ---
+const gallery = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'galeria/';
 const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
 const images = {
   roof: {
@@ -31,31 +32,31 @@ const images = {
           <h2 id="portfolio-title">Trabajos de hierro<br />a medida</h2>
           <p>Rejas, puertas, barandas, tejados de chapa y estructuras metálicas para viviendas, fincas y naves de Casariche y alrededores.</p>
         </div>
-        <a class="portfolio-photo portfolio-roof" href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Ver trabajos reales de cubiertas y estructuras en el Instagram del taller">
+        <a class="portfolio-photo portfolio-roof" href={gallery} aria-label="Ver galería de trabajos de cubiertas y estructuras">
           <img src={images.roof.src} alt={images.roof.alt} width="850" height="1050" loading="lazy" decoding="async"/>
           <span class="photo-label">{images.roof.label}</span>
           <span class="photo-arrow" aria-hidden="true"><span class="arrow-glyph">↗</span></span>
         </a>
       </div>
       <div class="portfolio-col portfolio-col-center">
-        <a class="portfolio-photo portfolio-grille" href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Ver trabajos reales de rejas y forja en el Instagram del taller">
+        <a class="portfolio-photo portfolio-grille" href={gallery} aria-label="Ver galería de trabajos de rejas y forja">
           <img src={images.grille.src} alt={images.grille.alt} width="850" height="740" loading="lazy" decoding="async"/>
           <span class="photo-label">{images.grille.label}</span>
           <span class="photo-arrow" aria-hidden="true"><span class="arrow-glyph">↗</span></span>
         </a>
-        <a class="portfolio-photo portfolio-railing" href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Ver trabajos reales de barandas en el Instagram del taller">
+        <a class="portfolio-photo portfolio-railing" href={gallery} aria-label="Ver galería de trabajos de barandas">
           <img src={images.railing.src} alt={images.railing.alt} width="850" height="640" loading="lazy" decoding="async"/>
           <span class="photo-label">{images.railing.label}</span>
           <span class="photo-arrow" aria-hidden="true"><span class="arrow-glyph">↗</span></span>
         </a>
       </div>
       <div class="portfolio-col portfolio-col-right">
-        <a class="portfolio-photo portfolio-gate" href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Ver trabajos reales de puertas y cancelas en el Instagram del taller">
+        <a class="portfolio-photo portfolio-gate" href={gallery} aria-label="Ver galería de trabajos de puertas y cancelas">
           <img src={images.gate.src} alt={images.gate.alt} width="850" height="1140" loading="lazy" decoding="async"/>
           <span class="photo-label">{images.gate.label}</span>
           <span class="photo-arrow" aria-hidden="true"><span class="arrow-glyph">↗</span></span>
         </a>
-        <a class="portfolio-more" href={instagram} target="_blank" rel="noopener noreferrer">
+        <a class="portfolio-more" href={gallery}>
           <span>Ver más trabajos</span>
           <span class="portfolio-more-arrow" aria-hidden="true">↗</span>
         </a>
