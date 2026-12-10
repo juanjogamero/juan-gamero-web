@@ -1,0 +1,209 @@
+---
+const towns = ['Casariche', 'Herrera', 'Estepa', 'Pedrera', 'La Roda de Andalucía', 'Puente Genil', 'Osuna'];
+const phone = '+34675731867';
+const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
+const nav = [
+  { title: 'Inicio', href: '#inicio' },
+  { title: 'Servicios', href: '#servicios' },
+  { title: 'Galería', href: '#galeria' },
+  { title: 'Contacto', href: '#contacto' }
+];
+---
+<footer class="site-footer" id="contacto" aria-label="Pie de página">
+  <div class="footer-scene" data-footer-scene aria-hidden="true">
+    <div class="scene-inner">
+      <div class="scene-meta"><span>EL HIERRO, NUESTRO OFICIO.</span><span>CASARICHE · ANDALUCÍA</span></div>
+      <div class="scene-track" data-footer-track>
+        <span class="scene-word">JUAN GAMERO</span>
+        <div class="grinder" data-footer-grinder>
+          <svg viewBox="0 0 640 215" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <defs>
+              <linearGradient id="grip" x1="0" x2="0" y1="0" y2="1" objectBoundingBox="true">
+                <stop stop-color="#545b58"/><stop offset=".25" stop-color="#343936"/><stop offset=".65" stop-color="#161b19"/><stop offset="1" stop-color="#080c0a"/>
+              </linearGradient>
+              <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#718079"/><stop offset=".25" stop-color="#53615a"/><stop offset=".65" stop-color="#303e36"/><stop offset="1" stop-color="#1b2921"/>
+              </linearGradient>
+              <linearGradient id="aluminum" x1="0" y1="0" x2=".28" y2="1">
+                <stop stop-color="#f0f2ef"/><stop offset=".24" stop-color="#a7adaa"/><stop offset=".52" stop-color="#7c8680"/><stop offset=".72" stop-color="#c1c6c2"/><stop offset="1" stop-color="#626b66"/>
+              </linearGradient>
+              <linearGradient id="wheel" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#777b77"/><stop offset=".5" stop-color="#3a403d"/><stop offset="1" stop-color="#202623"/>
+              </linearGradient>
+              <radialGradient id="hub">
+                <stop stop-color="#f0f1ed"/><stop offset=".65" stop-color="#b3bab4"/><stop offset="1" stop-color="#666f69"/>
+              </radialGradient>
+            </defs>
+            <!-- Sombra de contacto, cable, empuñadura y carcasa. -->
+            <ellipse cx="357" cy="198" rx="240" ry="7" fill="#141c17" opacity=".09"/>
+            <path d="M92 121C58 119 43 139 8 130" stroke="#272d29" stroke-width="8" stroke-linecap="round"/>
+            <rect x="78" y="106" width="48" height="26" rx="8" fill="#171c19"/>
+            {Array.from({length:5},(_,i)=><path d={'M'+(87+i*7)+' 108v22'} stroke="#525954" stroke-width="2"/>)}
+            <path d="M111 83Q117 66 138 65L237 69Q259 71 263 89V143Q258 158 235 157L138 154Q112 152 108 135Z" fill="url(#grip)" stroke="#141a17" stroke-width="1.5"/>
+            <path d="M126 81Q163 74 220 79M126 139Q172 148 228 141" stroke="#777f78" stroke-opacity=".38" stroke-width="2"/>
+            {Array.from({length:6},(_,i)=><path d={'M'+(137+i*14)+' 94v35'} stroke="#0f1511" stroke-width="3" stroke-linecap="round" opacity=".65"/>)}
+            <path d="M235 71Q255 54 290 54H421Q448 57 460 78L466 126Q453 158 423 160H282Q252 157 237 143Z" fill="url(#body)" stroke="#303b34" stroke-width="1.5"/>
+            <path d="M260 76Q302 63 412 65L433 73" stroke="#b7c1b9" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M267 140H417" stroke="#15231a" stroke-opacity=".7" stroke-width="2"/>
+            <rect x="283" y="82" width="100" height="55" rx="11" fill="#27352d"/>
+            <rect x="287" y="86" width="92" height="47" rx="8" fill="#3b4840" stroke="#6b7970" stroke-width=".8"/>
+            {Array.from({length:6},(_,i)=><path d={'M'+(393+i*7)+' 86v41'} stroke="#1b2821" stroke-width="3.5" stroke-linecap="round"/>)}
+            <path d="M306 110h52" stroke="#a2afa5" stroke-opacity=".75" stroke-width="2"/>
+            <rect x="166" y="57" width="52" height="13" rx="5" fill="#202622"/>
+            <path d="M173 59v8m8-8v8m8-8v8m8-8v8" stroke="#707871" stroke-width="1.4"/>
+            <!-- Caja reductora, tornillos y empuñadura auxiliar. -->
+            <path d="M440 75L462 57H506Q530 60 539 83L540 131L522 152H466L447 135Z" fill="url(#aluminum)" stroke="#676f69" stroke-width="1.4"/>
+            <path d="M461 75H513L526 89v32l-11 13h-50" stroke="#eef0ec" stroke-opacity=".75" stroke-width="2"/>
+            <path d="M455 91H468M455 113H468M478 145H514" stroke="#535c56" stroke-width="2"/>
+            {[[477,77],[517,81],[476,133],[518,130]].map(([x,y])=><g><circle cx={x} cy={y} r="4.3" fill="#636d66"/><path d={'M'+(x-2)+' '+y+'h4'} stroke="#d7dcd7" stroke-width="1.3"/></g>)}
+            <path d="M474 66L454 24" stroke="#6f7a72" stroke-width="13" stroke-linecap="round"/>
+            <path d="M453 39L439 10" stroke="url(#grip)" stroke-width="26" stroke-linecap="round"/>
+            <path d="M441 15l12 24" stroke="#737b74" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+            <!-- Disco abrasivo y protector curvo. -->
+            <ellipse cx="543" cy="146" rx="64" ry="42" transform="rotate(-12 543 146)" fill="#161c18" stroke="#616862" stroke-width="2"/>
+            <ellipse cx="543" cy="141" rx="64" ry="42" transform="rotate(-12 543 141)" fill="url(#wheel)" stroke="#969d96" stroke-width="1.2"/>
+            <ellipse cx="543" cy="141" rx="56" ry="35" transform="rotate(-12 543 141)" stroke="#b0b7ad" stroke-opacity=".4" stroke-width="1.3"/>
+            <ellipse cx="543" cy="141" rx="43" ry="27" transform="rotate(-12 543 141)" stroke="#d6dbd3" stroke-opacity=".27" stroke-width="1"/>
+            <path d="M484 136Q480 99 519 91Q566 77 592 108L579 119Q554 98 521 108Q501 114 498 137Z" fill="url(#aluminum)" stroke="#747e76" stroke-width="1.4"/>
+            <ellipse cx="543" cy="141" rx="18" ry="12" transform="rotate(-12 543 141)" fill="url(#hub)" stroke="#525b54" stroke-width="1.2"/>
+            <ellipse cx="543" cy="141" rx="6" ry="4" fill="#383f3a"/>
+            <path d="M552 168Q567 164 580 154" stroke="#b6beb5" stroke-opacity=".6" stroke-width="1.2"/>
+          </svg>
+        </div>
+      </div>
+      <div class="scene-rail"><span data-footer-progress></span></div>
+    </div>
+  </div>
+  <div class="footer-dark">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-intro">
+          <p class="footer-kicker"><span aria-hidden="true"></span> HABLEMOS DE TU IDEA</p>
+          <h2>El hierro toma forma.<br />Tu proyecto también.</h2>
+          <p class="footer-description">Carpintería metálica y trabajos de hierro a medida en Casariche y alrededores. Cuéntanos qué necesitas.</p>
+          <a class="footer-cta" href={'tel:'+phone}>Pedir presupuesto <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="footer-info">
+          <nav aria-label="Enlaces del pie de página">
+            <h3>Explora</h3>
+            <ul>{nav.map(link=><li><a href={link.href}>{link.title}</a></li>)}</ul>
+            <a class="faq-link" href="#preguntas-frecuentes">Preguntas frecuentes</a>
+          </nav>
+          <div class="footer-areas">
+            <h3>Zona de trabajo</h3>
+            <ul>{towns.map(town=><li>{town}</li>)}</ul>
+          </div>
+          <div class="footer-contact">
+            <h3>Contacto</h3>
+            <a href={'tel:'+phone}>675 731 867</a>
+            <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+            <p>Casariche, Sevilla</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <a class="footer-mark" href="#inicio">Juan Gamero<span>CARPINTERÍA METÁLICA</span></a>
+        <p>© {new Date().getFullYear()} Carpintería Metálica Juan Gamero</p>
+        <a class="back-top" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+  const scene = document.querySelector<HTMLElement>('[data-footer-scene]');
+  const track = scene?.querySelector<HTMLElement>('[data-footer-track]');
+  const grinder = scene?.querySelector<HTMLElement>('[data-footer-grinder]');
+  const rail = scene?.querySelector<HTMLElement>('[data-footer-progress]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(scene && track && grinder && rail){
+    let frame = 0;
+    let visible = false;
+    const clamp = (n:number) => Math.min(1, Math.max(0,n));
+    const render = () => {
+      frame = 0;
+      const rect = scene.getBoundingClientRect();
+      const p = reduced.matches ? .5 : clamp((window.innerHeight - rect.top)/(window.innerHeight*.76));
+      const available = Math.max(0, track.clientWidth - grinder.offsetWidth);
+      const x = available * (.08 + .84*p);
+      grinder.style.transform = 'translate3d('+x.toFixed(2)+'px,0,0) rotate('+(reduced.matches?0:-1.6+3.2*p).toFixed(2)+'deg)';
+      rail.style.transform = 'scaleX('+(.12+.88*p)+')';
+    };
+    const schedule = () => {if(!frame) frame = requestAnimationFrame(render);};
+    const observer = new IntersectionObserver(entries=>{
+      visible=entries.some(entry=>entry.isIntersecting);
+      if(visible) schedule();
+    });
+    observer.observe(scene);
+    window.addEventListener('scroll',()=>{if(visible) schedule();},{passive:true});
+    window.addEventListener('resize',schedule,{passive:true});
+    reduced.addEventListener('change',schedule);
+    schedule();
+  }
+</script>
+<style>
+  .site-footer{background:#fff;color:#18221d;scroll-margin-top:82px}
+  .footer-scene{padding:0 var(--content-gutter);overflow:hidden;background:#fff}
+  .scene-inner{max-width:var(--content-max);margin-inline:auto}
+  .scene-meta{display:flex;justify-content:space-between;gap:12px;padding-top:clamp(8px,2vh,20px);color:#58675d;font-size:10px;font-weight:750;letter-spacing:.045em}
+  .scene-track{position:relative;overflow:hidden;height:clamp(165px,26vw,320px);isolation:isolate}
+  .scene-word{position:absolute;bottom:15px;left:0;white-space:nowrap;line-height:.83;font-weight:800;font-size:clamp(70px,13.2vw,205px);letter-spacing:-.08em;color:#e8ebe8;user-select:none;pointer-events:none}
+  .grinder{position:absolute;bottom:0;left:0;width:clamp(235px,35vw,510px);transform:translateX(0);transform-origin:50% 70%;will-change:transform}
+  .grinder svg{display:block;width:100%;height:auto;overflow:visible}
+  .scene-rail{height:2px;background:#d9ded9;overflow:hidden}
+  .scene-rail>span{display:block;height:100%;background:#697c6e;transform:scaleX(.12);transform-origin:left center}
+  .footer-dark{background:#222c26;color:#fff;padding:clamp(30px,5vh,52px) var(--content-gutter) 21px}
+  .footer-inner{width:100%;max-width:var(--content-max);margin-inline:auto}
+  .footer-top{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,75px);align-items:start}
+  .footer-kicker{display:flex;align-items:center;gap:9px;margin:0 0 13px;color:#c2d0c5;font-size:11px;font-weight:750;letter-spacing:.025em}
+  .footer-kicker>span{width:9px;height:9px;border-radius:50%;background:#a0b0a3}
+  .footer-intro h2{color:#fff;margin:0;font-size:var(--section-heading);font-weight:var(--section-heading-weight);line-height:var(--section-heading-leading);letter-spacing:var(--section-heading-tracking)}
+  .footer-description{max-width:490px;color:#d4ded6;margin:15px 0 22px;font-size:var(--section-body);line-height:1.55}
+  .footer-cta{display:inline-flex;align-items:center;gap:14px;min-height:44px;padding:7px 8px 7px 17px;border-radius:999px;background:#fff;color:#26302a;text-decoration:none;font-size:14px;font-weight:750}
+  .footer-cta>span,.back-top>span{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#e8ede8;color:#26302a;font-size:17px;transition:transform .48s cubic-bezier(.22,1,.36,1)}
+  .footer-info{display:grid;grid-template-columns:.94fr 1.15fr .85fr;gap:clamp(16px,2vw,30px);min-width:0}
+  .footer-info>div,.footer-info>nav{min-width:0}
+  .footer-info h3{margin:0 0 12px;font-size:14px;font-weight:750;letter-spacing:-.015em;color:#fff}
+  .footer-info ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+  .footer-info li,.footer-info a,.footer-info p{margin:0;color:#d5ded7;font-size:13px;line-height:1.5;text-decoration:none;overflow-wrap:break-word}
+  .footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+  .footer-contact h3{margin-bottom:3px}
+  .faq-link{display:block;margin-top:8px!important}
+  .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #ffffff30;margin-top:clamp(24px,4vh,42px);padding-top:18px}
+  .footer-mark{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#fff;font-size:24px;font-weight:800;letter-spacing:-.055em;line-height:1}
+  .footer-mark span{font-size:9px;font-weight:650;letter-spacing:.13em;color:#d0dad2}
+  .footer-bottom p{color:#c1cdc4;font-size:11px;margin:0;line-height:1.5}
+  .back-top{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:12px;font-weight:650;white-space:nowrap}
+  .back-top>span{background:#ffffff15;color:#fff;width:28px;height:28px}
+  .site-footer a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+  @media(hover:hover) and (pointer:fine){
+    .footer-info a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+    .footer-cta:hover>span{transform:translate(1.5px,-1.5px)}
+    .back-top:hover>span{transform:translateY(-2px)}
+  }
+  @media(max-width:1000px){
+    .footer-top{grid-template-columns:1fr;gap:32px}
+    .footer-info{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media(max-width:740px){
+    .scene-meta{font-size:9px;line-height:1.5;padding-top:8px}
+    .scene-meta>span:last-child{text-align:right}
+    .scene-track{height:clamp(145px,36vw,210px)}
+    .scene-word{font-size:clamp(45px,13.1vw,97px);bottom:17px}
+    .grinder{width:clamp(190px,62vw,320px)}
+    .footer-dark{padding-top:28px}
+    .footer-top{gap:28px}
+    .footer-intro h2{font-size:var(--section-heading)}
+    .footer-cta{min-height:48px}
+    .footer-info{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+    .footer-contact{grid-column:1/-1;border-top:1px solid #ffffff26;padding-top:17px}
+    .footer-info a{display:inline-block;padding-block:4px;font-size:14px}
+    .footer-info li{font-size:14px}
+    .footer-bottom{flex-wrap:wrap;gap:15px}
+    .footer-bottom p{order:3;flex:0 0 100%}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .grinder{will-change:auto}
+    .footer-cta>span,.back-top>span{transition:none}
+    .footer-cta:hover>span,.back-top:hover>span{transform:none}
+  }
+</style>
