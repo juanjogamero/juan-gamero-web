@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import FooterInteractive from '../../components/FooterInteractive.astro';
+const home=import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const phone='+34675731867';
+const whatsapp='https://wa.me/34675731867?text='+encodeURIComponent('Hola Juan, me gustaría consultar un trabajo de carpintería metálica.');
+const towns=['Casariche','Herrera','Estepa','Pedrera','La Roda de Andalucía','Puente Genil','Osuna'];
+const schema={'@context':'https://schema.org','@type':'ContactPage',name:'Contacto de Carpintería Metálica Juan Gamero',url:'https://metalicasgamero.es/contacto/',mainEntity:{'@type':'HomeAndConstructionBusiness',name:'Carpintería Metálica Juan Gamero',telephone:phone,url:'https://metalicasgamero.es/',areaServed:towns}};
+---
+<BaseLayout title="Contacto y presupuesto de carpintería metálica en Casariche | Juan Gamero" description="Contacta con Juan Gamero por teléfono o WhatsApp para pedir presupuesto de rejas, puertas, cubiertas, estructuras, soldadura y trabajos de hierro en Casariche y alrededores.">
+  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(schema)} /></Fragment>
+  <Header />
+  <main class="contact-page" id="inicio">
+    <section class="contact-section" aria-labelledby="contact-title">
+      <nav class="crumb" aria-label="Ruta de navegación"><a href={home}>Inicio</a><span aria-hidden="true">/</span><span>Contacto</span></nav>
+      <div class="contact-layout">
+        <div class="contact-intro">
+          <p class="kicker"><span aria-hidden="true"></span> HABLEMOS DE TU PROYECTO</p>
+          <h1 id="contact-title">Cuéntanos qué<br class="desktop-break"/> necesitas.</h1>
+          <p>Desde un pequeño arreglo hasta una estructura de hierro a medida. Habla directamente con Juan Gamero para consultar tu trabajo y pedir presupuesto sin compromiso.</p>
+          <p class="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Casariche, Sevilla · Trabajos en pueblos cercanos</p>
+        </div>
+        <div class="contact-options">
+          <a class="channel channel-call" href={'tel:'+phone}>
+            <span class="channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2l-1.3 1.3a16 16 0 0 0 6.3 6.3l1.3-1.3a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 1.7 2Z"/></svg></span>
+            <div class="channel-copy"><span>LLÁMANOS</span><h2>675 731 867</h2><p>Habla directamente con Juan sobre tu encargo.</p></div>
+            <span class="channel-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="channel channel-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer">
+            <span class="channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.8 7.5L3 20.5l1.3-4.6a8.6 8.6 0 1 1 16.2-4.3Z"/><path d="M8.2 7.5c-1.1.4-1.5 1.6-.7 3.2 1.1 2.2 3.1 4 5.5 4.8 1.4.5 2.5-.1 2.7-1.2l.1-.7-2.7-1.2-.8 1a7 7 0 0 1-3.4-3l.7-.9-1.1-2.1z"/></svg></span>
+            <div class="channel-copy"><span>ESCRÍBENOS</span><h2>WhatsApp</h2><p>Envía fotos, medidas o una idea de lo que necesitas.</p></div>
+            <span class="channel-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="request-section" aria-labelledby="request-title">
+      <div class="request-intro"><p class="kicker"><span aria-hidden="true"></span> ANTES DE CONTACTAR</p><h2 id="request-title">Con estos tres datos<br class="desktop-break"/> podemos empezar.</h2><p>No necesitas tener todo decidido. Si puedes, indícanos lo siguiente para valorar mejor el encargo.</p></div>
+      <ol class="request-list">
+        <li><span>01</span><div><h3>Qué trabajo necesitas</h3><p>Una reja, puerta, cubierta, reparación, pieza u otro trabajo de hierro.</p></div></li>
+        <li><span>02</span><div><h3>Dónde se realizará</h3><p>Tu localidad y el tipo de espacio: vivienda, patio, finca, nave o negocio.</p></div></li>
+        <li><span>03</span><div><h3>Fotos y medidas aproximadas</h3><p>Si las tienes, puedes enviarlas por WhatsApp para explicar mejor tu idea.</p></div></li>
+      </ol>
+    </section>
+    <section class="contact-area" aria-labelledby="area-title">
+      <div><p class="kicker"><span aria-hidden="true"></span> CERCA DE TI</p><h2 id="area-title">Desde Casariche,<br class="desktop-break"/> para los pueblos cercanos.</h2><p>Atendemos encargos en estas localidades. Si estás en otro municipio, consulta la disponibilidad de tu proyecto.</p><a class="services-link" href={home+'servicios/'}>Conocer los servicios <span aria-hidden="true">↗</span></a></div>
+      <ul class="town-list">{towns.map(town=><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{town}</li>)}</ul>
+    </section>
+  </main>
+  <FooterInteractive />
+</BaseLayout>
+<style>
+  .contact-page{padding-top:82px;background:#fff;color:#18221d}
+  .contact-section,.request-section,.contact-area{max-width:calc(var(--content-max) + 2 * var(--content-gutter));margin-inline:auto;padding-inline:var(--content-gutter)}
+  .contact-section{padding-top:clamp(23px,4vh,42px);padding-bottom:clamp(32px,6vh,60px)}
+  .crumb{display:flex;align-items:center;gap:8px;font-size:12px;color:#657269;margin:0 0 clamp(26px,5vh,50px)}
+  .crumb a{color:inherit;text-decoration:none}
+  .contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,75px);align-items:center}
+  .contact-intro{min-width:0}
+  .kicker{display:flex;align-items:center;gap:10px;margin:0 0 13px;color:#526c60;font-size:11px;font-weight:750;line-height:1.4;letter-spacing:.025em}
+  .kicker span{width:10px;height:10px;border-radius:50%;background:#526c60;flex:none}
+  h1{margin:0;color:#151d18;font-size:clamp(44px,5.6vw,82px);font-weight:640;line-height:1.03;letter-spacing:-.065em}
+  .contact-intro>p:not(.kicker):not(.location){font-size:clamp(15px,1.3vw,19px);line-height:1.6;color:#46534a;margin:22px 0 24px;max-width:550px}
+  .location{display:flex;align-items:center;gap:8px;margin:0;color:#586b5e;font-size:13px;font-weight:600;line-height:1.5}
+  .location svg,.town-list svg{width:20px;height:20px;flex:none}
+  .contact-options{display:grid;gap:var(--section-card-gap);min-width:0}
+  .channel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,1.8vw,25px);padding:clamp(20px,3vw,40px);min-height:clamp(145px,22vh,205px);border-radius:var(--section-card-radius);background:#f1f3f0;color:#26332b;text-decoration:none;transition:background .4s ease}
+  .channel-whatsapp{background:#252e29;color:#fff}
+  .channel-icon{display:grid;place-items:center;width:clamp(45px,5vw,70px);aspect-ratio:1;border-radius:15px;background:#fff;color:#526c60;flex:none}
+  .channel-icon svg{width:52%;height:52%}
+  .channel-whatsapp .channel-icon{background:#ffffff16;color:#fff}
+  .channel-copy>span{display:block;font-size:10px;font-weight:750;letter-spacing:.035em;margin-bottom:8px}
+  .channel-copy h2{color:inherit;font-size:clamp(22px,2.4vw,36px);line-height:1.12;letter-spacing:-.045em;font-weight:650;margin:0}
+  .channel-copy p{font-size:var(--section-card-copy);line-height:1.5;margin:9px 0 0;color:#52675a}
+  .channel-whatsapp .channel-copy p{color:#d4ded6}
+  .channel-arrow{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#26332b;color:#fff;font-size:21px;transition:transform .48s cubic-bezier(.22,1,.36,1)}
+  .channel-whatsapp .channel-arrow{background:#fff;color:#26332b}
+  .request-section,.contact-area{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,75px);align-items:start;padding-block:var(--section-space)}
+  .request-intro h2,.contact-area h2{font-size:var(--section-heading);font-weight:var(--section-heading-weight);line-height:var(--section-heading-leading);letter-spacing:var(--section-heading-tracking);color:#151d18;margin:0}
+  .request-intro>p:not(.kicker),.contact-area>div>p:not(.kicker){font-size:var(--section-body);line-height:1.6;color:#46534a;margin:15px 0 0;max-width:510px}
+  .request-list{list-style:none;padding:0;margin:0;border-top:1px solid #dfe5df}
+  .request-list li{display:grid;grid-template-columns:50px 1fr;gap:15px;padding:17px 0;border-bottom:1px solid #dfe5df}
+  .request-list li>span{font-size:27px;font-weight:550;letter-spacing:-.06em;color:#728477;line-height:1.15}
+  .request-list h3{margin:0 0 5px;font-size:var(--section-card-heading);font-weight:650;line-height:1.15;letter-spacing:-.04em}
+  .request-list p{margin:0;font-size:var(--section-card-copy);line-height:1.55;color:#52675a}
+  .contact-area{padding-bottom:clamp(32px,5vh,55px);align-items:center}
+  .town-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;list-style:none;margin:0;padding:0}
+  .town-list li{display:flex;align-items:center;gap:8px;background:#f3f5f2;border-radius:10px;padding:13px;font-size:14px;font-weight:650;color:#35473b;line-height:1.4}
+  .town-list svg{color:#657f6c}
+  .services-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:12px;font-size:14px;font-weight:750;color:#35473b;text-decoration:none}
+  .services-link span{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#e8ede8}
+  a:focus-visible{outline:2px solid #718a78;outline-offset:4px}
+  @media(hover:hover) and (pointer:fine){.channel-call:hover{background:#e8ede8}.channel-whatsapp:hover{background:#303a34}.channel:hover .channel-arrow{transform:translate(1.5px,-1.5px)}}
+  @media(max-width:900px){.contact-layout,.request-section,.contact-area{grid-template-columns:1fr;gap:24px}.desktop-break{display:none}.channel{min-height:130px}.contact-intro>p:not(.kicker):not(.location){margin:17px 0}.contact-section{padding-bottom:32px}}
+  @media(max-width:740px){h1{font-size:clamp(40px,10.5vw,60px)}.contact-section{padding-top:22px}.crumb{margin-bottom:23px}.channel{padding:18px 14px;min-height:132px;gap:12px}.channel-icon{width:43px;border-radius:12px}.channel-arrow{width:31px;height:31px;font-size:18px}.channel-copy h2{font-size:24px}.channel-copy p{font-size:14px}.request-list h3{font-size:19px}.request-list li{grid-template-columns:42px 1fr;gap:11px}.town-list li{font-size:13px;padding:12px 9px}}
+  @media(prefers-reduced-motion:reduce){.channel,.channel-arrow{transition:none!important}.channel:hover .channel-arrow{transform:none}}
+</style>

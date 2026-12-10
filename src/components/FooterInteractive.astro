@@ -1,13 +1,14 @@
 ---
 const towns = ['Casariche', 'Herrera', 'Estepa', 'Pedrera', 'La Roda de Andalucía', 'Puente Genil', 'Osuna'];
 const phone = '+34675731867';
+const whatsapp = 'https://wa.me/34675731867';
 const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const nav = [
   { title: 'Inicio', href: home + '#inicio' },
   { title: 'Servicios', href: home + 'servicios/' },
   { title: 'Galería', href: home + 'galeria/' },
-  { title: 'Contacto', href: '#contacto' }
+  { title: 'Contacto', href: home + 'contacto/' }
 ];
 ---
 <footer class="site-footer" id="contacto" aria-label="Pie de página">
@@ -82,13 +83,14 @@ const nav = [
           <p class="footer-kicker"><span aria-hidden="true"></span> HABLEMOS DE TU IDEA</p>
           <h2>El hierro toma forma.<br />Tu proyecto también.</h2>
           <p class="footer-description">Carpintería metálica y trabajos de hierro a medida en Casariche y alrededores. Cuéntanos qué necesitas.</p>
-          <a class="footer-cta" href={'tel:'+phone}>Pedir presupuesto <span aria-hidden="true">↗</span></a>
+          <a class="footer-cta" href={home+'contacto/'}>Pedir presupuesto <span aria-hidden="true">↗</span></a>
         </div>
         <div class="footer-info">
           <nav aria-label="Enlaces del pie de página">
             <h3>Explora</h3>
             <ul>{nav.map(link=><li><a href={link.href}>{link.title}</a></li>)}</ul>
             <a class="faq-link" href={home+"#preguntas-frecuentes"}>Preguntas frecuentes</a>
+            <a class="faq-link" href={instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
           </nav>
           <div class="footer-areas">
             <h3>Zona de trabajo</h3>
@@ -97,7 +99,7 @@ const nav = [
           <div class="footer-contact">
             <h3>Contacto</h3>
             <a href={'tel:'+phone}>675 731 867</a>
-            <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
             <p>Casariche, Sevilla</p>
           </div>
         </div>

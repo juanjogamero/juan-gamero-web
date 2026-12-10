@@ -5,7 +5,9 @@ const servicesUrl = home + 'servicios/';
 const isServices = Astro.url.pathname.replace(/\/$/, '') === servicesUrl.replace(/\/$/, '');
 const galleryUrl = home + 'galeria/';
 const isGallery = Astro.url.pathname.replace(/\/$/, '') === galleryUrl.replace(/\/$/, '');
-const innerPage = isServices || isGallery;
+const contactUrl = home + 'contacto/';
+const isContact = Astro.url.pathname.replace(/\/$/, '') === contactUrl.replace(/\/$/, '');
+const innerPage = isServices || isGallery || isContact;
 const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
 ---
 
@@ -20,11 +22,11 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
       <a href={home+"#inicio"}><span class="nav-label">Inicio</span></a>
       <a href={servicesUrl} aria-current={isServices ? "page" : undefined}><span class="nav-label">Servicios</span></a>
       <a href={galleryUrl} aria-current={isGallery ? "page" : undefined}><span class="nav-label">Galería</span></a>
-      {innerPage ? <a href={servicesUrl+"#zona-servicio"}><span class="nav-label">Zona de trabajo</span></a> : <button type="button" data-open-modal="areas"><span class="nav-label">Zona de trabajo</span></button>}
+      <a href={contactUrl} aria-current={isContact ? "page" : undefined}><span class="nav-label">Contacto</span></a>
     </nav>
 
     <div class="header-actions">
-      <a class="header-contact" href={"tel:" + phone}><span class="contact-label">Pedir presupuesto</span><span class="contact-icon" aria-hidden="true">↗</span></a>
+      <a class="header-contact" href={contactUrl}><span class="contact-label">Pedir presupuesto</span><span class="contact-icon" aria-hidden="true">↗</span></a>
       <button class="header-menu-button" id="header-menu-button" type="button" aria-expanded="false" aria-controls="header-mobile-nav" aria-label="Abrir menú">
         <span></span><span></span><span></span>
       </button>
@@ -35,8 +37,7 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
     <a href={home+"#inicio"}>Inicio</a>
     <a href={servicesUrl} aria-current={isServices ? "page" : undefined}>Servicios</a>
     <a href={galleryUrl} aria-current={isGallery ? "page" : undefined}>Galería</a>
-    {innerPage ? <a href={servicesUrl+"#zona-servicio"}>Zona de trabajo</a> : <button type="button" data-open-modal="areas">Zona de trabajo</button>}
-    <a href={"tel:" + phone}>Contacto y presupuesto</a>
+    <a href={contactUrl} aria-current={isContact ? "page" : undefined}>Contacto</a>
   </nav>
 </header>
 
