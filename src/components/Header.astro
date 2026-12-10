@@ -1,5 +1,6 @@
 ---
 const phone = '+34675731867';
+const whatsapp = 'https://wa.me/34675731867?text='+encodeURIComponent('Hola Juan, me gustaría consultar un trabajo de carpintería metálica.');
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const servicesUrl = home + 'servicios/';
 const isServices = Astro.url.pathname.replace(/\/$/, '') === servicesUrl.replace(/\/$/, '');
@@ -33,6 +34,7 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
 
     <div class="header-actions">
       <a class="header-contact" href={contactUrl} aria-label="Pedir presupuesto por teléfono o WhatsApp"><span class="contact-label">Pedir presupuesto</span><span class="contact-label-short">Presupuesto</span><span class="contact-icon" aria-hidden="true">↗</span></a>
+      <a class="header-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.8 7.5L3 20.5l1.3-4.6a8.6 8.6 0 1 1 16.2-4.3Z"/><path d="M8.2 7.5c-1.1.4-1.5 1.6-.7 3.2 1.1 2.2 3.1 4 5.5 4.8 1.4.5 2.5-.1 2.7-1.2l.1-.7-2.7-1.2-.8 1a7 7 0 0 1-3.4-3l.7-.9-1.1-2.1z"/></svg></a>
       <button class="header-menu-button" id="header-menu-button" type="button" aria-expanded="false" aria-controls="header-mobile-nav" aria-label="Abrir menú">
         <span></span><span></span><span></span>
       </button>
@@ -40,10 +42,14 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
   </div>
 
   <nav class="header-mobile-nav" id="header-mobile-nav" aria-label="Navegación móvil" hidden>
-    <a href={home+"#inicio"}>Inicio</a>
+    <a href={home+"#inicio"} aria-current={!innerPage ? "page" : undefined}>Inicio</a>
     <a href={servicesUrl} aria-current={isServices ? "page" : undefined}>Servicios</a>
     <a href={galleryUrl} aria-current={isGallery ? "page" : undefined}>Galería</a>
     <a href={contactUrl} aria-current={isContact ? "page" : undefined}>Contacto</a>
+    <div class="menu-contact">
+      <a class="menu-budget" href={contactUrl}>Pedir presupuesto <span aria-hidden="true">↗</span></a>
+      <a class="menu-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.8 7.5L3 20.5l1.3-4.6a8.6 8.6 0 1 1 16.2-4.3Z"/><path d="M8.2 7.5c-1.1.4-1.5 1.6-.7 3.2 1.1 2.2 3.1 4 5.5 4.8 1.4.5 2.5-.1 2.7-1.2l.1-.7-2.7-1.2-.8 1a7 7 0 0 1-3.4-3l.7-.9-1.1-2.1z"/></svg><span>WhatsApp</span></a>
+    </div>
   </nav>
 </header>
 <nav class="mobile-tabbar" aria-label="Navegación principal móvil">
@@ -76,7 +82,8 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
       menuButton.setAttribute('aria-label', expanded ? 'Abrir menú' : 'Cerrar menú');
     });
     mobileNav?.querySelectorAll('a, button').forEach(el => el.addEventListener('click', closeHeaderMenu));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHeaderMenu(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') { closeHeaderMenu(); menuButton.focus(); } });
+    window.matchMedia('(min-width:901px)').addEventListener('change', closeHeaderMenu);
     document.addEventListener('click', e => {
       if (header && !header.contains(e.target as Node)) closeHeaderMenu();
     });
@@ -409,7 +416,7 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
     .global-header,.global-header.is-scrolled{height:var(--mobile-header-height);background:#fff;color:#252924;border-bottom:1px solid #e4e6e1;box-shadow:none;animation:none;--header-side:var(--content-gutter)}
     .header-inner{gap:10px}
     .header-logo{text-shadow:none}.header-logo strong{font-size:20px}.header-logo span{font-size:8px}
-    .header-actions{gap:0}.header-nav,.header-menu-button,.header-mobile-nav{display:none!important}
+    .header-actions{gap:9px}.header-nav{display:none!important}
     .header-contact,.global-header.is-scrolled .header-contact{background:#26332b;color:#fff;min-height:44px;font-size:12px;padding:5px 7px 5px 12px;gap:7px;box-shadow:none}
     .header-contact .contact-label{display:none}.header-contact .contact-label-short{display:inline;font-size:12px;font-weight:750;line-height:1.2}
     .header-contact .contact-icon,.is-scrolled .header-contact .contact-icon{background:#ffffff1a;color:#fff;width:25px;height:25px;font-size:17px}
@@ -420,4 +427,32 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
     .mobile-tabbar a:focus-visible{outline:2px solid #526c60;outline-offset:-2px}
   }
   @media(max-width:350px){.header-logo strong{font-size:18px}.header-logo span{font-size:7px}.header-contact .contact-label-short{font-size:11px}.header-contact .contact-icon{width:22px;height:22px}.header-contact{gap:5px!important}.mobile-tabbar a{font-size:10px}}
+  .header-whatsapp{display:none}
+  .menu-contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-block:14px 5px}
+  .header-mobile-nav .menu-contact a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 12px;border:0;border-radius:999px;font-size:13px;font-weight:750;line-height:1.35;text-align:center}
+  .header-mobile-nav .menu-budget{background:#26332b;color:#fff}
+  .header-mobile-nav .menu-whatsapp{background:#e8ede8;color:#26332b}
+  .menu-whatsapp svg{width:21px;height:21px;flex:none}
+  @media(max-width:900px){
+    .header-contact,.header-contact .contact-label-short{display:none!important}
+    .header-actions{gap:9px}
+    .header-whatsapp{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#26332b;color:#fff;text-decoration:none}
+    .header-whatsapp svg{width:24px;height:24px}
+    .header-menu-button{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #cbd4cc;background:#fff;color:#26332b;gap:5px}
+    .header-menu-button:hover{transform:none}
+    .header-menu-button[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+    .header-menu-button[aria-expanded="true"] span:nth-child(2){opacity:0}
+    .header-menu-button[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+    .header-mobile-nav:not([hidden]){display:grid;max-height:calc(100dvh - 82px);overflow-y:auto;overscroll-behavior:contain}
+    .header-mobile-nav>a{display:flex;align-items:center;min-height:49px;padding:12px 9px;font-size:16px}
+    .header-mobile-nav>a[aria-current="page"]{color:#26332b;background:#eef1ed;border-radius:9px}
+    .header-mobile-nav .menu-contact a:hover{padding:10px 12px}
+  }
+  @media(max-width:740px){
+    .header-mobile-nav:not([hidden]){max-height:calc(100dvh - var(--mobile-header-height) - var(--mobile-tabbar-height) - 5px)}
+    .header-whatsapp{width:44px;height:44px}
+    .header-actions{gap:9px}
+  }
+  @media(max-width:350px){.menu-contact{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){.header-menu-button span{transition:none!important}}
 </style>
