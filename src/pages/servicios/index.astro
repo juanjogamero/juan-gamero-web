@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import FooterInteractive from '../../components/FooterInteractive.astro';
+import { services, groups } from '../../data/services';
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const phone = '+34675731867';
+const profile = 'https://www.instagram.com/carpinteriametalica.juangamero/';
+const towns = ['Casariche','Herrera','Estepa','Pedrera','La Roda de Andalucía','Puente Genil','Osuna'];
+const drawings:Record<string,string> = {
+  grille:'M5 4h26v28H5z M11 4v28 M18 4v28 M25 4v28 M5 10h26 M5 26h26',
+  gate:'M4 32V6h28v26 M18 6v26 M4 17h28 M9 6v26 M27 6v26 M15 20h1 M20 20h1',
+  rail:'M3 32h30 M5 31V11 M31 31V11 M5 12h26 M11 12v19 M18 12v19 M25 12v19',
+  forge:'M18 32V6 M18 15c-10-13-19 0-10 5 5 3 10-1 10-5 M18 15c10-13 19 0 10 5-5 3-10-1-10-5 M9 32h18',
+  roof:'M3 17 18 5l15 12 M7 14v18 M29 14v18 M7 23h22 M12 11l15 12 M20 7l12 10',
+  panel:'M5 5h26v26H5z M10 5v26 M15 5v26 M20 5v26 M25 5v26',
+  frame:'M4 32V14L18 4l14 10v18 M4 14h28 M18 4v28 M4 32h28 M4 14l14 18 14-18',
+  weld:'M4 27h14l8-8-4-4-8 8H4z M25 13l4-4 M27 17h6 M22 11V5 M31 5l2-2',
+  piece:'M5 7h26v7H12v17H5z M17 21h14v10H17z M22 26h4'
+};
+const schema = {
+ '@context':'https://schema.org','@type':'ItemList',name:'Servicios de carpintería metálica de Juan Gamero',
+ itemListElement:services.map((service,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Service',name:service.title,description:service.desc,provider:{'@type':'HomeAndConstructionBusiness',name:'Carpintería Metálica Juan Gamero',url:'https://metalicasgamero.es/',telephone:'+34 675 731 867',sameAs:[profile]},areaServed:towns.map(name=>({'@type':'City',name}))}}))
+};
+---
+<BaseLayout title="Servicios de carpintería metálica en Casariche | Juan Gamero" description="Rejas, puertas, barandas, forja, tejados de chapa, chapados de naves, estructuras agrícolas, soldadura, arreglos y piezas de hierro a medida en Casariche y alrededores.">
+  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(schema)} /></Fragment>
+  <Header />
+  <main class="services-page" id="inicio">
+    <section class="service-hero" aria-labelledby="services-title">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <nav class="crumb" aria-label="Ruta de navegación"><a href={home}>Inicio</a><span aria-hidden="true">/</span><span>Servicios</span></nav>
+          <p class="kicker"><span></span> NUESTRO OFICIO · CASARICHE</p>
+          <h1 id="services-title">El hierro, hecho<br class="desktop-break" /> a tu medida.</h1>
+          <p>Carpintería metálica en Casariche y alrededores. Fabricamos rejas, puertas, barandas, cubiertas y estructuras. También hacemos soldadura, arreglos y piezas especiales, por pequeño que sea el encargo.</p>
+          <div class="actions"><a class="pill primary" href="#catalogo">Explorar servicios <span aria-hidden="true">↓</span></a><a class="pill outline" href={'tel:'+phone}>Pedir presupuesto <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.pexels.com/photos/15016479/pexels-photo-15016479.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Imagen ilustrativa de un trabajo de soldadura en metal" width="1000" height="950" fetchpriority="high" decoding="async" />
+          <div class="visual-caption"><span>Hierro · Forja · Soldadura</span><small>Imagen ilustrativa</small></div>
+        </div>
+      </div>
+      <div class="quick-nav" aria-label="Categorías de servicios">
+        {groups.map((group,i)=><a href={'#'+group.id}><span class="quick-num">0{i+1}</span><span>{group.title}</span><span class="quick-arrow" aria-hidden="true">↗</span></a>)}
+      </div>
+    </section>
+    <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
+      <div class="catalog-intro"><div><p class="kicker"><span></span> QUÉ HACEMOS</p><h2 id="catalog-title">Un taller, muchas<br class="desktop-break" /> soluciones.</h2></div><p>Desde una reja para una ventana hasta una estructura para una nave. Encuentra el trabajo que buscas por tipo de encargo y consulta directamente con Juan Gamero.</p></div>
+      {groups.map((group,i)=>(
+        <section class="service-group" id={group.id} aria-labelledby={'title-'+group.id}>
+          <div class="group-heading"><span class="group-number">0{i+1}</span><div><h2 id={'title-'+group.id}>{group.title}</h2><p>{group.intro}</p></div></div>
+          <div class="service-grid">
+            {services.filter(s=>s.category===group.id).map(service=>(
+              <article class="service-card" id={service.id}>
+                <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d={drawings[service.icon]}/></svg></div>
+                <h3>{service.title}</h3>
+                <p>{service.desc}</p>
+                <ul>{service.uses.map(use=><li>{use}</li>)}</ul>
+                <div class="service-actions">
+                  <a class="service-link" href={'tel:'+phone} aria-label={'Consultar presupuesto de '+service.title}>Consultar <span aria-hidden="true">↗</span></a>
+                  {service.post && <a class="example-link" href={profile+'p/'+service.post+'/'} target="_blank" rel="noopener noreferrer">Ver trabajo real ↗</a>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+    <section class="real-work" aria-labelledby="real-title">
+      <div class="real-photos">
+        <img src="https://images.pexels.com/photos/19962638/pexels-photo-19962638.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=850" alt="Imagen ilustrativa de reja decorativa de hierro" width="850" height="650" loading="lazy" decoding="async"/>
+        <img src="https://images.pexels.com/photos/26872298/pexels-photo-26872298.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=850" alt="Imagen ilustrativa de una estructura de cubierta metálica" width="850" height="650" loading="lazy" decoding="async"/>
+      </div>
+      <div class="real-copy"><p class="kicker"><span></span> DEL TALLER A TU CASA</p><h2 id="real-title">El trabajo habla<br/> por sí mismo.</h2><p>En nuestro Instagram encontrarás ejemplos publicados de rejas, puertas, cubiertas de chapa, estructuras para el campo y cerramientos. Puedes enseñarnos un diseño que te guste o contarnos qué necesitas fabricar.</p><a class="pill dark" href={profile} target="_blank" rel="noopener noreferrer">Ver trabajos en Instagram <span aria-hidden="true">↗</span></a><p class="image-note">Las fotografías de esta sección son ilustrativas; los proyectos del taller están en el perfil enlazado.</p></div>
+    </section>
+    <section class="service-area" id="zona-servicio" aria-labelledby="area-title">
+      <div><p class="kicker"><span></span> CERCA DE TI</p><h2 id="area-title">Desde Casariche,<br/> para toda la zona.</h2><p>Atendemos encargos de carpintería metálica para viviendas, fincas, naves y negocios en localidades cercanas. Si estás en otro municipio, consulta la disponibilidad para tu proyecto.</p></div>
+      <div class="town-list">{towns.map(town=><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{town}</span>)}</div>
+    </section>
+    <section class="service-faq" aria-labelledby="service-faq-title"><div class="faq-panel"><div><p class="kicker"><span></span> ANTES DE EMPEZAR</p><h2 id="service-faq-title">¿Tienes dudas?</h2><p>Cuéntanos qué necesitas y lo vemos contigo. Presupuestos sin compromiso.</p><a class="pill primary" href={'tel:'+phone}>Pedir presupuesto <span aria-hidden="true">↗</span></a></div><div class="questions">
+      <details name="services-faq"><summary>¿También hacéis arreglos pequeños?<span aria-hidden="true">+</span></summary><p>Sí, podemos valorar pequeños arreglos, trabajos de soldadura y piezas de hierro a medida. Indícanos qué elemento necesitas reparar o fabricar.</p></details>
+      <details name="services-faq"><summary>¿Podéis cerrar una nave que ya tiene estructura?<span aria-hidden="true">+</span></summary><p>Sí, realizamos cerramientos laterales y frontales de chapa en estructuras existentes. Es necesario valorar el estado de la estructura, las dimensiones y los accesos.</p></details>
+      <details name="services-faq"><summary>¿Qué información necesito para pedir presupuesto?<span aria-hidden="true">+</span></summary><p>Indícanos la localidad, el tipo de trabajo y, si las tienes, las medidas aproximadas. Una fotografía del espacio o de la pieza también ayuda a valorar el encargo.</p></details>
+      <details name="services-faq"><summary>¿Cuánto cuesta un trabajo a medida?<span aria-hidden="true">+</span></summary><p>Depende de las dimensiones, los materiales, el diseño y las necesidades de montaje. El presupuesto se prepara para cada caso.</p></details>
+      </div></div></section>
+  </main>
+  <FooterInteractive />
+</BaseLayout>
+<style>
+  .services-page{background:#fff;color:#18221d;padding-top:82px}
+  .service-hero,.catalog,.real-work,.service-area,.service-faq{padding-inline:var(--content-gutter);max-width:calc(var(--content-max) + 2 * var(--content-gutter));margin-inline:auto}
+  .service-hero{padding-top:clamp(20px,4vh,42px);padding-bottom:var(--section-space)}
+  .hero-layout{display:grid;grid-template-columns:1fr .95fr;gap:clamp(28px,5vw,75px);align-items:center}
+  .hero-copy{min-width:0}
+  .crumb{display:flex;align-items:center;gap:8px;font-size:12px;color:#657269;margin:0 0 clamp(20px,3vh,35px)}
+  .crumb a{color:inherit;text-decoration:none}
+  .kicker{display:flex;gap:10px;align-items:center;margin:0 0 12px;color:#526c60;font-size:11px;font-weight:750;letter-spacing:.025em;line-height:1.4}
+  .kicker span{width:10px;height:10px;background:#526c60;border-radius:50%;flex:none}
+  h1{font-size:clamp(42px,5.25vw,80px);font-weight:640;letter-spacing:-.065em;line-height:1.02;margin:0;color:#151d18}
+  .hero-copy>p:not(.kicker){max-width:550px;color:#46534a;font-size:clamp(15px,1.3vw,19px);line-height:1.6;margin:22px 0 26px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:46px;padding:7px 8px 7px 17px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:750;line-height:1.2}
+  .pill span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffffff1a;transition:transform .48s cubic-bezier(.22,1,.36,1);flex:none}
+  .primary,.dark{background:#26332b;color:#fff}
+  .outline{border:1px solid #aeb9b1;color:#26332b}
+  .outline span{background:#e8ede8}
+  .hero-visual{position:relative;overflow:hidden;border-radius:var(--section-card-radius);min-height:0;height:clamp(320px,51vh,520px);background:#27332c}
+  .hero-visual img,.real-photos img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.75)}
+  .hero-visual:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#111913b0);pointer-events:none}
+  .visual-caption{position:absolute;z-index:1;bottom:20px;left:20px;right:20px;color:#fff;display:flex;justify-content:space-between;gap:10px;align-items:end;font-size:14px;font-weight:650}
+  .visual-caption small{font-size:10px;font-weight:500}
+  .quick-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--section-card-gap);margin-top:24px}
+  .quick-nav a{min-width:0;display:flex;align-items:center;gap:12px;padding:16px 13px;border-radius:12px;background:#f3f5f2;text-decoration:none;color:#24302a;font-size:13px;font-weight:700;min-height:66px}
+  .quick-num{color:#718379;font-size:15px;font-weight:650}
+  .quick-arrow{margin-left:auto;transition:transform .4s ease}
+  .catalog{padding-top:var(--section-space);padding-bottom:var(--section-space);scroll-margin-top:94px}
+  .catalog-intro{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;margin-bottom:clamp(25px,4vh,42px)}
+  h2{margin:0;color:#151d18;font-size:var(--section-heading);font-weight:var(--section-heading-weight);line-height:var(--section-heading-leading);letter-spacing:var(--section-heading-tracking)}
+  .catalog-intro>p,.real-copy>p:not(.kicker),.service-area p:not(.kicker),.faq-panel>div>p:not(.kicker){font-size:var(--section-body);line-height:1.6;color:#46534a;margin:15px 0 20px;max-width:620px}
+  .service-group{scroll-margin-top:98px;margin-top:clamp(27px,4vh,44px)}
+  .group-heading{border-top:1px solid #dfe5df;padding-top:20px;display:flex;align-items:flex-start;gap:17px;margin-bottom:18px}
+  .group-number{font-size:clamp(26px,3vw,40px);font-weight:500;line-height:1;color:#7a8a7f;letter-spacing:-.05em}
+  .group-heading h2{font-size:clamp(23px,2.1vw,34px);line-height:1.15;letter-spacing:-.045em}
+  .group-heading p{margin:7px 0 0;font-size:var(--section-card-copy);color:#58655b;line-height:1.5}
+  .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--section-card-gap)}
+  .service-card{min-width:0;display:flex;flex-direction:column;padding:clamp(19px,2vw,29px);border:1px solid #e8ebe7;background:#f6f7f5;border-radius:var(--section-card-radius);scroll-margin-top:100px;transition:background .4s ease}
+  .service-icon{width:48px;height:48px;border-radius:12px;background:#fff;color:#61776a;display:grid;place-items:center;margin-bottom:17px}
+  .service-icon svg{width:31px;height:31px}
+  .service-card h3{margin:0 0 10px;font-size:var(--section-card-heading);font-weight:650;line-height:1.15;letter-spacing:-.04em}
+  .service-card p{margin:0;color:#4c5950;font-size:var(--section-card-copy);line-height:1.62}
+  .service-card ul{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:6px;color:#34443a;font-size:var(--section-card-copy);line-height:1.4}
+  .service-card li{display:flex;align-items:baseline;gap:8px}
+  .service-card li::before{content:'';width:5px;height:5px;flex:none;border-radius:50%;background:#7d9282;align-self:center}
+  .service-actions{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:auto;padding-top:13px;border-top:1px solid #dfe5df}
+  .service-link,.example-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#293d30;font-size:13px;font-weight:750;min-height:36px}
+  .service-link span{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#26332b;color:white;transition:transform .4s ease}
+  .example-link{font-weight:600;color:#52675a;text-decoration:underline;text-underline-offset:3px}
+  .real-work{display:grid;grid-template-columns:1fr .86fr;gap:clamp(25px,5vw,70px);align-items:center;padding-top:var(--section-space);padding-bottom:var(--section-space)}
+  .real-photos{display:grid;grid-template-columns:1fr 1fr;gap:var(--section-card-gap);height:clamp(240px,36vh,340px)}
+  .real-photos img{border-radius:var(--section-card-radius);min-width:0}
+  .real-copy .image-note{font-size:11px!important;line-height:1.4;margin-bottom:0}
+  .service-area{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;padding-top:var(--section-space);padding-bottom:var(--section-space);scroll-margin-top:94px}
+  .town-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .town-list span{display:flex;align-items:center;gap:9px;background:#f3f5f2;border-radius:10px;padding:13px;font-size:14px;font-weight:650}
+  .town-list svg{width:19px;height:19px;flex:none;color:#657f6c}
+  .service-faq{padding-top:var(--section-space);padding-bottom:var(--section-space)}
+  .faq-panel{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(22px,5vw,70px);padding:clamp(23px,4vw,55px);background:#252e29;color:#fff;border-radius:var(--section-card-radius)}
+  .faq-panel h2{color:#fff}.faq-panel .kicker,.faq-panel>div>p:not(.kicker){color:#d4ded6}.faq-panel .kicker span{background:#a6b8a9}
+  .faq-panel .primary{background:#fff;color:#26332b}.faq-panel .primary span{background:#e8ede8}
+  .questions{border-top:1px solid #ffffff30;min-width:0}
+  .questions details{border-bottom:1px solid #ffffff30}
+  .questions summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:14px 0;color:#fff;font-size:clamp(15px,1.15vw,18px);font-weight:650;cursor:pointer;list-style:none}
+  .questions summary::-webkit-details-marker{display:none}
+  .questions summary span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #ffffff55;transition:transform .3s ease}
+  .questions details[open] summary span{transform:rotate(45deg)}
+  .questions details p{margin:0 0 16px;color:#d4ded6;line-height:1.6;font-size:var(--section-card-copy)}
+  a:focus-visible,summary:focus-visible{outline:2px solid #718a78;outline-offset:3px}
+  @media(hover:hover) and (pointer:fine){.service-card:hover{background:#eff2ee}.pill:hover span,.quick-nav a:hover .quick-arrow{transform:translate(1.5px,-1.5px)}.service-link:hover span{transform:translateY(-2px)}}
+  @media(max-width:1000px){.hero-layout{gap:25px}.quick-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:740px){.services-page{padding-top:82px}.service-hero{padding-top:22px}.hero-layout,.catalog-intro,.real-work,.service-area,.faq-panel{grid-template-columns:1fr;gap:22px}.hero-visual{height:clamp(230px,65vw,350px)}.hero-copy>p:not(.kicker){font-size:15px;margin:17px 0 20px}.desktop-break{display:none}h1{font-size:clamp(39px,10vw,59px)}.crumb{margin-bottom:20px}.quick-nav{gap:9px;margin-top:14px}.quick-nav a{font-size:12px;padding:11px 9px;min-height:60px;gap:7px}.quick-num{font-size:13px}.catalog-intro{gap:6px;margin-bottom:24px}.catalog-intro>p{margin-top:0}.service-card{padding:18px}.service-card h3{font-size:21px}.service-card p,.service-card ul{font-size:14px}.group-heading{gap:12px}.group-heading h2{font-size:25px}.real-photos{height:240px}.faq-panel{padding:23px 20px}.town-list span{font-size:13px;padding:12px 9px}.service-group,.service-card{scroll-margin-top:88px}}
+  @media(max-width:540px){.service-grid{grid-template-columns:1fr}.actions .pill{flex:1 1 auto}.service-card{padding:19px}.real-photos{height:200px}.visual-caption{font-size:12px;left:14px;right:14px;bottom:14px}}
+  @media(prefers-reduced-motion:reduce){.pill span,.quick-arrow,.service-card,.service-link span,.questions summary span{transition:none!important}.pill:hover span,.quick-nav a:hover .quick-arrow,.service-link:hover span{transform:none}}
+</style>

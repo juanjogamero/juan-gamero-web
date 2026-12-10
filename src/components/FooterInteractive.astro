@@ -2,10 +2,11 @@
 const towns = ['Casariche', 'Herrera', 'Estepa', 'Pedrera', 'La Roda de Andalucía', 'Puente Genil', 'Osuna'];
 const phone = '+34675731867';
 const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const nav = [
-  { title: 'Inicio', href: '#inicio' },
-  { title: 'Servicios', href: '#servicios' },
-  { title: 'Galería', href: '#galeria' },
+  { title: 'Inicio', href: home + '#inicio' },
+  { title: 'Servicios', href: home + 'servicios/' },
+  { title: 'Galería', href: home + '#galeria' },
   { title: 'Contacto', href: '#contacto' }
 ];
 ---
@@ -87,7 +88,7 @@ const nav = [
           <nav aria-label="Enlaces del pie de página">
             <h3>Explora</h3>
             <ul>{nav.map(link=><li><a href={link.href}>{link.title}</a></li>)}</ul>
-            <a class="faq-link" href="#preguntas-frecuentes">Preguntas frecuentes</a>
+            <a class="faq-link" href={home+"#preguntas-frecuentes"}>Preguntas frecuentes</a>
           </nav>
           <div class="footer-areas">
             <h3>Zona de trabajo</h3>
@@ -102,9 +103,9 @@ const nav = [
         </div>
       </div>
       <div class="footer-bottom">
-        <a class="footer-mark" href="#inicio">Juan Gamero<span>CARPINTERÍA METÁLICA</span></a>
+        <a class="footer-mark" href={home+"#inicio"}>Juan Gamero<span>CARPINTERÍA METÁLICA</span></a>
         <p>© {new Date().getFullYear()} Carpintería Metálica Juan Gamero</p>
-        <a class="back-top" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+        <a class="back-top" href={home+"#inicio"}>Volver arriba <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </div>

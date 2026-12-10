@@ -1,20 +1,24 @@
 ---
 const phone = '+34675731867';
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const servicesUrl = home + 'servicios/';
+const isServices = Astro.url.pathname.replace(/\/$/, '') === servicesUrl.replace(/\/$/, '');
+const innerPage = isServices;
 const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
 ---
 
-<header class="global-header" id="global-header">
+<header class:list={["global-header", {"is-scrolled":innerPage}]} data-inner-page={innerPage ? "true" : "false"} id="global-header">
   <div class="header-inner">
-    <a class="header-logo" href="#inicio" aria-label="Juan Gamero, volver al inicio">
+    <a class="header-logo" href={home+"#inicio"} aria-label="Juan Gamero, volver al inicio">
       <strong>Juan Gamero</strong>
       <span>CARPINTERÍA METÁLICA</span>
     </a>
 
     <nav class="header-nav" aria-label="Navegación principal">
-      <a href="#inicio"><span class="nav-label">Inicio</span></a>
-      <a href="#servicios"><span class="nav-label">Servicios</span></a>
-      <a href="#galeria"><span class="nav-label">Trabajos</span></a>
-      <button type="button" data-open-modal="areas"><span class="nav-label">Zona de trabajo</span></button>
+      <a href={home+"#inicio"}><span class="nav-label">Inicio</span></a>
+      <a href={servicesUrl} aria-current={isServices ? "page" : undefined}><span class="nav-label">Servicios</span></a>
+      <a href={home+"#galeria"}><span class="nav-label">Trabajos</span></a>
+      {innerPage ? <a href="#zona-servicio"><span class="nav-label">Zona de trabajo</span></a> : <button type="button" data-open-modal="areas"><span class="nav-label">Zona de trabajo</span></button>}
     </nav>
 
     <div class="header-actions">
@@ -26,10 +30,10 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
   </div>
 
   <nav class="header-mobile-nav" id="header-mobile-nav" aria-label="Navegación móvil" hidden>
-    <a href="#inicio">Inicio</a>
-    <a href="#servicios">Servicios</a>
-    <a href="#galeria">Trabajos</a>
-    <button type="button" data-open-modal="areas">Zona de trabajo</button>
+    <a href={home+"#inicio"}>Inicio</a>
+    <a href={servicesUrl} aria-current={isServices ? "page" : undefined}>Servicios</a>
+    <a href={home+"#galeria"}>Trabajos</a>
+    {innerPage ? <a href="#zona-servicio">Zona de trabajo</a> : <button type="button" data-open-modal="areas">Zona de trabajo</button>}
     <a href={"tel:" + phone}>Contacto y presupuesto</a>
   </nav>
 </header>
@@ -47,7 +51,7 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
 
   if (header) {
     const updateHeader = () => {
-      const scrolled = window.scrollY > 44;
+      const scrolled = header.dataset.innerPage === "true" || window.scrollY > 44;
       header.classList.toggle('is-scrolled', scrolled);
     };
     updateHeader();
@@ -386,4 +390,6 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
     .header-contact:is(:hover,:focus-visible) .contact-icon,
     .header-menu-button:hover,.header-menu-button:hover span{transform:none!important}
   }
+  .header-nav a[aria-current="page"]::after{transform:translateY(0) scaleX(1)}
+  .header-mobile-nav a[aria-current="page"]{font-weight:800}
 </style>

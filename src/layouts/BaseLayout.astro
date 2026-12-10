@@ -25,6 +25,8 @@ const isProduction = import.meta.env.PUBLIC_SITE_STAGE === 'production';
     <meta name="description" content={description} />
     {!isProduction && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
+    {isProduction && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
+    <slot name="head" />
   </head>
   <body>
     <slot />
