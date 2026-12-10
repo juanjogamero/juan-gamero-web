@@ -52,6 +52,7 @@ const schema = {
                 <ul>{service.uses.map(use=><li>{use}</li>)}</ul>
                 <div class="service-actions">
                   <a class="service-link" href={home+"contacto/"} aria-label={'Consultar presupuesto de '+service.title}>Consultar <span aria-hidden="true">↗</span></a>
+                  {service.id==='rejas' && <a class="example-link" href={home+"servicios/rejas-de-hierro/"}>Más sobre rejas de hierro ↗</a>}
                   {service.post && <a class="example-link" href={home+"galeria/#"+service.post}>Ver trabajo real ↗</a>}
                 </div></div>
               </details>

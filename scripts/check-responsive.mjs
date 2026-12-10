@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 
 const base = 'http://127.0.0.1:4321/juan-gamero-web/';
-const routes = ['', 'servicios/', 'galeria/', 'contacto/'];
+const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/'];
 const executablePath = ['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].find(existsSync);
 const browser = await chromium.launch({headless:true,...(executablePath?{executablePath}:{}),args:['--no-sandbox']});
 let checked=0;
@@ -64,6 +64,16 @@ try {
       const target=await page.locator('#vivienda').boundingBox();assert.ok(target&&target.y>=62);
       await page.locator('.category-return').first().click();
       await page.waitForURL('**/#categorias');
+      await page.locator('#rejas summary').click();
+      await page.locator('#rejas').getByRole('link',{name:'Más sobre rejas de hierro'}).click();
+      await page.waitForURL(base+'servicios/rejas-de-hierro/');
+      assert.equal(await nav.locator('[aria-current="page"]').innerText(),'Servicios');
+      assert.match(await page.locator('.contact-actions .wa').getAttribute('href'),/^https:\/\/wa\.me\/34675731867/);
+      assert.equal(await page.locator('.contact-actions .outline').getAttribute('href'),'tel:+34675731867');
+      await page.locator('.quick-nav a').first().click();
+      await page.waitForURL('**/#tipos');
+      await page.locator('.questions summary').first().click();
+      assert.equal(await page.locator('.questions details[open]').count(),1);
       await nav.getByRole('link',{name:'Galería',exact:true}).click();
       await page.waitForURL(base+'galeria/');
       await page.locator('[data-category-select]').selectOption('rejas');
@@ -82,7 +92,7 @@ try {
       await question.click();
       assert.equal(await question.locator('..').getAttribute('open'),'');
     }
-    console.log('OK: '+width+'px — cuatro páginas');
+    console.log('OK: '+width+'px — '+routes.length+' páginas');
     await context.close();
   }
   console.log('Responsive: '+checked+' vistas verificadas, navegación, filtros, preguntas frecuentes y destinos de contacto.');
