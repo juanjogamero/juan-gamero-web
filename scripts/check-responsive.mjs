@@ -37,6 +37,7 @@ try {
         assert.equal(await menu.getAttribute('aria-expanded'),'true');
         assert.ok(await dropdown.isVisible());
         assert.ok(await dropdown.getByRole('link',{name:'WhatsApp',exact:true}).isVisible());
+        assert.equal(await dropdown.getByRole('link',{name:'WhatsApp',exact:true}).evaluate(el=>getComputedStyle(el).color),'rgb(255, 255, 255)');
         await menu.click();
         assert.ok(!(await dropdown.isVisible()));
         const box=await nav.boundingBox(); assert.ok(box && box.y+box.height<=780+1);
@@ -70,6 +71,7 @@ try {
       assert.equal(await nav.locator('[aria-current="page"]').innerText(),'Servicios');
       assert.match(await page.locator('.contact-actions .wa').getAttribute('href'),/^https:\/\/wa\.me\/34675731867/);
       assert.equal(await page.locator('.contact-actions .outline').getAttribute('href'),'tel:+34675731867');
+      assert.ok(await page.locator('.pill.wa').evaluateAll(els=>els.every(el=>getComputedStyle(el).color==='rgb(255, 255, 255)')));
       await page.locator('.quick-nav a').first().click();
       await page.waitForURL('**/#tipos');
       await page.locator('.questions summary').first().click();
