@@ -84,3 +84,7 @@ Ver [plan de migración](docs/migration-plan.md), inventario de destinos y regis
 ## Seguimiento del proyecto
 
 Consultar [checklist de estado y tareas pendientes](docs/project-status.md). Las comprobaciones de accesibilidad se mantienen como requisito de publicación; no se desactivan por un fallo de la CI.
+
+## Revisión visual
+
+El flujo independiente `.github/workflows/visual-review.yml` captura 38 plantillas a tres resoluciones con `scripts/capture-visual.mjs` y guarda un informe de imágenes, desbordamientos y errores. Consultar [protocolo de revisión](docs/visual-review.md). La generación de capturas no sustituye la inspección visual manual.

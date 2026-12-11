@@ -1,0 +1,47 @@
+name: Revisión visual — móvil, tablet y escritorio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'astro.config.mjs'
+      - 'package*.json'
+      - 'scripts/capture-visual.mjs'
+      - '.github/workflows/visual-review.yml'
+permissions:
+  contents: read
+concurrency:
+  group: visual-review
+  cancel-in-progress: true
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DEPLOY_TARGET: github
+      PUBLIC_SITE_STAGE: preview
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Capturar todas las rutas
+        run: |
+          npm install --no-save --package-lock=false playwright
+          if ! command -v google-chrome && ! command -v chromium; then npx playwright install chromium --with-deps; fi
+          npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/astro-visual.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4321/juan-gamero-web/ >/dev/null && break; sleep 1; done
+          node scripts/capture-visual.mjs
+      - name: Guardar capturas e informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: revision-visual-${{ github.sha }}
+          path: visual-review/
+          if-no-files-found: warn
+          retention-days: 14
