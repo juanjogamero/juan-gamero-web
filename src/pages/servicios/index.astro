@@ -65,7 +65,7 @@ const schema = {
                   {service.id==='soldadura' && <a class="example-link" href={home+"servicios/soldadura-y-reparaciones/"}>Más sobre soldadura y reparaciones ↗</a>}
                   {service.id==='piezas' && <a class="example-link" href={home+"servicios/piezas-metalicas/"}>Más sobre piezas a medida ↗</a>}
                   {service.id==='automaticas' && <a class="example-link" href={home+"servicios/puertas-automaticas/"}>Más sobre puertas automáticas ↗</a>}
-                  {service.post && <a class="example-link" href={home+"galeria/#"+service.post}>Ver trabajo real ↗</a>}
+                  {service.post && <a class="example-link" href={home+"galeria/#"+service.post} aria-label={'Ver trabajo real de '+service.title}>Ver trabajo real <span aria-hidden="true">↗</span></a>}
                 </div></div>
               </details>
             ))}

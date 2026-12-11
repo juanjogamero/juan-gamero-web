@@ -8,7 +8,8 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Auditoría SEO y presupuestos de rendimiento superados en CI previa.
 - [x] Fuentes locales, imágenes adaptativas y galería sin iframes externos.
 - [x] Página 404 personalizada y mejoras de contraste y navegación por teclado incorporadas.
-- [x] Corregir el fallo del enlace de salto al contenido detectado en CI: CSS sin desplazamiento, destino main y comprobación de visibilidad real. Pendiente resultado de nueva ejecución.
+- [x] Corregir el fallo del enlace de salto al contenido detectado en CI: CSS sin desplazamiento, destino main y comprobación de visibilidad real. La ejecución 48767454757 superó esa comprobación en portada y catálogo, pero se detuvo al comprobar los enlaces dentro de acordeones cerrados.
+- [x] Ajustar prueba del catálogo para usar el árbol de accesibilidad real de Chromium, comprobar los 12 acordeones abiertos/cerrados con teclado y añadir nombres específicos a los enlaces de trabajos reales.
 - [ ] Verificar CI completa después de las correcciones de accesibilidad.
 - [ ] Revisión visual final (móvil, escritorio y otros navegadores) y lectores de pantalla.
 - [ ] Fotografías propias autorizadas y optimizadas; retirar imágenes de muestra.

@@ -17,6 +17,17 @@ export async function checkQuality(browser){
     await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
     try{
       const page=await context.newPage();
+      const cdp=await context.newCDPSession(page);
+      // Chromium expone el árbol de accesibilidad real, que excluye el contenido
+      // de un details cerrado y calcula el nombre accesible según el navegador.
+      async function assertNamedLinks(label){
+        const {nodes}=await cdp.send('Accessibility.getFullAXTree');
+        const links=nodes.filter(n=>!n.ignored&&n.role?.value==='link');
+        assert.ok(links.length>0,'Missing accessible links '+label);
+        const unnamed=links.filter(n=>!String(n.name?.value||'').trim()).map(n=>({id:n.nodeId,domId:n.backendDOMNodeId,url:n.properties?.find(p=>p.name==='url')?.value?.value}));
+        assert.deepEqual(unnamed,[],'Unnamed accessible links '+label);
+        return links.length;
+      }
       const pageErrors=[];
       page.on('pageerror',error=>pageErrors.push(error.message));
       for(const path of [...routes,'404.html']){
@@ -48,21 +59,37 @@ export async function checkQuality(browser){
         assert.equal(await page.locator('main').count(),1,'Main landmark '+path);
         assert.equal(await page.locator('h1').count(),1,'H1 '+path);
         const data=await page.evaluate(()=>{
-          const visible=el=>el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
-          const name=el=>el.getAttribute('aria-label')||el.innerText?.trim()||el.getAttribute('title')||el.querySelector('img')?.alt||'';
+          const visible=el=>el.checkVisibility({checkVisibilityCSS:true,contentVisibilityAuto:true})&&el.getClientRects().length>0;
           const links=[...document.querySelectorAll('a[href]')];
           const tel=links.filter(el=>el.getAttribute('href').startsWith('tel:')).map(el=>el.getAttribute('href'));
           const wa=links.filter(el=>el.href.startsWith('https://wa.me/')).map(el=>el.href);
           const unsafe=links.filter(el=>el.target==='_blank'&&!el.relList.contains('noopener')&&!el.relList.contains('noreferrer')).map(el=>el.href);
-          const unnamed=links.filter(el=>visible(el)&&!name(el)&&!el.getAttribute('aria-labelledby')).map(el=>el.href);
           const ctas=[...document.querySelectorAll('.pill.wa,.header-whatsapp,.menu-whatsapp,.footer-contact .footer-whatsapp')].filter(el=>visible(el)&&getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)').map(el=>({selector:el.className,bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color}));
-          return {tel,wa,unsafe,unnamed,ctas,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
+          return {tel,wa,unsafe,ctas,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
         });
         assert.ok(data.tel.length&&data.wa.length,'Missing contact paths '+path);
         assert.ok(data.tel.every(href=>href==='tel:'+phone),'Wrong telephone '+path);
         assert.ok(data.wa.every(href=>new URL(href).pathname==='/'+phone.slice(1)),'Wrong WhatsApp number '+path);
         assert.deepEqual(data.unsafe,[],'Unsafe new tab links '+path);
-        assert.deepEqual(data.unnamed,[],'Unnamed visible link '+path);
+        await assertNamedLinks(path||'/');
+        if(path==='servicios/'){
+          const cards=page.locator('.service-card');
+          assert.equal(await cards.count(),12,'Service catalog size');
+          assert.equal(await page.locator('.service-card[open]').count(),0,'Initial catalog closed');
+          for(const card of await cards.all()){
+            const id=await card.getAttribute('id');
+            // Closed content must not appear in the accessible link collection.
+            assert.equal(await card.getByRole('link').count(),0,'Closed card exposes links '+id);
+            await card.locator('summary').focus();
+            await page.keyboard.press('Enter');
+            assert.equal(await card.getAttribute('open'),'','Keyboard opens '+id);
+            assert.ok(await card.getByRole('link',{name:/Más sobre/}).isVisible(),'Service detail link '+id);
+            assert.ok(await card.getByRole('link',{name:/Consultar presupuesto/}).isVisible(),'Service contact link '+id);
+            await assertNamedLinks('servicios/#'+id+' (open)');
+            await page.keyboard.press('Enter');
+            assert.equal(await card.getAttribute('open'),null,'Keyboard closes '+id);
+          }
+        }
         for(const cta of data.ctas){
           const rgb=value=>value.match(/[\d.]+/g).slice(0,3).map(Number);
           assert.ok(ratio(rgb(cta.bg),rgb(cta.fg))>=4.5,'Contact CTA contrast '+path+' '+JSON.stringify(cta));
@@ -83,7 +110,7 @@ export async function checkQuality(browser){
         assert.equal(await menu.getAttribute('aria-expanded'),'false');
         assert.equal(await menu.evaluate(el=>document.activeElement===el),true);
       }
-      console.log('Quality '+width+'px: '+(routes.length+1)+' templates; keyboard skip, contact destinations, visible link names, safe tabs, CTA contrast and browser errors.');
+      console.log('Quality '+width+'px: '+(routes.length+1)+' templates; keyboard skip, contact destinations, accessible link names, catalog keyboard interaction, safe tabs, CTA contrast and browser errors.');
     }finally{await context.close();}
   }
   console.log('Quality checks: '+contacts+' contact link occurrences; '+controls+' CTA contrast occurrences. No external delivery test or WCAG certification.');
