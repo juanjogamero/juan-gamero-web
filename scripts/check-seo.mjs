@@ -28,6 +28,9 @@ async function inspectBuild(browser, root, production){
   const origin = new URL(base).origin;
   const actualRoutes = walk(root).filter(file => file.endsWith(sep+'index.html')).map(file => relative(root,file).split(sep).join('/').replace(/index\.html$/,''));
   assert.deepEqual(actualRoutes.sort(), [...routes].sort(), 'Generated HTML and SEO registry differ');
+  const errorPage = readFileSync(join(root,'404.html'),'utf8');
+  assert.match(errorPage,/name="robots" content="noindex, nofollow"/,'404 must not be indexable');
+  assert.ok(!errorPage.includes('rel="canonical"'),'404 canonical not allowed');
   const robots = readFileSync(join(root,'robots.txt'),'utf8');
   assert.match(robots,/Allow: \//);
   assert.equal(robots.includes('Sitemap:'),production,'robots sitemap mode');

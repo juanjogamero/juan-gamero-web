@@ -72,3 +72,7 @@ Base en Casariche. Cobertura en pueblos cercanos como Herrera, Estepa, Pedrera, 
 Se han añadido aviso legal, política de privacidad y política de cookies como borradores de vista previa, accesibles desde el footer. La página de contacto incluye información básica de tratamiento. Las rutas legales quedan noindex y fuera del sitemap de contenido (34 URLs). Favicon SVG local provisional de iniciales JG.
 
 La compilación publicable de producción está bloqueada hasta completar los campos y revisión de `src/data/legal.mjs`. La CI comprueba el bloqueo y utiliza una compilación de auditoría aislada en un directorio temporal. La vista previa se sigue desplegando con noindex. No se han cambiado DNS, hosting ni HTTPS. Véase [checklist de lanzamiento](docs/launch-checklist.md).
+
+## Control de calidad final
+
+Se añade una página 404 propia (no indexable, fuera del registro editorial y del sitemap), navegación rápida al contenido mediante teclado, estilos de foco visibles, movimiento reducido y contraste reforzado en los botones verdes de contacto. `scripts/check-quality.mjs` revisa todas las páginas y el HTML 404 a 390 y 1280 px, enlaces visibles sin nombre, destinos tel/WhatsApp, enlaces externos en pestañas nuevas, contraste de CTA y errores de JavaScript. No equivale a una auditoría WCAG completa ni comprueba que una llamada o mensaje llegue al titular. El estado HTTP 404 para rutas inexistentes se debe verificar en el alojamiento definitivo.

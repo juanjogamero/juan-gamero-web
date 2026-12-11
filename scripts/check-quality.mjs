@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { seoPages } from '../src/data/seo.mjs';
+const base='http://127.0.0.1:4321/juan-gamero-web/';
+const origin=new URL(base).origin;
+const phone='+34675731867';
+const luminance=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+const ratio=(a,b)=>{const l=[luminance(a),luminance(b)].sort((x,y)=>y-x);return (l[0]+.05)/(l[1]+.05);};
+export async function checkQuality(browser){
+  const routes=Object.keys(seoPages);
+  const html404=readFileSync('dist/404.html','utf8');
+  assert.ok(html404.includes('No encontramos esta página.'),'Custom error content');
+  assert.ok(!html404.includes('rel="canonical"'),'Error is not canonical');
+  let contacts=0,controls=0;
+  for(const width of [390,1280]){
+    const context=await browser.newContext({viewport:{width,height:width===390?844:900},isMobile:width===390,hasTouch:width===390,reducedMotion:'reduce'});
+    await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+    try{
+      const page=await context.newPage();
+      const pageErrors=[];
+      page.on('pageerror',error=>pageErrors.push(error.message));
+      for(const path of [...routes,'404.html']){
+        const response=await page.goto(base+path,{waitUntil:'load'});
+        assert.ok(response?.status()===200||(path==='404.html'&&response?.status()===404),'Navigation '+path);
+        const skip=page.locator('.skip-to-content');
+        assert.equal(await skip.count(),1,'Skip link '+path);
+        await page.keyboard.press('Tab');
+        assert.equal(await skip.evaluate(el=>document.activeElement===el),true,'First keyboard stop '+path);
+        const focusBox=await skip.boundingBox();
+        assert.ok(focusBox&&focusBox.y>=0&&focusBox.height>=44,'Visible skip control '+path);
+        await page.keyboard.press('Enter');
+        assert.equal(await page.locator('#inicio').evaluate(el=>document.activeElement===el),true,'Skip destination '+path);
+        assert.equal(await page.locator('main').count(),1,'Main landmark '+path);
+        assert.equal(await page.locator('h1').count(),1,'H1 '+path);
+        const data=await page.evaluate(()=>{
+          const visible=el=>el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
+          const name=el=>el.getAttribute('aria-label')||el.innerText?.trim()||el.getAttribute('title')||el.querySelector('img')?.alt||'';
+          const links=[...document.querySelectorAll('a[href]')];
+          const tel=links.filter(el=>el.getAttribute('href').startsWith('tel:')).map(el=>el.getAttribute('href'));
+          const wa=links.filter(el=>el.href.startsWith('https://wa.me/')).map(el=>el.href);
+          const unsafe=links.filter(el=>el.target==='_blank'&&!el.relList.contains('noopener')&&!el.relList.contains('noreferrer')).map(el=>el.href);
+          const unnamed=links.filter(el=>visible(el)&&!name(el)&&!el.getAttribute('aria-labelledby')).map(el=>el.href);
+          const ctas=[...document.querySelectorAll('.pill.wa,.header-whatsapp,.menu-whatsapp,.footer-contact .footer-whatsapp')].filter(el=>visible(el)&&getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)').map(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color}));
+          return {tel,wa,unsafe,unnamed,ctas,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
+        });
+        assert.ok(data.tel.length&&data.wa.length,'Missing contact paths '+path);
+        assert.ok(data.tel.every(href=>href==='tel:'+phone),'Wrong telephone '+path);
+        assert.ok(data.wa.every(href=>new URL(href).pathname==='/'+phone.slice(1)),'Wrong WhatsApp number '+path);
+        assert.deepEqual(data.unsafe,[],'Unsafe new tab links '+path);
+        assert.deepEqual(data.unnamed,[],'Unnamed visible link '+path);
+        for(const cta of data.ctas){
+          const rgb=value=>value.match(/[\d.]+/g).slice(0,3).map(Number);
+          assert.ok(ratio(rgb(cta.bg),rgb(cta.fg))>=4.5,'Contact CTA contrast '+path+' '+JSON.stringify(cta));
+          controls++;
+        }
+        assert.ok(data.overflow<=2,'Horizontal overflow '+path);
+        contacts+=data.tel.length+data.wa.length;
+        assert.deepEqual(pageErrors,[],'Browser errors '+path);
+      }
+      // Exercise mobile menu keyboard close and focus restoration.
+      if(width===390){
+        await page.goto(base,{waitUntil:'load'});
+        const menu=page.locator('#header-menu-button');
+        await menu.focus();
+        await page.keyboard.press('Enter');
+        assert.equal(await menu.getAttribute('aria-expanded'),'true');
+        await page.keyboard.press('Escape');
+        assert.equal(await menu.getAttribute('aria-expanded'),'false');
+        assert.equal(await menu.evaluate(el=>document.activeElement===el),true);
+      }
+      console.log('Quality '+width+'px: '+(routes.length+1)+' templates; keyboard skip, contact destinations, visible link names, safe tabs, CTA contrast and browser errors.');
+    }finally{await context.close();}
+  }
+  console.log('Quality checks: '+contacts+' contact link occurrences; '+controls+' CTA contrast occurrences. No external delivery test or WCAG certification.');
+}

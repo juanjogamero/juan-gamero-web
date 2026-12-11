@@ -47,6 +47,19 @@ const indexable = isProduction && isIndexableRoute(route === '/' ? '' : route,se
     <slot name="head" />
   </head>
   <body>
+    <a class="skip-to-content" href="#inicio">Saltar al contenido principal</a>
     <slot />
   </body>
 </html>
+<script>
+  const skip = document.querySelector<HTMLAnchorElement>('.skip-to-content');
+  const target = document.getElementById('inicio');
+  if (skip && target) {
+    target.tabIndex = -1;
+    skip.addEventListener('click', event => {
+      event.preventDefault();
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start',behavior:'instant'});
+    });
+  }
+</script>

@@ -26,3 +26,10 @@ Estado: borradores legales y preparación técnica. No se ha modificado DNS ni p
 - [ ] Medir Lighthouse móvil/escritorio y vigilar Core Web Vitals de campo cuando haya datos.
 
 La CI permite una compilación de auditoría exclusivamente en un directorio temporal gamero-seo-*; el artefacto desplegado en GitHub Pages sigue siendo preview noindex. No copiar ni publicar el artefacto de auditoría.
+
+## Control de calidad adicional
+
+- [ ] Revisar visualmente todas las familias de plantillas con fotografías reales y distintos navegadores/dispositivos, no solo Chromium.
+- [ ] Comprobar navegación con teclado, lectores de pantalla y contraste del resto de contenidos (la CI cubre controles de contacto y salto al contenido, no certificación WCAG).
+- [ ] Probar una llamada y un mensaje de presupuesto con el cliente, sin enviar datos de terceros.
+- [ ] Comprobar respuesta HTTP 404 real en una URL inexistente del alojamiento definitivo y que la página 404 no aparezca en el sitemap.

@@ -26,7 +26,7 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
     </a>
 
     <nav class="header-nav" aria-label="Navegación principal">
-      <a href={home+"#inicio"}><span class="nav-label">Inicio</span></a>
+      <a href={home+"#inicio"} aria-current={!innerPage ? "page" : undefined}><span class="nav-label">Inicio</span></a>
       <a href={servicesUrl} aria-current={isServices ? "page" : undefined}><span class="nav-label">Servicios</span></a>
       <a href={galleryUrl} aria-current={isGallery ? "page" : undefined}><span class="nav-label">Galería</span></a>
       <a href={contactUrl} aria-current={isContact ? "page" : undefined}><span class="nav-label">Contacto</span></a>
