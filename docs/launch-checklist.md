@@ -1,0 +1,28 @@
+# Revisión previa a publicación definitiva
+
+Estado: borradores legales y preparación técnica. No se ha modificado DNS ni publicado el dominio. No existe certificación de cumplimiento jurídico.
+
+## Titular y tratamientos (bloqueantes)
+
+- [ ] Confirmar razón social/nombre fiscal, NIF, domicilio profesional completo, correo de contacto y canal para derechos.
+- [ ] Confirmar registro mercantil/autorizaciones cuando correspondan.
+- [ ] Identificar alojamiento definitivo y proveedores; revisar contratos de encargo, destinatarios, transferencias y garantías.
+- [ ] Confirmar finalidades, bases jurídicas y plazos de conservación de consultas, presupuestos, facturación y registros; otros tratamientos/DPD cuando procedan.
+- [ ] Sustituir fotografías de Pexels por originales autorizados y optimizados localmente; comprobar también licencias.
+- [ ] Inventariar cookies, almacenamiento local, peticiones y registros en navegador limpio antes y después de interacciones. Revisar WhatsApp, Instagram, alojamiento y Pexels. Actualmente Instagram es enlace externo, no iframe.
+- [ ] Si existen tecnologías no necesarias, bloquearlas hasta consentimiento; ofrecer aceptar/rechazar en igualdad y retirada sencilla. Revisar con asesoría.
+- [ ] Revisar páginas legales con titular y asesoría; rellenar src/data/legal.mjs y marcar reviewed únicamente después de completar la revisión.
+
+## Dominio y publicación
+
+- [ ] Confirmar proveedor de hosting y control de metalicasgamero.es (no se ha asumido la plataforma).
+- [ ] Guardar copia de la web y DNS actuales; inventariar URLs anteriores y crear redirecciones 301 equivalentes cuando proceda.
+- [ ] Mantener registros de correo MX, SPF, DKIM y DMARC intactos; cambiar solo los registros web que indique el proveedor.
+- [ ] Configurar HTTPS y redirecciones HTTP→HTTPS, www→dominio canónico y variantes de barra final; validar que no haya bucles.
+- [ ] Verificar favicon, páginas legales, teléfonos, WhatsApp, fotos y textos con el cliente.
+- [ ] Ejecutar DEPLOY_TARGET=production PUBLIC_SITE_STAGE=production npm run build (bloqueado hasta legalReady); publicar dist/ solo después de la aprobación.
+- [ ] Comprobar HTTP 200, canonical, robots y sitemap del dominio real; comprobar 404 y redirecciones.
+- [ ] Verificar propiedad de dominio en Search Console mediante TXT DNS; no inventar token. Enviar sitemap.xml después del lanzamiento.
+- [ ] Medir Lighthouse móvil/escritorio y vigilar Core Web Vitals de campo cuando haya datos.
+
+La CI permite una compilación de auditoría exclusivamente en un directorio temporal gamero-seo-*; el artefacto desplegado en GitHub Pages sigue siendo preview noindex. No copiar ni publicar el artefacto de auditoría.

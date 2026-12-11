@@ -4,9 +4,10 @@ import { existsSync } from 'node:fs';
 import { seoPages } from '../src/data/seo.mjs';
 import { checkSEO } from './check-seo.mjs';
 import { checkPerformance } from './check-performance.mjs';
+import { legalRoutes } from '../src/data/legal.mjs';
 
 const base = 'http://127.0.0.1:4321/juan-gamero-web/';
-const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/', 'servicios/puertas-de-hierro/', 'servicios/barandas-de-hierro/', 'servicios/forja/', 'servicios/tejados-de-chapa/', 'servicios/porches-metalicos/', 'servicios/cubiertas-translucidas/', 'servicios/cerramientos-metalicos/', 'servicios/puertas-para-granjas/', 'servicios/soldadura-y-reparaciones/', 'servicios/piezas-metalicas/', 'servicios/puertas-automaticas/', 'zonas/casariche/', 'zonas/herrera/', 'zonas/estepa/', 'zonas/badolatosa/', 'zonas/pedrera/', 'zonas/la-roda-de-andalucia/', 'zonas/puente-genil/', 'zonas/osuna/', 'zonas/corcoya/', 'zonas/lora-de-estepa/', 'zonas/alameda/', 'zonas/marinaleda/', 'zonas/gilena/', 'zonas/aguadulce/', 'zonas/el-rubio/', 'zonas/sierra-de-yeguas/', 'zonas/palenciana/', 'zonas/benameji/'];
+const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/', 'servicios/puertas-de-hierro/', 'servicios/barandas-de-hierro/', 'servicios/forja/', 'servicios/tejados-de-chapa/', 'servicios/porches-metalicos/', 'servicios/cubiertas-translucidas/', 'servicios/cerramientos-metalicos/', 'servicios/puertas-para-granjas/', 'servicios/soldadura-y-reparaciones/', 'servicios/piezas-metalicas/', 'servicios/puertas-automaticas/', 'zonas/casariche/', 'zonas/herrera/', 'zonas/estepa/', 'zonas/badolatosa/', 'zonas/pedrera/', 'zonas/la-roda-de-andalucia/', 'zonas/puente-genil/', 'zonas/osuna/', 'zonas/corcoya/', 'zonas/lora-de-estepa/', 'zonas/alameda/', 'zonas/marinaleda/', 'zonas/gilena/', 'zonas/aguadulce/', 'zonas/el-rubio/', 'zonas/sierra-de-yeguas/', 'zonas/palenciana/', 'zonas/benameji/', ...legalRoutes];
 const executablePath = ['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].find(existsSync);
 const browser = await chromium.launch({headless:true,...(executablePath?{executablePath}:{}),args:['--no-sandbox']});
 assert.deepEqual(Object.keys(seoPages).sort(),[...routes].sort(),'Every page must have an SEO record');
@@ -47,7 +48,7 @@ try {
       if(width<=740){
         const nav=page.locator('.mobile-tabbar');
         assert.equal(await nav.locator('a').count(),4);
-        assert.equal(await nav.locator('[aria-current="page"]').count(),1);
+        assert.equal(await nav.locator('[aria-current="page"]').count(),legalRoutes.includes(path)?0:1);
         assert.ok(await nav.isVisible());
         const menu=page.locator('#header-menu-button');
         const dropdown=page.locator('#header-mobile-nav');

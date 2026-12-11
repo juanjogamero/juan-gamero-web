@@ -27,13 +27,13 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
       <div class="filters" aria-label="Filtrar por tipo de trabajo">
         {categories.map(c=><button type="button" class:list={['filter',{'active':c.id==='todos'}]} data-filter={c.id} aria-pressed={c.id==='todos'?'true':'false'}>{c.label}</button>)}
       </div>
-      <p class="source-note">Selección de publicaciones del Instagram del taller. Pulsa «Cargar publicación» para ver sus fotos sin salir de la web o abre la publicación original. Instagram solo se conecta cuando decides cargarla.</p>
+      <p class="source-note">Selección de publicaciones del Instagram del taller. Abre cada publicación en Instagram para ver las fotos originales. La galería no carga contenido incrustado ni se conecta a Instagram automáticamente. <a href={home+'politica-de-cookies/'}>Información sobre servicios externos</a>.</p>
       <div class="gallery-grid" data-gallery-grid>
         {projects.map((p,i)=>(
           <article class="project-card" id={p.code} data-project data-category={p.category}>
             <div class="project-media" data-embed-media={!p.image ? "" : undefined}>
               {p.image ? <img src={home+p.image} alt={p.title} loading="lazy" decoding="async"/> :
-              <div class="embed-preview"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="9"/><circle cx="24" cy="24" r="8"/><circle cx="34" cy="14" r="1.5" fill="currentColor"/></svg><p>Publicación original de Instagram</p><a class="pill embed-load" href={postUrl(p.code)} target="_blank" rel="noopener noreferrer" data-load-embed data-embed-url={postUrl(p.code)+'embed/'} data-embed-title={'Publicación de Instagram: '+p.title} aria-label={'Cargar publicación de Instagram: '+p.title}>Cargar publicación <span aria-hidden="true">↗</span></a><small>Al cargarla, se establece una conexión con Instagram.</small></div>}
+              <div class="embed-preview"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="9"/><circle cx="24" cy="24" r="8"/><circle cx="34" cy="14" r="1.5" fill="currentColor"/></svg><p>Publicación original de Instagram</p><a class="pill embed-load" href={postUrl(p.code)} target="_blank" rel="noopener noreferrer" aria-label={'Abrir publicación de Instagram: '+p.title}>Ver en Instagram <span aria-hidden="true">↗</span></a><small>Se abre un servicio externo en otra pestaña. Consulta la política de cookies y privacidad.</small></div>}
             </div>
             <div class="project-info">
               <p class="project-tag">{label(p.category)}</p>
@@ -55,23 +55,7 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
   <FooterInteractive />
 </BaseLayout>
 <script>
-  // Sin interacción, ninguna publicación de terceros realiza peticiones.
-  for(const link of document.querySelectorAll<HTMLAnchorElement>('[data-load-embed]')){
-    link.addEventListener('click',event=>{
-      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
-      const media=link.closest<HTMLElement>('[data-embed-media]');
-      const url=link.dataset.embedUrl;
-      if(!media||!url)return;
-      event.preventDefault();
-      const frame=document.createElement('iframe');
-      frame.title=link.dataset.embedTitle||'Publicación de Instagram';
-      frame.referrerPolicy='strict-origin-when-cross-origin';
-      frame.setAttribute('scrolling','no');
-      frame.src=url;
-      media.replaceChildren(frame);
-      frame.focus();
-    });
-  }
+  // Las publicaciones se abren mediante enlaces externos; no se crean iframes.
   const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
   const cards = [...document.querySelectorAll<HTMLElement>('[data-project]')];
   const counter = document.querySelector<HTMLElement>('[data-result-count]');

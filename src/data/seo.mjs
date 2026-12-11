@@ -371,5 +371,38 @@ export const seoPages = {
       "barandas en Benamejí"
     ],
     "intent": "Consultar rejas y puertas y pequeños encargos en Benamejí"
+  },
+  "aviso-legal/": {
+    "focus": "aviso legal de Juan Gamero",
+    "title": "Aviso legal | Carpintería Metálica Juan Gamero",
+    "description": "Información sobre la titularidad, finalidad y condiciones de uso de la web de Carpintería Metálica Juan Gamero.",
+    "secondary": [
+      "titular de la web",
+      "condiciones de uso"
+    ],
+    "intent": "Consultar información legal del prestador",
+    "indexable": false
+  },
+  "politica-de-privacidad/": {
+    "focus": "política de privacidad de Juan Gamero",
+    "title": "Política de privacidad | Juan Gamero",
+    "description": "Información sobre el tratamiento de datos al consultar trabajos de carpintería metálica y solicitar presupuestos a Juan Gamero.",
+    "secondary": [
+      "protección de datos",
+      "derechos de privacidad"
+    ],
+    "intent": "Consultar el tratamiento de datos y los derechos",
+    "indexable": false
+  },
+  "politica-de-cookies/": {
+    "focus": "política de cookies de Juan Gamero",
+    "title": "Política de cookies | Juan Gamero",
+    "description": "Información sobre cookies, almacenamiento y servicios externos utilizados en la web de Carpintería Metálica Juan Gamero.",
+    "secondary": [
+      "servicios externos",
+      "preferencias de privacidad"
+    ],
+    "intent": "Consultar tecnologías y servicios externos",
+    "indexable": false
   }
 };

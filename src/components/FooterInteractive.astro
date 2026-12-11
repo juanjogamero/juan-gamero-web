@@ -105,6 +105,11 @@ const nav = [
           </div>
         </div>
       </div>
+      <nav class="footer-legal" aria-label="Información legal">
+        <a href={home+'aviso-legal/'}>Aviso legal</a>
+        <a href={home+'politica-de-privacidad/'}>Privacidad</a>
+        <a href={home+'politica-de-cookies/'}>Cookies</a>
+      </nav>
       <div class="footer-bottom">
         <a class="footer-mark" href={home+"#inicio"}>Juan Gamero<span>CARPINTERÍA METÁLICA</span></a>
         <p>© {new Date().getFullYear()} Carpintería Metálica Juan Gamero</p>
@@ -244,4 +249,7 @@ const nav = [
   @media(max-width:740px){.footer-contact .footer-whatsapp{background:#25D366;color:#fff;border-color:#25D366}.footer-whatsapp-mark{width:24px;height:24px}.footer-whatsapp-mark .whatsapp-brand-icon{width:21px;height:21px}}
   /* Mantener compacta la cobertura ampliada en móvil. */
   @media(max-width:740px){.footer-areas{grid-column:1/-1;grid-row:2}.footer-areas ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.footer-contact{grid-row:3}}
+  .footer-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:24px;padding-top:12px;border-top:1px solid #ffffff30}
+  .footer-legal a{display:inline-flex;align-items:center;min-height:44px;color:#d5ded7;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+  .footer-legal a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 </style>

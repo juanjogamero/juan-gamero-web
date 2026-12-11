@@ -66,11 +66,11 @@ export async function checkPerformance(browser){
         if(route==='galeria/'){
           assert.equal(instagramRequests,0,'Instagram connected before consent');
           assert.equal(await page.locator('.project-media iframe').count(),0);
-          const button=page.locator('[data-load-embed]').first();
-          const request=page.waitForRequest(r=>r.url().includes('instagram.com/p/')&&r.url().endsWith('/embed/'));
-          await button.click();await request;
-          assert.equal(await page.locator('.project-media iframe').count(),1);
-          assert.equal(instagramRequests,1,'Only selected embed should load');
+          assert.equal(await page.locator('[data-load-embed]').count(),0);
+          const links=await page.locator('.embed-load').evaluateAll(nodes=>nodes.map(node=>({href:node.getAttribute('href'),target:node.getAttribute('target')})));
+          assert.equal(links.length,8);
+          assert.ok(links.every(link=>/^https:\/\/www\.instagram\.com\/p\//.test(link.href)&&link.target==='_blank'));
+          assert.equal(instagramRequests,0,'No Instagram requests without leaving site');
           assert.ok(await page.locator('.original-link').first().getAttribute('href'));
         }
         console.log('Performance '+width+'px '+(route||'/')+': '+kb(metrics.localBytes)+' KiB local response bodies; '+kb(metrics.scriptStyleBytes)+' KiB decoded JS/CSS; '+kb(metrics.fontBytes)+' KiB fonts. External photos blocked for deterministic test.');

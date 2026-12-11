@@ -2,7 +2,7 @@
 
 Web de **Carpintería Metálica Juan Gamero**.
 
-**Estado:** 34 páginas de contenido: portada, servicios, galería, contacto, 12 servicios y 18 localidades. Vista previa protegida contra indexación.
+**Estado:** 34 páginas de contenido y 3 páginas legales provisionales: portada, servicios, galería, contacto, 12 servicios y 18 localidades. Vista previa protegida contra indexación.
 
 ## Tecnología
 
@@ -62,7 +62,13 @@ Base en Casariche. Cobertura en pueblos cercanos como Herrera, Estepa, Pedrera, 
 
 - Manrope Variable se sirve desde el mismo origen mediante Fontsource 5.2.8 (OFL-1.1), conservando el diseño tipográfico y evitando las peticiones a Google Fonts. La licencia se copia al artefacto.
 - Las nueve fotografías ilustrativas de portada utilizan `srcset` y `sizes`; la primera conserva prioridad alta, las ocho siguientes carga diferida. Pexels sigue siendo un proveedor externo hasta disponer de fotos propias y optimizadas localmente.
-- La galería no carga iframes de Instagram hasta que el visitante selecciona una publicación. Se conservan enlaces directos y filtros; sin JavaScript el enlace abre Instagram.
+- La galería no carga iframes de Instagram; se conservan enlaces directos y filtros, incluso sin JavaScript. No habilitar incrustaciones hasta revisar el tratamiento del proveedor.
 - El encabezado interior no escucha el scroll; la portada agrupa el trabajo en requestAnimationFrame.
-- La CI ejecuta `scripts/check-performance.mjs`: 34 HTML, fuentes locales, presupuesto de transferencia local y JS/CSS, comprobaciones en móvil y escritorio de siete rutas y activación individual de Instagram. Es una prueba determinista con recursos externos bloqueados/simulados, no un informe PageSpeed ni datos de usuarios reales.
+- La CI ejecuta `scripts/check-performance.mjs`: 34 HTML, fuentes locales, presupuesto de transferencia local y JS/CSS, comprobaciones en móvil y escritorio de siete rutas y ausencia de conexiones automáticas a Instagram. Es una prueba determinista con recursos externos bloqueados/simulados, no un informe PageSpeed ni datos de usuarios reales.
 - Para la fase de lanzamiento, realizar Lighthouse móvil/escritorio con los recursos externos reales y revisar LCP, CLS e INP en Search Console cuando existan datos de campo. No activar indexación hasta completar la revisión de producción.
+
+## Preparación legal y lanzamiento
+
+Se han añadido aviso legal, política de privacidad y política de cookies como borradores de vista previa, accesibles desde el footer. La página de contacto incluye información básica de tratamiento. Las rutas legales quedan noindex y fuera del sitemap de contenido (34 URLs). Favicon SVG local provisional de iniciales JG.
+
+La compilación publicable de producción está bloqueada hasta completar los campos y revisión de `src/data/legal.mjs`. La CI comprueba el bloqueo y utiliza una compilación de auditoría aislada en un directorio temporal. La vista previa se sigue desplegando con noindex. No se han cambiado DNS, hosting ni HTTPS. Véase [checklist de lanzamiento](docs/launch-checklist.md).

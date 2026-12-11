@@ -4,7 +4,8 @@ import { join, relative, resolve, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { seoPages } from '../src/data/seo.mjs';
-import { productionOrigin, productionUrl } from '../src/data/site.mjs';
+import { productionOrigin, productionUrl, isIndexableRoute } from '../src/data/site.mjs';
+import { legalReady } from '../src/data/legal.mjs';
 
 const routes = Object.keys(seoPages);
 const keys = ['focus','title','description'];
@@ -35,7 +36,7 @@ async function inspectBuild(browser, root, production){
   if(production){
     const xml = readFileSync(sitemapFile,'utf8');
     const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]);
-    assert.deepEqual(locs.sort(),routes.map(productionUrl).sort(),'Sitemap URLs');
+    assert.deepEqual(locs.sort(),routes.filter(route=>isIndexableRoute(route,seoPages)).map(productionUrl).sort(),'Sitemap URLs');
     assert.ok(robots.includes('Sitemap: '+productionUrl('sitemap.xml')));
   }
   const context = await browser.newContext({javaScriptEnabled:true});
@@ -60,15 +61,16 @@ async function inspectBuild(browser, root, production){
         };
       },html);
       const seo=seoPages[route];
+      const indexable=production&&isIndexableRoute(route,seoPages);
       assert.equal(record.title,seo.title,'Title '+route);
       assert.deepEqual(record.description,[seo.description],'Description '+route);
       assert.deepEqual(record.ogTitle,[seo.title],'OG title '+route);
       assert.deepEqual(record.ogDescription,[seo.description],'OG description '+route);
       assert.deepEqual(record.twitterTitle,[seo.title],'Twitter title '+route);
       assert.deepEqual(record.twitterDescription,[seo.description],'Twitter description '+route);
-      assert.deepEqual(record.robots,[production?'index, follow, max-image-preview:large':'noindex, nofollow'],'Robots '+route);
-      assert.deepEqual(record.canonical,production?[productionUrl(route)]:[],'Canonical '+route);
-      assert.deepEqual(record.ogUrl,production?[productionUrl(route)]:[],'OG URL '+route);
+      assert.deepEqual(record.robots,[indexable?'index, follow, max-image-preview:large':'noindex, nofollow'],'Robots '+route);
+      assert.deepEqual(record.canonical,indexable?[productionUrl(route)]:[],'Canonical '+route);
+      assert.deepEqual(record.ogUrl,indexable?[productionUrl(route)]:[],'OG URL '+route);
       assert.ok(record.h1.length===1 && record.h1[0],'H1 '+route);
       assert.equal(record.lang,'es','Language '+route);
       assert.equal(record.missingAlt,0,'Missing img alt '+route);
@@ -109,8 +111,11 @@ async function inspectBuild(browser, root, production){
 export async function checkSEO(browser){
   await inspectBuild(browser,resolve('dist'),false);
   const productionDir=mkdtempSync(join(tmpdir(),'gamero-seo-'));
+  if(!legalReady){
+    assert.throws(()=>execFileSync('npm',['run','build'],{stdio:'pipe',env:{...process.env,DEPLOY_TARGET:'production',PUBLIC_SITE_STAGE:'production',SEO_OUTPUT_DIR:productionDir,SEO_AUDIT_BUILD:'0'}}),error=>String(error.stderr||error.stdout).includes('Publicación bloqueada'),'Unreviewed production build must fail');
+  }
   try{
-    execFileSync('npm',['run','build'],{stdio:'inherit',env:{...process.env,DEPLOY_TARGET:'production',PUBLIC_SITE_STAGE:'production',SEO_OUTPUT_DIR:productionDir}});
+    execFileSync('npm',['run','build'],{stdio:'inherit',env:{...process.env,DEPLOY_TARGET:'production',PUBLIC_SITE_STAGE:'production',SEO_OUTPUT_DIR:productionDir,SEO_AUDIT_BUILD:'1'}});
     await inspectBuild(browser,productionDir,true);
   }finally{rmSync(productionDir,{recursive:true,force:true});}
 }
