@@ -3,7 +3,7 @@ const phone = '+34675731867';
 const whatsapp = 'https://wa.me/34675731867?text='+encodeURIComponent('Hola Juan, me gustaría consultar un trabajo de carpintería metálica.');
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const servicesUrl = home + 'servicios/';
-const isServices = Astro.url.pathname.replace(/\/?$/, '/').startsWith(servicesUrl);
+const isServices = Astro.url.pathname.replace(/\/?$/, '/').startsWith(servicesUrl) || Astro.url.pathname.replace(/\/?$/, '/').startsWith(home+'zonas/');
 const galleryUrl = home + 'galeria/';
 const isGallery = Astro.url.pathname.replace(/\/$/, '') === galleryUrl.replace(/\/$/, '');
 const contactUrl = home + 'contacto/';

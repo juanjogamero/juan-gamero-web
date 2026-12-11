@@ -78,7 +78,7 @@ const schema = {
     </section>
     <section class="service-area" id="zona-servicio" aria-labelledby="area-title">
       <div><p class="kicker"><span></span> CERCA DE TI</p><h2 id="area-title">Desde Casariche,<br/> para toda la zona.</h2><p>Atendemos encargos de carpintería metálica para viviendas, fincas, naves y negocios en localidades cercanas. Si estás en otro municipio, consulta la disponibilidad para tu proyecto.</p></div>
-      <div class="town-list">{towns.map(town=><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{town}</span>)}</div>
+      <div class="town-list">{towns.map(town=><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{town==='Casariche'?<a class="local-town-link" href={home+'zonas/casariche/'}>{town} ↗</a>:town}</span>)}</div>
     </section>
     <section class="service-faq" aria-labelledby="service-faq-title"><div class="faq-panel"><div><p class="kicker"><span></span> ANTES DE EMPEZAR</p><h2 id="service-faq-title">¿Tienes dudas?</h2><p>Cuéntanos qué necesitas y lo vemos contigo. Presupuestos sin compromiso.</p><a class="pill primary" href={home+"contacto/"}>Pedir presupuesto <span aria-hidden="true">↗</span></a></div><div class="questions">
       <details name="services-faq"><summary>¿También hacéis arreglos pequeños?<span aria-hidden="true">+</span></summary><p>Sí, podemos valorar pequeños arreglos, trabajos de soldadura y piezas de hierro a medida. Indícanos qué elemento necesitas reparar o fabricar.</p></details>
@@ -219,4 +219,5 @@ const schema = {
     .service-group,.service-card,.catalog,.service-area,.quick-nav{scroll-margin-top:var(--mobile-anchor-offset)}
   }
   @media(prefers-reduced-motion:reduce){.pill span,.service-expand,.questions summary span{transition:none!important}}
+  .local-town-link{color:inherit;font-weight:750;text-underline-offset:3px}
 </style>

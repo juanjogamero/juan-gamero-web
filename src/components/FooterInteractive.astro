@@ -94,7 +94,7 @@ const nav = [
           </nav>
           <div class="footer-areas">
             <h3>Zona de trabajo</h3>
-            <ul>{towns.map(town=><li>{town}</li>)}</ul>
+            <ul>{towns.map(town=><li>{town==='Casariche'?<a href={home+'zonas/casariche/'}>{town} ↗</a>:town}</li>)}</ul>
           </div>
           <div class="footer-contact">
             <h3>Contacto</h3>

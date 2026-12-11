@@ -45,7 +45,7 @@ const schema={'@context':'https://schema.org','@type':'ContactPage',name:'Contac
     </section>
     <section class="contact-area" aria-labelledby="area-title">
       <div><p class="kicker"><span aria-hidden="true"></span> CERCA DE TI</p><h2 id="area-title">Desde Casariche,<br class="desktop-break"/> para los pueblos cercanos.</h2><p>Atendemos encargos en estas localidades. Si estás en otro municipio, consulta la disponibilidad de tu proyecto.</p><a class="services-link" href={home+'servicios/'}>Conocer los servicios <span aria-hidden="true">↗</span></a></div>
-      <ul class="town-list">{towns.map(town=><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{town}</li>)}</ul>
+      <ul class="town-list">{towns.map(town=><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{town==='Casariche'?<a class="local-town-link" href={home+'zonas/casariche/'}>{town} ↗</a>:town}</li>)}</ul>
     </section>
   </main>
   <FooterInteractive />
@@ -106,4 +106,5 @@ const schema={'@context':'https://schema.org','@type':'ContactPage',name:'Contac
     .request-list p{font-size:15px}.request-intro>p:not(.kicker),.contact-area>div>p:not(.kicker){font-size:16px}
   }
   @media(max-width:350px){.channel{padding:15px 12px;gap:9px}.channel-icon{width:36px}.channel-arrow{width:26px;height:26px}.channel-copy h2{font-size:22px}.channel-copy p{font-size:14px}.town-list{grid-template-columns:1fr}}
+  .local-town-link{color:inherit;font-weight:750;text-underline-offset:3px}
 </style>
