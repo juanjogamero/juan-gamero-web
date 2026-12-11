@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 
 const base = 'http://127.0.0.1:4321/juan-gamero-web/';
-const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/', 'servicios/puertas-de-hierro/', 'servicios/barandas-de-hierro/', 'servicios/forja/', 'servicios/tejados-de-chapa/', 'servicios/porches-metalicos/', 'servicios/cubiertas-translucidas/', 'servicios/cerramientos-metalicos/', 'servicios/puertas-para-granjas/', 'servicios/soldadura-y-reparaciones/'];
+const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/', 'servicios/puertas-de-hierro/', 'servicios/barandas-de-hierro/', 'servicios/forja/', 'servicios/tejados-de-chapa/', 'servicios/porches-metalicos/', 'servicios/cubiertas-translucidas/', 'servicios/cerramientos-metalicos/', 'servicios/puertas-para-granjas/', 'servicios/soldadura-y-reparaciones/', 'servicios/piezas-metalicas/'];
 const executablePath = ['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].find(existsSync);
 const browser = await chromium.launch({headless:true,...(executablePath?{executablePath}:{}),args:['--no-sandbox']});
 let checked=0;
@@ -143,6 +143,13 @@ try {
       await page.locator('.related-links').getByRole('link',{name:'Soldadura y reparaciones'}).click();
       await page.waitForURL(base+'servicios/soldadura-y-reparaciones/');
       assert.match(await page.locator('h1').innerText(),/Soldadura, arreglos y reparaciones/);
+      assert.equal(await nav.locator('[aria-current="page"]').innerText(),'Servicios');
+      assert.ok(await page.locator('.pill.wa').evaluateAll(els=>els.every(el=>getComputedStyle(el).color==='rgb(255, 255, 255)')));
+      await page.locator('.quick-nav a').first().click();
+      await page.waitForURL('**/#tipos');
+      await page.locator('.related-links').getByRole('link',{name:'Piezas y trabajos a medida'}).click();
+      await page.waitForURL(base+'servicios/piezas-metalicas/');
+      assert.match(await page.locator('h1').innerText(),/Piezas y pequeños trabajos de hierro/);
       assert.equal(await nav.locator('[aria-current="page"]').innerText(),'Servicios');
       assert.ok(await page.locator('.pill.wa').evaluateAll(els=>els.every(el=>getComputedStyle(el).color==='rgb(255, 255, 255)')));
       await page.locator('.quick-nav a').first().click();
