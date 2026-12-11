@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { localPages } from '../data/locations';
 import Hero from '../components/Hero.astro';
 import Header from '../components/Header.astro';
 import Features from '../components/Features.astro';
@@ -15,7 +16,7 @@ const schema = {
   '@id': 'https://metalicasgamero.es/#negocio',
   name: 'Carpintería Metálica Juan Gamero',
   description: 'Trabajos de hierro y carpintería metálica a medida en Casariche y pueblos cercanos.',
-  areaServed: ['Casariche', 'Herrera', 'Estepa', 'Badolatosa', 'Pedrera', 'Puente Genil', 'La Roda de Andalucía', 'Osuna'],
+  areaServed: Object.keys(localPages),
   telephone: '+34 675 731 867',
   sameAs: ['https://www.instagram.com/carpinteriametalica.juangamero/'],
   url: 'https://metalicasgamero.es/'

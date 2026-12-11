@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import { seoPages } from '../src/data/seo.mjs';
 
 const base = 'http://127.0.0.1:4321/juan-gamero-web/';
-const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/', 'servicios/puertas-de-hierro/', 'servicios/barandas-de-hierro/', 'servicios/forja/', 'servicios/tejados-de-chapa/', 'servicios/porches-metalicos/', 'servicios/cubiertas-translucidas/', 'servicios/cerramientos-metalicos/', 'servicios/puertas-para-granjas/', 'servicios/soldadura-y-reparaciones/', 'servicios/piezas-metalicas/', 'servicios/puertas-automaticas/', 'zonas/casariche/', 'zonas/herrera/', 'zonas/estepa/', 'zonas/badolatosa/', 'zonas/pedrera/', 'zonas/la-roda-de-andalucia/', 'zonas/puente-genil/', 'zonas/osuna/'];
+const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/', 'servicios/puertas-de-hierro/', 'servicios/barandas-de-hierro/', 'servicios/forja/', 'servicios/tejados-de-chapa/', 'servicios/porches-metalicos/', 'servicios/cubiertas-translucidas/', 'servicios/cerramientos-metalicos/', 'servicios/puertas-para-granjas/', 'servicios/soldadura-y-reparaciones/', 'servicios/piezas-metalicas/', 'servicios/puertas-automaticas/', 'zonas/casariche/', 'zonas/herrera/', 'zonas/estepa/', 'zonas/badolatosa/', 'zonas/pedrera/', 'zonas/la-roda-de-andalucia/', 'zonas/puente-genil/', 'zonas/osuna/', 'zonas/corcoya/', 'zonas/lora-de-estepa/', 'zonas/alameda/', 'zonas/marinaleda/', 'zonas/gilena/', 'zonas/aguadulce/', 'zonas/el-rubio/', 'zonas/sierra-de-yeguas/', 'zonas/palenciana/', 'zonas/benameji/'];
 const executablePath = ['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].find(existsSync);
 const browser = await chromium.launch({headless:true,...(executablePath?{executablePath}:{}),args:['--no-sandbox']});
 assert.deepEqual(Object.keys(seoPages).sort(),[...routes].sort(),'Every page must have an SEO record');
@@ -232,7 +232,7 @@ try {
       assert.equal(await page.locator('.questions details[open]').count(),1);
       await page.locator('.quick-nav a').first().click();
       await page.waitForURL('**/#servicios-locales');
-      for(const [town,slug] of [["Pedrera","pedrera"],["La Roda de Andalucía","la-roda-de-andalucia"],["Puente Genil","puente-genil"],["Osuna","osuna"]]){
+      for(const [town,slug] of [["Pedrera","pedrera"],["La Roda de Andalucía","la-roda-de-andalucia"],["Puente Genil","puente-genil"],["Osuna","osuna"],["Corcoya","corcoya"],["Lora de Estepa","lora-de-estepa"],["Alameda","alameda"],["Marinaleda","marinaleda"],["Gilena","gilena"],["Aguadulce","aguadulce"],["El Rubio","el-rubio"],["Sierra de Yeguas","sierra-de-yeguas"],["Palenciana","palenciana"],["Benamejí","benameji"]]){
         await nav.getByRole('link',{name:'Contacto',exact:true}).click();
         await page.waitForURL(base+'contacto/');
         await page.locator('.contact-area').getByRole('link',{name:town}).click();

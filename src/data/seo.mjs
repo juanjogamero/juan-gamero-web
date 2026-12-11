@@ -261,5 +261,115 @@ export const seoPages = {
       "arreglos de hierro en Osuna"
     ],
     "intent": "Recuperar y adaptar hierro decorativo y accesos"
+  },
+  "zonas/corcoya/": {
+    "focus": "carpintería metálica en Corcoya",
+    "title": "Carpintería metálica en Corcoya | Juan Gamero",
+    "description": "Cancelas, puertas de malla y pequeños arreglos de hierro en Corcoya, pedanía de Badolatosa. Consulta el trabajo con Juan Gamero desde Casariche.",
+    "secondary": [
+      "cancelas en Corcoya",
+      "puertas de malla en Corcoya",
+      "soldadura en Corcoya"
+    ],
+    "intent": "Consultar cancelas y soldadura y pequeños encargos en Corcoya"
+  },
+  "zonas/lora-de-estepa/": {
+    "focus": "carpintería metálica en Lora de Estepa",
+    "title": "Carpintería metálica en Lora de Estepa | Juan Gamero",
+    "description": "Rejas, pasamanos, puertas y pequeños arreglos de hierro para viviendas de Lora de Estepa. Consulta presupuesto a Juan Gamero, taller en Casariche.",
+    "secondary": [
+      "rejas de hierro en Lora de Estepa",
+      "pasamanos en Lora de Estepa",
+      "barandas de hierro en Lora de Estepa"
+    ],
+    "intent": "Consultar rejas y pasamanos y pequeños encargos en Lora de Estepa"
+  },
+  "zonas/alameda/": {
+    "focus": "carpintería metálica en Alameda",
+    "title": "Carpintería metálica en Alameda | Juan Gamero",
+    "description": "Puertas de hierro, pequeñas cubiertas, rejas y arreglos para viviendas de Alameda, Málaga. Consulta disponibilidad y presupuesto desde Casariche.",
+    "secondary": [
+      "puertas de hierro en Alameda Málaga",
+      "rejas en Alameda",
+      "porches pequeños en Alameda"
+    ],
+    "intent": "Consultar puertas y patios y pequeños encargos en Alameda"
+  },
+  "zonas/marinaleda/": {
+    "focus": "carpintería metálica en Marinaleda",
+    "title": "Carpintería metálica en Marinaleda | Juan Gamero",
+    "description": "Soldadura, reparación de puertas, rejas y pequeñas piezas metálicas en Marinaleda, Sevilla. Consulta tu encargo con el taller de Juan Gamero.",
+    "secondary": [
+      "soldadura en Marinaleda",
+      "arreglos de hierro en Marinaleda",
+      "piezas metálicas en Marinaleda"
+    ],
+    "intent": "Consultar reparaciones de hierro y pequeños encargos en Marinaleda"
+  },
+  "zonas/gilena/": {
+    "focus": "carpintería metálica en Gilena",
+    "title": "Carpintería metálica en Gilena | Juan Gamero",
+    "description": "Barandas, rejas, forja y pequeños trabajos de hierro en Gilena, Sevilla. Consulta diseños, medidas y presupuesto con Juan Gamero en Casariche.",
+    "secondary": [
+      "barandas de hierro en Gilena",
+      "forja en Gilena",
+      "rejas en Gilena"
+    ],
+    "intent": "Consultar barandas y forja y pequeños encargos en Gilena"
+  },
+  "zonas/aguadulce/": {
+    "focus": "carpintería metálica en Aguadulce",
+    "title": "Carpintería metálica en Aguadulce | Juan Gamero",
+    "description": "Pequeñas cubiertas de chapa, cerramientos, puertas y arreglos de hierro en Aguadulce, Sevilla. Consulta el alcance del trabajo con Juan Gamero.",
+    "secondary": [
+      "tejados de chapa en Aguadulce Sevilla",
+      "cerramientos metálicos en Aguadulce",
+      "cubiertas para patios en Aguadulce"
+    ],
+    "intent": "Consultar cubiertas y cerramientos y pequeños encargos en Aguadulce"
+  },
+  "zonas/el-rubio/": {
+    "focus": "carpintería metálica en El Rubio",
+    "title": "Carpintería metálica en El Rubio | Juan Gamero",
+    "description": "Cancelas de hierro, puertas de malla, rejas y pequeños arreglos para El Rubio, Sevilla. Consulta medidas y disponibilidad con Juan Gamero.",
+    "secondary": [
+      "cancelas de hierro en El Rubio",
+      "puertas de malla en El Rubio",
+      "soldadura en El Rubio"
+    ],
+    "intent": "Consultar puertas y cancelas y pequeños encargos en El Rubio"
+  },
+  "zonas/sierra-de-yeguas/": {
+    "focus": "carpintería metálica en Sierra de Yeguas",
+    "title": "Carpintería metálica en Sierra de Yeguas | Juan Gamero",
+    "description": "Puertas de cochera, pequeñas cubiertas, rejas y arreglos de hierro en Sierra de Yeguas, Málaga. Consulta presupuesto desde el taller de Casariche.",
+    "secondary": [
+      "puertas de cochera en Sierra de Yeguas",
+      "porches pequeños en Sierra de Yeguas",
+      "arreglos de hierro en Sierra de Yeguas"
+    ],
+    "intent": "Consultar cocheras y arreglos y pequeños encargos en Sierra de Yeguas"
+  },
+  "zonas/palenciana/": {
+    "focus": "carpintería metálica en Palenciana",
+    "title": "Carpintería metálica en Palenciana | Juan Gamero",
+    "description": "Pequeñas piezas de hierro, soldadura, puertas y rejas para Palenciana, Córdoba. Consulta el trabajo y su disponibilidad con Juan Gamero en Casariche.",
+    "secondary": [
+      "piezas de hierro en Palenciana",
+      "soldadura en Palenciana",
+      "arreglos metálicos en Palenciana"
+    ],
+    "intent": "Consultar piezas y soldadura y pequeños encargos en Palenciana"
+  },
+  "zonas/benameji/": {
+    "focus": "carpintería metálica en Benamejí",
+    "title": "Carpintería metálica en Benamejí | Juan Gamero",
+    "description": "Rejas, puertas, barandas y pequeños arreglos de hierro en Benamejí, Córdoba. Consulta disponibilidad y presupuesto al taller de Juan Gamero en Casariche.",
+    "secondary": [
+      "rejas de hierro en Benamejí",
+      "puertas de hierro en Benamejí",
+      "barandas en Benamejí"
+    ],
+    "intent": "Consultar rejas y puertas y pequeños encargos en Benamejí"
   }
 };
