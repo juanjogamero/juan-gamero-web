@@ -43,7 +43,11 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Preparar ficha Google Business Profile, texto, servicios y verificación; documentación de reseñas genuinas y registro de directorios.
 - [ ] Confirmar existencia y acceso autorizado a la ficha, datos reales, categoría disponible y configuración; publicar solo tras aprobación.
 - [ ] Aplicar plan de reseñas reales y comprobar/crear fichas en directorios autorizados; no se ha enviado ninguna solicitud.
-- [ ] Plan de enlaces externos y presencia en buscadores IA.
+- [x] Plan de enlaces externos y presencia en buscadores IA, oportunidades institucionales, modelos de contacto y registro de 15 consultas de prueba.
+- [x] Alinear identificador de negocio en datos estructurados de contacto y catálogo con el de portada.
+- [ ] Verificar CI de esta alineación de datos estructurados.
+- [ ] Confirmar elegibilidad y contactar fuentes externas legítimas tras aprobación del titular.
+- [ ] Medir visibilidad real en respuestas IA tras publicación, sin atribuir tasas ni posiciones ficticias.
 - [ ] Medición de palabras clave, clics, impresiones, conversiones y competidores.
 
 Ver también [checklist de lanzamiento](launch-checklist.md) y [plan de migración](migration-plan.md). No se ha activado la indexación de producción.

@@ -1,0 +1,8 @@
+"id","fuente","url","tipo","prioridad","estado","accion","url_objetivo","contactado","resultado"
+"L01","Ayuntamiento de Casariche - mapa de empresas","https://www.casariche.es/?page_id=72","institucional","alta","referencia_verificada","Preguntar por actualización o alta y URL web","https://metalicasgamero.es/","",""
+"L02","Oficina de Innovación","https://oficinadeinnovacion.casariche.es/","institucional","alta","referencia_verificada","Confirmar si sigue atendiendo y canal de actualización del mapa","https://metalicasgamero.es/","",""
+"L03","Prodetur - directorio sector metal","https://www.prodetur.es/prodetur/www/empresas/invertir-sevilla/tejido-empresarial/directorio-empresas-metal/index.html","sectorial","alta","resultado_oficial_sin_apertura_directa","Consultar requisitos y disponibilidad de altas","https://metalicasgamero.es/servicios/","",""
+"L04","Páginas Amarillas","https://www.paginasamarillas.es/a/trabajo-del-metal/sevilla/casariche/","directorio","media","pendiente_revision","Revisar duplicados y condiciones","https://metalicasgamero.es/","",""
+"L05","Cylex","https://www.cylex.es/casariche/","directorio","media","pendiente_revision","Revisar duplicados y condiciones","https://metalicasgamero.es/","",""
+"L06","Proveedores reales del taller","","relacion_comercial","media","sin_identificar","Confirmar proveedor y solicitar caso real si procede","https://metalicasgamero.es/galeria/","",""
+"L07","Profesionales colaboradores reales","","relacion_comercial","media","sin_identificar","Confirmar colaboración y permiso; no exigir enlace","https://metalicasgamero.es/servicios/","",""

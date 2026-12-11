@@ -98,3 +98,7 @@ Flujo independiente `.github/workflows/lighthouse-review.yml`: 14 mediciones de 
 ## SEO externo
 
 [Plan de ficha empresarial, reseñas y citaciones](docs/local-seo.md), [registro de directorios](docs/local-seo-citations.csv). Preparación sin cambios en perfiles de terceros. Confirmar datos, titularidad y dominio publicado antes de aplicar. Segunda auditoría Lighthouse verificada, pendiente la portada móvil y las fotos definitivas.
+
+## Autoridad y buscadores IA
+
+[Plan de autoridad externa y visibilidad IA](docs/authority-and-ai.md), [oportunidades de enlaces](docs/link-opportunities.csv) y [consultas de seguimiento](docs/ai-visibility-prompts.csv). Son preparativos, no mediciones de respuestas ni altas realizadas. No alterar noindex ni preferencias de entrenamiento para aumentar visibilidad.

@@ -21,7 +21,7 @@ const drawings:Record<string,string> = {
 };
 const schema = {
  '@context':'https://schema.org','@type':'ItemList',name:'Servicios de carpintería metálica de Juan Gamero',
- itemListElement:services.map((service,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Service',name:service.title,description:service.desc,provider:{'@type':'HomeAndConstructionBusiness',name:'Carpintería Metálica Juan Gamero',url:'https://metalicasgamero.es/',telephone:'+34 675 731 867',sameAs:[profile]},areaServed:towns.map(name=>({'@type':'City',name}))}}))
+ itemListElement:services.map((service,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Service',name:service.title,description:service.desc,provider:{'@type':'HomeAndConstructionBusiness','@id':'https://metalicasgamero.es/#negocio',name:'Carpintería Metálica Juan Gamero',url:'https://metalicasgamero.es/',telephone:'+34 675 731 867',sameAs:[profile]},areaServed:towns.map(name=>({'@type':'City',name}))}}))
 };
 ---
 <BaseLayout title="Servicios de carpintería metálica en Casariche | Juan Gamero" description="Rejas, puertas, barandas, forja, pequeños tejados de chapa, cerramientos, soldadura, arreglos y piezas de hierro a medida en Casariche y alrededores.">
