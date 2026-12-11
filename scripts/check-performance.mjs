@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import { gzipSync } from 'node:zlib';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { seoPages } from '../src/data/seo.mjs';
+
+// Presupuestos internos de regresión; NO equivalen a Lighthouse ni a Core Web Vitals de campo.
+const base='http://127.0.0.1:4321/juan-gamero-web/';
+const origin=new URL(base).origin;
+const kb=bytes=>Math.round(bytes/1024*10)/10;
+export async function checkPerformance(browser){
+  const dist='dist';
+  const walk=root=>readdirSync(root,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(join(root,entry.name)):[join(root,entry.name)]);
+  assert.ok(existsSync(join(dist,'manrope-license.txt')),'Missing font license');
+  const assets=walk(dist).filter(file=>file.endsWith('.woff2'));
+  assert.ok(assets.length>0,'Local font assets missing');
+  let maxHtml=0;
+  for(const route of Object.keys(seoPages)){
+    const html=readFileSync(join(dist,route,'index.html'),'utf8');
+    const size=gzipSync(html).length;
+    assert.ok(size<=80*1024,'HTML exceeds 80 KiB gzip: '+route);
+    maxHtml=Math.max(maxHtml,size);
+    assert.ok(!/https:\/\/fonts\.(googleapis|gstatic)\.com/.test(html),'Remote Google Fonts '+route);
+  }
+  console.log('Performance budget: '+Object.keys(seoPages).length+' HTML pages; largest '+kb(maxHtml)+' KiB gzip; '+assets.length+' local WOFF2 assets.');
+  for(const width of [390,1280]){
+    for(const route of ['','servicios/','galeria/','contacto/','servicios/rejas-de-hierro/','zonas/casariche/','zonas/lora-de-estepa/']){
+      const context=await browser.newContext({viewport:{width,height:width===390?844:900},deviceScaleFactor:width===390?2:1,isMobile:width===390,hasTouch:width===390,reducedMotion:'reduce'});
+      let instagramRequests=0;
+      const remoteFonts=[];
+      const localFonts=[];
+      await context.route('**/*',async r=>{
+        const url=new URL(r.request().url());
+        if(/(^|\.)instagram\.com$/.test(url.hostname)){instagramRequests++;return r.fulfill({contentType:'text/html',body:'<!doctype html><title>Instagram test stub</title><p>Publicación de prueba</p>'});}
+        if(/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname))remoteFonts.push(url.href);
+        if(url.origin!==origin)return r.abort();
+        if(r.request().resourceType()==='font')localFonts.push(url.href);
+        return r.continue();
+      });
+      try{
+        const page=await context.newPage();
+        const response=await page.goto(base+route,{waitUntil:'load'});
+        assert.equal(response?.status(),200);
+        await page.evaluate(()=>document.fonts.ready);
+        assert.equal(remoteFonts.length,0,'Remote font requests '+route);
+        assert.ok(localFonts.length>0,'Local font not requested '+route);
+        const fontLoaded=await page.evaluate(()=>[...document.fonts].some(face=>face.family.includes('Manrope Variable')&&face.status==='loaded'));
+        assert.ok(fontLoaded,'Manrope failed to load '+route);
+        const metrics=await page.evaluate(origin=>{
+          const nav=performance.getEntriesByType('navigation')[0];
+          const resources=performance.getEntriesByType('resource').filter(entry=>new URL(entry.name).origin===origin);
+          const scriptsStyles=resources.filter(entry=>/\.(?:js|css)(?:\?|$)/.test(entry.name));
+          const fonts=resources.filter(entry=>/\.woff2(?:\?|$)/.test(entry.name));
+          return {localBytes:nav.encodedBodySize+resources.reduce((n,r)=>n+r.encodedBodySize,0),scriptStyleBytes:scriptsStyles.reduce((n,r)=>n+r.decodedBodySize,0),fontBytes:fonts.reduce((n,r)=>n+r.encodedBodySize,0)};
+        },origin);
+        assert.ok(metrics.scriptStyleBytes<=350*1024,'CSS/JS budget '+route);
+        assert.ok(metrics.fontBytes>0&&metrics.fontBytes<=100*1024,'Font budget '+route);
+        assert.ok(metrics.localBytes<=500*1024,'Local transfer budget '+route);
+        if(route===''){
+          const hero=page.locator('.hero-photo img');
+          assert.equal(await hero.getAttribute('fetchpriority'),'high');
+          assert.equal(await hero.getAttribute('loading'),'eager');
+          assert.ok((await hero.getAttribute('srcset')).includes('480w'),'Missing responsive hero');
+          assert.equal(await page.locator('.work-photo[loading="lazy"][srcset],.portfolio-photo img[loading="lazy"][srcset]').count(),8);
+        }
+        if(route==='galeria/'){
+          assert.equal(instagramRequests,0,'Instagram connected before consent');
+          assert.equal(await page.locator('.project-media iframe').count(),0);
+          const button=page.locator('[data-load-embed]').first();
+          const request=page.waitForRequest(r=>r.url().includes('instagram.com/p/')&&r.url().endsWith('/embed/'));
+          await button.click();await request;
+          assert.equal(await page.locator('.project-media iframe').count(),1);
+          assert.equal(instagramRequests,1,'Only selected embed should load');
+          assert.ok(await page.locator('.original-link').first().getAttribute('href'));
+        }
+        console.log('Performance '+width+'px '+(route||'/')+': '+kb(metrics.localBytes)+' KiB local response bodies; '+kb(metrics.scriptStyleBytes)+' KiB decoded JS/CSS; '+kb(metrics.fontBytes)+' KiB fonts. External photos blocked for deterministic test.');
+      }finally{await context.close();}
+    }
+  }
+}

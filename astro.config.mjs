@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
-import { writeFile, rm } from 'node:fs/promises';
+import { writeFile, rm, copyFile } from 'node:fs/promises';
 import { seoPages } from './src/data/seo.mjs';
 import { productionOrigin, productionUrl, isIndexableSite } from './src/data/site.mjs';
 
@@ -19,6 +19,8 @@ export default defineConfig({
     name: 'seo-indexation-files',
     hooks: {
       'astro:build:done': async ({ dir }) => {
+        // La licencia OFL acompaña la fuente variable distribuida con la web.
+        await copyFile(new URL('./node_modules/@fontsource-variable/manrope/LICENSE',import.meta.url),new URL('manrope-license.txt',dir));
         const sitemap = new URL('sitemap.xml', dir);
         // La vista previa permite rastreo para que Google pueda leer noindex.
         const robots = 'User-agent: *\nAllow: /\n' + (production ? 'Sitemap: ' + productionUrl('sitemap.xml') + '\n' : '');

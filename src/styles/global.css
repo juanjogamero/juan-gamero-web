@@ -2,7 +2,7 @@
    Manrope, sans serif geométrica inspirada en la referencia visual Vistara.
    Todo componente nuevo debe heredar estas variables globales. */
 :root {
-  --font-family-site: 'Manrope', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-site: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;

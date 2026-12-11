@@ -6,8 +6,9 @@ import { projects, categories } from '../../data/projects';
 const home=import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const profile='https://www.instagram.com/carpinteriametalica.juangamero/';
 const phone='+34675731867';
+const postUrl=(code:string)=>'https://www.instagram.com/p/'+code+'/';
 const label=(category:string)=>categories.find(c=>c.id===category)?.label || category;
-const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Galería de trabajos de Carpintería Metálica Juan Gamero',description:'Rejas, puertas, cubiertas y cerramientos realizados por el taller de Casariche.',mainEntity:{'@type':'ItemList',itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork',name:p.title,description:p.description,url:profile+'p/'+p.code+'/'}}))}};
+const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Galería de trabajos de Carpintería Metálica Juan Gamero',description:'Rejas, puertas, cubiertas y cerramientos realizados por el taller de Casariche.',mainEntity:{'@type':'ItemList',itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork',name:p.title,description:p.description,url:postUrl(p.code)}}))}};
 ---
 <BaseLayout title="Galería de trabajos de hierro | Carpintería Juan Gamero" description="Descubre trabajos reales de Juan Gamero: rejas, puertas de hierro, tejados de chapa, porches y cerramientos en Casariche y alrededores.">
   <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(schema)} /></Fragment>
@@ -26,13 +27,13 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
       <div class="filters" aria-label="Filtrar por tipo de trabajo">
         {categories.map(c=><button type="button" class:list={['filter',{'active':c.id==='todos'}]} data-filter={c.id} aria-pressed={c.id==='todos'?'true':'false'}>{c.label}</button>)}
       </div>
-      <p class="source-note">Selección de publicaciones del Instagram del taller. Puedes recorrer las fotos de cada publicación o abrirla para verla completa. El contenido incrustado depende de Instagram.</p>
+      <p class="source-note">Selección de publicaciones del Instagram del taller. Pulsa «Cargar publicación» para ver sus fotos sin salir de la web o abre la publicación original. Instagram solo se conecta cuando decides cargarla.</p>
       <div class="gallery-grid" data-gallery-grid>
         {projects.map((p,i)=>(
           <article class="project-card" id={p.code} data-project data-category={p.category}>
-            <div class="project-media">
+            <div class="project-media" data-embed-media={!p.image ? "" : undefined}>
               {p.image ? <img src={home+p.image} alt={p.title} loading="lazy" decoding="async"/> :
-              <iframe src={'https://www.instagram.com/p/'+p.code+'/embed/'} title={'Publicación de Instagram: '+p.title} loading="lazy" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>}
+              <div class="embed-preview"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="9"/><circle cx="24" cy="24" r="8"/><circle cx="34" cy="14" r="1.5" fill="currentColor"/></svg><p>Publicación original de Instagram</p><a class="pill embed-load" href={postUrl(p.code)} target="_blank" rel="noopener noreferrer" data-load-embed data-embed-url={postUrl(p.code)+'embed/'} data-embed-title={'Publicación de Instagram: '+p.title} aria-label={'Cargar publicación de Instagram: '+p.title}>Cargar publicación <span aria-hidden="true">↗</span></a><small>Al cargarla, se establece una conexión con Instagram.</small></div>}
             </div>
             <div class="project-info">
               <p class="project-tag">{label(p.category)}</p>
@@ -40,7 +41,7 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
               <p class="project-description">{p.description}</p>
               <div class="project-actions">
                 <a class="project-link" href={home+(p.service==='rejas'?'servicios/rejas-de-hierro/':p.service==='puertas'?'servicios/puertas-de-hierro/':p.service==='tejados'?'servicios/tejados-de-chapa/':p.service==='porches'?'servicios/porches-metalicos/':p.service==='translucidas'?'servicios/cubiertas-translucidas/':p.service==='cerramientos'?'servicios/cerramientos-metalicos/':p.service==='ganaderia'?'servicios/puertas-para-granjas/':'servicios/#'+p.service)}>Ver servicio <span aria-hidden="true">↗</span></a>
-                <a class="original-link" href={profile+'p/'+p.code+'/'} target="_blank" rel="noopener noreferrer">Ver publicación <span aria-hidden="true">↗</span></a>
+                <a class="original-link" href={postUrl(p.code)} target="_blank" rel="noopener noreferrer">Ver publicación <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
@@ -54,6 +55,23 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
   <FooterInteractive />
 </BaseLayout>
 <script>
+  // Sin interacción, ninguna publicación de terceros realiza peticiones.
+  for(const link of document.querySelectorAll<HTMLAnchorElement>('[data-load-embed]')){
+    link.addEventListener('click',event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
+      const media=link.closest<HTMLElement>('[data-embed-media]');
+      const url=link.dataset.embedUrl;
+      if(!media||!url)return;
+      event.preventDefault();
+      const frame=document.createElement('iframe');
+      frame.title=link.dataset.embedTitle||'Publicación de Instagram';
+      frame.referrerPolicy='strict-origin-when-cross-origin';
+      frame.setAttribute('scrolling','no');
+      frame.src=url;
+      media.replaceChildren(frame);
+      frame.focus();
+    });
+  }
   const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
   const cards = [...document.querySelectorAll<HTMLElement>('[data-project]')];
   const counter = document.querySelector<HTMLElement>('[data-result-count]');
@@ -105,8 +123,13 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
   .project-card{min-width:0;display:flex;flex-direction:column;border:1px solid #e4e9e4;background:#f5f7f4;border-radius:var(--section-card-radius);overflow:hidden;scroll-margin-top:100px}
   .project-card[hidden],.empty-state[hidden]{display:none}
   .project-media{background:#edf0ec;position:relative;min-width:0;aspect-ratio:1 / 1.18;overflow:hidden}
-  .project-media iframe,.project-media img{width:100%;height:100%;border:0;display:block}
+  .project-media :global(iframe),.project-media img{width:100%;height:100%;border:0;display:block}
   .project-media img{object-fit:cover}
+  .embed-preview{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:20px;color:#52675a;background:radial-gradient(ellipse at 50% 30%,#f8faf7,#e3eae3)}
+  .embed-preview p{font-size:15px;font-weight:650;margin:0;color:#26332b}
+  .embed-preview small{font-size:12px;line-height:1.5;max-width:240px}
+  .embed-preview .pill{min-height:44px;background:#fff;color:#26332b;max-width:100%;text-align:center;justify-content:center}
+  .embed-preview svg{flex:none;color:#526c60}
   .project-info{display:flex;flex-direction:column;flex:1;padding:clamp(17px,1.8vw,25px)}
   .project-tag{margin:0 0 8px;color:#61776a;font-size:11px;font-weight:750;letter-spacing:.02em}
   .project-info h3{margin:0 0 10px;font-size:var(--section-card-heading);font-weight:650;line-height:1.2;letter-spacing:-.04em}
@@ -141,7 +164,7 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
     .project-card{scroll-margin-top:var(--mobile-anchor-offset)}
     .project-description{font-size:15px;line-height:1.55}
     .project-actions a{min-height:44px;font-size:14px}
-    .project-media:has(iframe){aspect-ratio:1/1.4;min-height:390px;max-height:650px}
+    .project-media[data-embed-media]{aspect-ratio:1/1.4;min-height:390px;max-height:650px}
     .cta-panel .pill{width:100%}
   }
   @media(max-width:350px){.gallery-heading h2{font-size:27px}.project-actions{justify-content:flex-start;gap:4px 14px}}

@@ -73,7 +73,15 @@ const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
       header.classList.toggle('is-scrolled', scrolled);
     };
     updateHeader();
-    window.addEventListener('scroll', updateHeader, { passive: true });
+    // Las páginas interiores mantienen el encabezado fijo; no necesitan trabajo al hacer scroll.
+    if(header.dataset.innerPage!=='true'){
+      let pending=false;
+      window.addEventListener('scroll',()=>{
+        if(pending)return;
+        pending=true;
+        requestAnimationFrame(()=>{pending=false;updateHeader();});
+      },{passive:true});
+    }
 
     menuButton?.addEventListener('click', () => {
       const expanded = menuButton.getAttribute('aria-expanded') === 'true';
