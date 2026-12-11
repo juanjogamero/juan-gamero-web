@@ -16,7 +16,9 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [ ] Revisión visual final con fotos propias, dispositivos reales, Safari/Firefox y lectores de pantalla.
 - [x] Inventario de 9 posiciones de portada y 8 proyectos de galería; instrucciones para recoger originales autorizados.
 - [ ] Recibir fotografías propias autorizadas, optimizarlas y retirar imágenes de muestra.
-- [ ] Lighthouse/PageSpeed con recursos reales.
+- [x] Preparar auditoría Lighthouse de 7 rutas en móvil y escritorio (14 mediciones previstas).
+- [ ] Verificar primera ejecución y analizar puntuaciones/oportunidades.
+- [ ] Repetir Lighthouse/PageSpeed con fotos definitivas y dominio real.
 
 ## Legal y datos del cliente
 - [x] Tres borradores legales, enlaces en footer y aviso de privacidad.

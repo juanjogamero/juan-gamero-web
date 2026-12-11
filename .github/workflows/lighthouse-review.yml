@@ -1,0 +1,50 @@
+name: Lighthouse — auditoría móvil y escritorio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'astro.config.mjs'
+      - 'package*.json'
+      - 'scripts/run-lighthouse.mjs'
+      - '.github/workflows/lighthouse-review.yml'
+permissions:
+  contents: read
+concurrency:
+  group: lighthouse-review
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DEPLOY_TARGET: github
+      PUBLIC_SITE_STAGE: preview
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Instalar Lighthouse
+        run: |
+          npm install -g lighthouse@13.8.0
+          lighthouse --version
+          if command -v google-chrome; then echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"; elif command -v chromium; then echo "CHROME_PATH=$(command -v chromium)" >> "$GITHUB_ENV"; else echo "No hay Chrome instalado" >&2; exit 1; fi
+      - name: Medir siete rutas en ambos perfiles
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/astro-lighthouse.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4321/juan-gamero-web/ >/dev/null && break; sleep 1; done
+          node scripts/run-lighthouse.mjs
+      - name: Guardar informes de auditoría
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ github.sha }}
+          path: lighthouse-review/
+          if-no-files-found: warn
+          retention-days: 30
