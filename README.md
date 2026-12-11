@@ -110,3 +110,5 @@ Flujo independiente `.github/workflows/lighthouse-review.yml`: 14 mediciones de 
 ## Entrega y lanzamiento
 
 [Información pendiente del cliente](docs/client-handoff.md) y [procedimiento de lanzamiento y reversión](docs/release-runbook.md). Cuarta auditoría: portada móvil 95 y escritorio 100, tres intentos por perfil; 18/18 mediciones válidas. No publicar hasta contar con originales, datos, revisión y autorización. No guardar datos privados ni credenciales en Git.
+
+El comprobador `scripts/check-live-site.mjs --live` está preparado para validar el dominio definitivo después del lanzamiento. La CI usa `--self-test` sin tráfico externo. Las fotografías quedan aplazadas hasta selección del usuario; no se han cambiado los recursos actuales.

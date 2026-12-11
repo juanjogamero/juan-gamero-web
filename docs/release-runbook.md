@@ -4,7 +4,7 @@ Preparado el 11/12/2026. No es autorización de publicación ni prueba de un dom
 
 ## 1. Condiciones de paso
 - [ ] Revisión de los textos informativos simplificados y del funcionamiento final; comprobar legalReady (no sustituye la aprobación). No se solicitan campos fiscales en el código.
-- [ ] Fotografías propias locales autorizadas, textos y datos aprobados; retirar Pexels y actualizar referencias legales, preconnect y notas de procedencia en la misma intervención. Verificar los recursos y tecnologías del sitio final.
+- [ ] Fotografías propias aplazadas hasta selección del usuario. Mantener las imágenes de muestra identificadas; si se decide lanzar antes, verificar y resolver el tratamiento de los recursos externos y aprobar expresamente esa versión. Al sustituirlas, actualizar referencias legales, preconnect y notas de procedencia.
 - [ ] Teléfono, WhatsApp y horario/área de servicio confirmados.
 - [ ] Proveedor y dominio confirmados; si hay sitio anterior, exportar URLs, Search Console y respaldo; inventario 301 revisado. Si nunca hubo web, documentarlo.
 - [ ] Último commit aprobado, CI verde y revisión manual de capturas, dispositivos y navegadores. Ejecutar Lighthouse con fotos finales.
@@ -18,6 +18,8 @@ Preparado el 11/12/2026. No es autorización de publicación ni prueba de un dom
 
 ## 3. Activar y verificar
 Publicar solo el artefacto aprobado y modificar únicamente los registros web indicados por el proveedor. Comprobar raíz y www, HTTP y HTTPS, certificado válido, redirecciones sin cadenas y acceso a las 37 URLs. Revisión de portada, catálogo, galería, contacto, localidades y legales: contenido correcto, sin borradores visibles. Probar ruta inexistente (HTTP 404). Verificar canonical de las 34 páginas, sitemap, robots, noindex solo donde procede, imágenes y enlaces, y destinos de contacto. Probar recepción con Juan. No realizar la prueba con datos de terceros.
+
+Comprobación de solo lectura después de publicar: con Node 22 y Playwright instalado, ejecutar node scripts/check-live-site.mjs --live. Comprueba las 37 rutas, metadatos, canonical, robots.txt, sitemap, HTTP 404 y redirecciones de raíz/www; no modifica el sitio. La CI ejecuta únicamente --self-test sin solicitudes externas. No sustituye comprobación de correo, cookies, contacto o revisión humana.
 
 ## 4. Aceptación y reversión
 Registrar fecha, commit, artefacto, proveedor, persona que aprueba, verificación de cada punto y evidencias privadas. Bloqueantes: certificado inválido, errores generalizados, noindex en páginas comerciales, datos legales erróneos, contacto roto o redirecciones defectuosas. Si aparece un fallo crítico, detener cambios y restaurar el artefacto y configuración web anteriores o retirar el nuevo sitio según el escenario aprobado; recuperar únicamente registros web respaldados y verificar servicio y correo. No improvisar cambios de DNS sin autorización.

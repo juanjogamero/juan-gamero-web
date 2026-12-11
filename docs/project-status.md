@@ -17,7 +17,7 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Verificar generación de 114/114 vistas, informe sin incidencias y revisión de cabeceras en las 114 capturas más 18 vistas de página completa representativas (móvil/escritorio), ejecución 48769449704.
 - [ ] Revisión visual final con fotos propias, dispositivos reales, Safari/Firefox y lectores de pantalla.
 - [x] Inventario de 9 posiciones de portada y 8 proyectos de galería; instrucciones para recoger originales autorizados.
-- [ ] Recibir fotografías propias autorizadas, optimizarlas y retirar imágenes de muestra.
+- [ ] Fotografías propias: aplazadas por decisión del usuario hasta que termine la selección; mantener imágenes ilustrativas identificadas mientras tanto.
 - [x] Preparar auditoría Lighthouse de 7 rutas en móvil y escritorio (14 mediciones previstas).
 - [x] Primera auditoría Lighthouse: 14/14 mediciones válidas (48771799389); informe completo revisado.
 - [x] Implementar precarga de Manrope y correcciones de contraste/nombres accesibles señaladas en la auditoría.
@@ -41,6 +41,8 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Inventario de 37 URLs destino y plan de migración.
 - [x] Validador/generador 301 sin activar reglas.
 - [x] Preparar orden de lanzamiento, criterios de aceptación y reversión en docs/release-runbook.md; consulta pública del dominio sin respuesta verificable.
+- [x] Preparar comprobador HTTP/HTTPS del dominio definitivo, 37 rutas, canonical, robots, sitemap y 404; no ejecuta cambios externos.
+- [ ] Validar prueba sintética del comprobador en CI; ejecutar comprobación real después de publicar.
 - [ ] Confirmar dominio, proveedor y control DNS, y si existe sitio histórico.
 - [ ] Verificar inventario histórico y redirecciones cuando procedan.
 - [ ] Copia de seguridad, DNS y HTTPS; preservar correo.

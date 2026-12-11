@@ -46,6 +46,7 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4321/juan-gamero-web/ >/dev/null && break; sleep 1; done
           node scripts/prepare-redirects.mjs --check
           node scripts/seo-monitor.mjs --self-test
+          node scripts/check-live-site.mjs --self-test
           node scripts/check-responsive.mjs
 
       - name: Preparar archivos para Pages
