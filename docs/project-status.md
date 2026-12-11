@@ -50,7 +50,9 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [ ] Verificar titularidad del dominio en GitHub mediante TXT real de la cuenta.
 - [x] Dominio personalizado guardado en configuración del repositorio GitHub Pages, según captura del usuario; DNS check pendiente y HTTPS aún no disponible.
 - [x] Adaptar la compilación, despliegue y comprobaciones de GitHub Actions a la raíz del dominio, todavía en modo preview noindex.
-- [ ] Validar nueva ejecución y comprobar acceso real tras DNS y HTTPS; no activar indexación antes de la aprobación.
+- [x] Validar compilación en raíz del dominio: CI 48785643089, revisión visual 48785643226 y Lighthouse 48785643283 completadas con éxito.
+- [x] Usuario confirma que ha creado registros DNS en DonDominio; valores efectivos aún no verificados de forma independiente.
+- [ ] Confirmar propagación DNS y certificado, activar Enforce HTTPS y comprobar acceso real; no activar indexación antes de la aprobación.
 - [ ] Verificar inventario histórico y redirecciones cuando procedan.
 - [ ] Copia de seguridad, DNS y HTTPS; preservar correo.
 - [ ] Aprobar y publicar build de producción; verificar 37 páginas, 404, sitemap y canonical.
