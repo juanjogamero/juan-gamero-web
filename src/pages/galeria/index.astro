@@ -39,7 +39,7 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
               <h3>{p.title}</h3>
               <p class="project-description">{p.description}</p>
               <div class="project-actions">
-                <a class="project-link" href={home+(p.service==='rejas'?'servicios/rejas-de-hierro/':p.service==='puertas'?'servicios/puertas-de-hierro/':p.service==='tejados'?'servicios/tejados-de-chapa/':p.service==='porches'?'servicios/porches-metalicos/':'servicios/#'+p.service)}>Ver servicio <span aria-hidden="true">↗</span></a>
+                <a class="project-link" href={home+(p.service==='rejas'?'servicios/rejas-de-hierro/':p.service==='puertas'?'servicios/puertas-de-hierro/':p.service==='tejados'?'servicios/tejados-de-chapa/':p.service==='porches'?'servicios/porches-metalicos/':p.service==='translucidas'?'servicios/cubiertas-translucidas/':'servicios/#'+p.service)}>Ver servicio <span aria-hidden="true">↗</span></a>
                 <a class="original-link" href={profile+'p/'+p.code+'/'} target="_blank" rel="noopener noreferrer">Ver publicación <span aria-hidden="true">↗</span></a>
               </div>
             </div>
