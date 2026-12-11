@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { seoPages } from '../data/seo.mjs';
+import { isIndexableSite, productionUrl } from '../data/site.mjs';
 
 interface Props {
   title?: string;
@@ -17,8 +18,8 @@ const route = Astro.url.pathname.startsWith(basePath) ? Astro.url.pathname.slice
 const pageSEO = seoPages[route === '/' ? '' : route];
 const title = pageSEO?.title ?? fallbackTitle;
 const description = pageSEO?.description ?? fallbackDescription;
-const isProduction = import.meta.env.PUBLIC_SITE_STAGE === 'production';
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const isProduction = isIndexableSite(import.meta.env.PUBLIC_SITE_STAGE, Astro.site, basePath);
+const canonical = productionUrl(route === '/' ? '' : route);
 ---
 <!doctype html>
 <html lang="es">
@@ -35,8 +36,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:site_name" content="Carpintería Metálica Juan Gamero" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     {isProduction && <meta property="og:url" content={canonical} />}
-    {!isProduction && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="robots" content={isProduction ? "index, follow, max-image-preview:large" : "noindex, nofollow"} />
     <title>{title}</title>
     {isProduction && <link rel="canonical" href={canonical} />}
     <slot name="head" />

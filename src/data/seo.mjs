@@ -45,7 +45,7 @@ export const seoPages = {
   "servicios/rejas-de-hierro/": {
     "focus": "rejas de hierro a medida en Casariche",
     "title": "Rejas de hierro a medida en Casariche | Juan Gamero",
-    "description": "Fabricación de rejas de hierro a medida para ventanas y viviendas en Casariche y alrededores. Rejas de seguridad, forja y arreglos. Pide presupuesto por teléfono o WhatsApp.",
+    "description": "Rejas de hierro a medida para ventanas y viviendas en Casariche y alrededores. Rejas de seguridad, forja y pequeños arreglos. Pide presupuesto.",
     "secondary": [
       "rejas para ventanas",
       "rejas de seguridad",
@@ -78,7 +78,7 @@ export const seoPages = {
   "servicios/forja/": {
     "focus": "forja decorativa en Casariche",
     "title": "Forja y trabajos decorativos de hierro en Casariche | Juan Gamero",
-    "description": "Forja decorativa y trabajos de hierro a medida en Casariche y alrededores. Rejas ornamentales, detalles para puertas y barandas, y pequeñas piezas personalizadas.",
+    "description": "Forja decorativa y trabajos de hierro en Casariche y alrededores. Rejas ornamentales, detalles para puertas y barandas y pequeñas piezas a medida.",
     "secondary": [
       "adornos de hierro",
       "detalles de forja",
@@ -132,7 +132,7 @@ export const seoPages = {
   },
   "servicios/puertas-para-granjas/": {
     "focus": "puertas para granjas en Casariche",
-    "title": "Puertas para granjas y cancelas de campo en Casariche | Juan Gamero",
+    "title": "Puertas para granjas y fincas en Casariche | Juan Gamero",
     "description": "Puertas de malla para granjas, cancelas de hierro para fincas y pequeños cerramientos ganaderos en Casariche y alrededores. Presupuesto por WhatsApp.",
     "secondary": [
       "puertas de malla para ganado",
@@ -187,7 +187,7 @@ export const seoPages = {
   },
   "zonas/herrera/": {
     "focus": "carpintería metálica en Herrera",
-    "title": "Carpintería metálica en Herrera: rejas, puertas y arreglos | Juan Gamero",
+    "title": "Carpintería metálica en Herrera | Juan Gamero",
     "description": "Carpintería metálica para Herrera, Sevilla, desde nuestro taller en Casariche. Rejas, puertas, barandas, soldadura y pequeños encargos a medida.",
     "secondary": [
       "rejas en Herrera",
@@ -198,7 +198,7 @@ export const seoPages = {
   },
   "zonas/estepa/": {
     "focus": "carpintería metálica en Estepa",
-    "title": "Carpintería metálica en Estepa: rejas, forja y arreglos | Juan Gamero",
+    "title": "Carpintería metálica en Estepa | Juan Gamero",
     "description": "Rejas, puertas, barandillas, forja y pequeños arreglos de hierro en Estepa, Sevilla. Trabajos a medida desde el taller de Juan Gamero en Casariche.",
     "secondary": [
       "rejas de hierro en Estepa",
@@ -209,7 +209,7 @@ export const seoPages = {
   },
   "zonas/badolatosa/": {
     "focus": "carpintería metálica en Badolatosa",
-    "title": "Carpintería metálica en Badolatosa: puertas y arreglos | Juan Gamero",
+    "title": "Carpintería metálica en Badolatosa | Juan Gamero",
     "description": "Puertas, cancelas, rejas y pequeños arreglos de hierro para viviendas y fincas de Badolatosa, Sevilla. Consulta al taller de Juan Gamero en Casariche.",
     "secondary": [
       "cancelas en Badolatosa",
@@ -231,7 +231,7 @@ export const seoPages = {
   },
   "zonas/la-roda-de-andalucia/": {
     "focus": "carpintería metálica en La Roda de Andalucía",
-    "title": "Carpintería metálica en La Roda de Andalucía | puertas y soldadura | Juan Gamero",
+    "title": "Carpintería metálica en La Roda de Andalucía | Juan Gamero",
     "description": "Puertas de hierro, cancelas, soldadura y pequeños arreglos en La Roda de Andalucía. Consulta tu encargo y presupuesto al taller de Juan Gamero.",
     "secondary": [
       "puertas de hierro en La Roda de Andalucía",
@@ -242,7 +242,7 @@ export const seoPages = {
   },
   "zonas/puente-genil/": {
     "focus": "carpintería metálica en Puente Genil",
-    "title": "Carpintería metálica en Puente Genil | rejas y pequeños arreglos | Juan Gamero",
+    "title": "Carpintería metálica en Puente Genil | Juan Gamero",
     "description": "Carpintería metálica para Puente Genil, Córdoba: rejas, puertas, barandas y pequeños arreglos de hierro. Consulta disponibilidad y presupuesto.",
     "secondary": [
       "rejas de hierro en Puente Genil",
@@ -253,7 +253,7 @@ export const seoPages = {
   },
   "zonas/osuna/": {
     "focus": "carpintería metálica en Osuna",
-    "title": "Carpintería metálica en Osuna | forja y reparaciones | Juan Gamero",
+    "title": "Carpintería metálica en Osuna | Juan Gamero",
     "description": "Forja, rejas, puertas, barandas y pequeños arreglos de hierro en Osuna, Sevilla. Consulta tu encargo a medida con Juan Gamero desde Casariche.",
     "secondary": [
       "forja en Osuna",
