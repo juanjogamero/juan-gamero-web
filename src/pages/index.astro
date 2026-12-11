@@ -7,7 +7,6 @@ import AboutWork from '../components/AboutWork.astro';
 import Portfolio from '../components/Portfolio.astro';
 import ProjectProcess from '../components/ProjectProcess.astro';
 import ProjectContact from '../components/ProjectContact.astro';
-import SteelStructures from '../components/SteelStructures.astro';
 import FooterInteractive from '../components/FooterInteractive.astro';
 
 const schema = {
@@ -23,7 +22,7 @@ const schema = {
 ---
 <BaseLayout
   title="Carpintería metálica en Casariche y alrededores | Juan Gamero"
-  description="Carpintería metálica en Casariche: puertas de hierro, rejas, forja, tejados de chapa, barandas y estructuras. Trabajos a medida en Herrera, Estepa y pueblos cercanos."
+  description="Carpintería metálica en Casariche: puertas de hierro, rejas, forja, pequeños tejados de chapa, barandas y reparaciones. Trabajos a medida en Herrera, Estepa y pueblos cercanos."
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -36,7 +35,6 @@ const schema = {
       <AboutWork />
     </div>
     <Portfolio />
-    <SteelStructures />
     <ProjectProcess />
     <ProjectContact />
   </main>

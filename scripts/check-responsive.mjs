@@ -53,7 +53,7 @@ try {
       const nav=page.locator('.mobile-tabbar');
       await nav.getByRole('link',{name:'Servicios',exact:true}).click();
       await page.waitForURL(base+'servicios/');
-      assert.equal(await page.locator('.service-card').count(),13);
+      assert.equal(await page.locator('.service-card').count(),12);
       assert.equal(await page.locator('.service-card[open]').count(),0);
       await page.locator('[data-service-select]').selectOption('soldadura');
       await page.waitForURL('**/#soldadura');
@@ -97,7 +97,7 @@ try {
       await page.locator('[data-category-select]').selectOption('barandas');
       assert.ok(await page.locator('[data-empty]').isVisible());
       await page.locator('[data-category-select]').selectOption('todos');
-      assert.equal(await page.locator('[data-project]:visible').count(),9);
+      assert.equal(await page.locator('[data-project]:visible').count(),8);
       await nav.getByRole('link',{name:'Contacto',exact:true}).click();
       await page.waitForURL(base+'contacto/');
       assert.equal(await page.locator('.channel-call').getAttribute('href'),'tel:+34675731867');

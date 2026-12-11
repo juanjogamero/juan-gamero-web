@@ -24,13 +24,6 @@ export const projects: Project[] = [
     "description": "Instalación de chapa con acabado de teja tradicional en un chalet."
   },
   {
-    "code": "DUybpXHDD6x",
-    "title": "Estructura de nave para el olivar",
-    "category": "estructuras",
-    "service": "estructuras",
-    "description": "Entramado metálico para guardar tractores, maquinaria y aperos agrícolas."
-  },
-  {
     "code": "DUycOa6jPZ_",
     "title": "Chapado lateral y frontal de nave",
     "category": "cerramientos",
@@ -66,4 +59,4 @@ export const projects: Project[] = [
     "description": "Trabajo de cubierta metálica con acabado de aspecto tradicional."
   }
 ];
-export const categories = [{id:'todos',label:'Todos'},{id:'rejas',label:'Rejas y forja'},{id:'puertas',label:'Puertas y cancelas'},{id:'barandas',label:'Barandas'},{id:'cubiertas',label:'Tejados y porches'},{id:'estructuras',label:'Estructuras'},{id:'cerramientos',label:'Cerramientos'},{id:'arreglos',label:'Arreglos y piezas'}];
+export const categories = [{id:'todos',label:'Todos'},{id:'rejas',label:'Rejas y forja'},{id:'puertas',label:'Puertas y cancelas'},{id:'barandas',label:'Barandas'},{id:'cubiertas',label:'Tejados y porches'},{id:'cerramientos',label:'Cerramientos'},{id:'arreglos',label:'Arreglos y piezas'}];

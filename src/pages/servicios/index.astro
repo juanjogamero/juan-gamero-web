@@ -23,19 +23,19 @@ const schema = {
  itemListElement:services.map((service,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Service',name:service.title,description:service.desc,provider:{'@type':'HomeAndConstructionBusiness',name:'Carpintería Metálica Juan Gamero',url:'https://metalicasgamero.es/',telephone:'+34 675 731 867',sameAs:[profile]},areaServed:towns.map(name=>({'@type':'City',name}))}}))
 };
 ---
-<BaseLayout title="Servicios de carpintería metálica en Casariche | Juan Gamero" description="Rejas, puertas, barandas, forja, tejados de chapa, chapados de naves, estructuras agrícolas, soldadura, arreglos y piezas de hierro a medida en Casariche y alrededores.">
+<BaseLayout title="Servicios de carpintería metálica en Casariche | Juan Gamero" description="Rejas, puertas, barandas, forja, pequeños tejados de chapa, cerramientos, soldadura, arreglos y piezas de hierro a medida en Casariche y alrededores.">
   <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(schema)} /></Fragment>
   <Header />
   <main class="services-page" id="inicio">
     <section class="service-hero" aria-labelledby="services-title">
       <nav class="crumb" aria-label="Ruta de navegación"><a href={home}>Inicio</a><span aria-hidden="true">/</span><span>Servicios</span></nav>
       <div class="hero-layout">
-        <div class="hero-copy"><p class="kicker"><span></span> NUESTRO OFICIO · CASARICHE</p><h1 id="services-title">Trabajos de hierro a medida.</h1><p>Rejas, puertas, cubiertas, estructuras, soldadura y pequeños arreglos en Casariche y alrededores.</p></div>
+        <div class="hero-copy"><p class="kicker"><span></span> NUESTRO OFICIO · CASARICHE</p><h1 id="services-title">Trabajos de hierro a medida.</h1><p>Rejas, puertas, barandas, pequeñas cubiertas, soldadura y arreglos en Casariche y alrededores.</p></div>
         <a class="pill primary hero-budget" href={home+"contacto/"}>Pedir presupuesto <span aria-hidden="true">↗</span></a>
       </div>
     </section>
     <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
-      <div class="catalog-intro"><div><h2 id="catalog-title">Encuentra tu servicio</h2><p>13 especialidades. Elige un servicio o explora por categoría.</p></div><div class="service-picker"><label for="service-select">Ir directamente a un servicio</label><select id="service-select" data-service-select><option value="">Selecciona un servicio</option>{groups.map(group=><optgroup label={group.title}>{services.filter(s=>s.category===group.id).map(service=><option value={service.id}>{service.title}</option>)}</optgroup>)}</select></div></div>
+      <div class="catalog-intro"><div><h2 id="catalog-title">Encuentra tu servicio</h2><p>{services.length} especialidades. Elige un servicio o explora por categoría.</p></div><div class="service-picker"><label for="service-select">Ir directamente a un servicio</label><select id="service-select" data-service-select><option value="">Selecciona un servicio</option>{groups.map(group=><optgroup label={group.title}>{services.filter(s=>s.category===group.id).map(service=><option value={service.id}>{service.title}</option>)}</optgroup>)}</select></div></div>
       <nav class="quick-nav" id="categorias" aria-label="Categorías de servicios">
         {groups.map((group,i)=><a href={'#'+group.id}><span class="quick-num">0{i+1}</span><span>{group.title}</span><span class="quick-arrow" aria-hidden="true">↓</span></a>)}
       </nav>
@@ -73,7 +73,7 @@ const schema = {
     </section>
     <section class="service-faq" aria-labelledby="service-faq-title"><div class="faq-panel"><div><p class="kicker"><span></span> ANTES DE EMPEZAR</p><h2 id="service-faq-title">¿Tienes dudas?</h2><p>Cuéntanos qué necesitas y lo vemos contigo. Presupuestos sin compromiso.</p><a class="pill primary" href={home+"contacto/"}>Pedir presupuesto <span aria-hidden="true">↗</span></a></div><div class="questions">
       <details name="services-faq"><summary>¿También hacéis arreglos pequeños?<span aria-hidden="true">+</span></summary><p>Sí, podemos valorar pequeños arreglos, trabajos de soldadura y piezas de hierro a medida. Indícanos qué elemento necesitas reparar o fabricar.</p></details>
-      <details name="services-faq"><summary>¿Podéis cerrar una nave que ya tiene estructura?<span aria-hidden="true">+</span></summary><p>Sí, realizamos cerramientos laterales y frontales de chapa en estructuras existentes. Es necesario valorar el estado de la estructura, las dimensiones y los accesos.</p></details>
+      <details name="services-faq"><summary>¿Realizáis chapados sobre estructuras existentes?<span aria-hidden="true">+</span></summary><p>Valoramos chapados y cerramientos de alcance limitado sobre estructuras existentes, según las dimensiones, los accesos y el soporte. No realizamos montajes de naves completas ni grandes cubiertas.</p></details>
       <details name="services-faq"><summary>¿Qué información necesito para pedir presupuesto?<span aria-hidden="true">+</span></summary><p>Indícanos la localidad, el tipo de trabajo y, si las tienes, las medidas aproximadas. Una fotografía del espacio o de la pieza también ayuda a valorar el encargo.</p></details>
       <details name="services-faq"><summary>¿Cuánto cuesta un trabajo a medida?<span aria-hidden="true">+</span></summary><p>Depende de las dimensiones, los materiales, el diseño y las necesidades de montaje. El presupuesto se prepara para cada caso.</p></details>
       </div></div></section>

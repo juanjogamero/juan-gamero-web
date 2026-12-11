@@ -7,9 +7,9 @@ const home=import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const profile='https://www.instagram.com/carpinteriametalica.juangamero/';
 const phone='+34675731867';
 const label=(category:string)=>categories.find(c=>c.id===category)?.label || category;
-const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Galería de trabajos de Carpintería Metálica Juan Gamero',description:'Rejas, puertas, cubiertas, cerramientos y estructuras metálicas realizados por el taller de Casariche.',mainEntity:{'@type':'ItemList',itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork',name:p.title,description:p.description,url:profile+'p/'+p.code+'/'}}))}};
+const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Galería de trabajos de Carpintería Metálica Juan Gamero',description:'Rejas, puertas, cubiertas y cerramientos realizados por el taller de Casariche.',mainEntity:{'@type':'ItemList',itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork',name:p.title,description:p.description,url:profile+'p/'+p.code+'/'}}))}};
 ---
-<BaseLayout title="Galería de trabajos de carpintería metálica en Casariche | Juan Gamero" description="Descubre trabajos reales de Juan Gamero: rejas, puertas de hierro, tejados de chapa, porches, cerramientos de naves y estructuras metálicas en Casariche y alrededores.">
+<BaseLayout title="Galería de trabajos de carpintería metálica en Casariche | Juan Gamero" description="Descubre trabajos reales de Juan Gamero: rejas, puertas de hierro, tejados de chapa, porches y cerramientos en Casariche y alrededores.">
   <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(schema)} /></Fragment>
   <Header />
   <main class="gallery-page" id="inicio">
@@ -17,7 +17,7 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
       <nav class="crumb" aria-label="Ruta de navegación"><a href={home}>Inicio</a><span aria-hidden="true">/</span><span>Galería</span></nav>
       <div class="intro-grid">
         <div><p class="kicker"><span></span> TRABAJOS REALES · CASARICHE</p><h1 id="gallery-title">El hierro toma forma.</h1></div>
-        <div class="intro-copy"><p>Descubre algunos de los trabajos de Carpintería Metálica Juan Gamero. Rejas, puertas, cubiertas, estructuras y soluciones de hierro para viviendas, patios, fincas y naves.</p><a class="pill" href={home+'servicios/'}>Conocer todos los servicios <span aria-hidden="true">↗</span></a></div>
+        <div class="intro-copy"><p>Descubre algunos de los trabajos de Carpintería Metálica Juan Gamero. Rejas, puertas, cubiertas, cerramientos y soluciones de hierro para viviendas, patios y fincas.</p><a class="pill" href={home+'servicios/'}>Conocer todos los servicios <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
     <section class="project-gallery" aria-labelledby="works-title">

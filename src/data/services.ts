@@ -55,7 +55,7 @@ export const services = [
     "id": "tejados",
     "category": "cubiertas",
     "title": "Tejados de chapa y chapa imitación teja",
-    "desc": "Cubiertas metálicas para viviendas, patios y naves. La chapa imitación teja ofrece una estética tradicional; valoramos el soporte, la pendiente, las necesidades del espacio y el acabado antes de definir la solución.",
+    "desc": "Tejados de chapa de dimensiones contenidas para viviendas, patios y espacios exteriores. Valoramos el soporte, la pendiente, el acabado y el alcance del encargo. No realizamos grandes cubiertas de naves.",
     "uses": [
       "Tejados de chapa",
       "Chapa imitación teja",
@@ -68,7 +68,7 @@ export const services = [
     "id": "porches",
     "category": "cubiertas",
     "title": "Porches, cocheras y cubiertas para patios",
-    "desc": "Estructuras de hierro para cubrir zonas de paso, aparcamientos y espacios exteriores. Diseñamos el entramado según las dimensiones y la cubierta necesaria para cada uso.",
+    "desc": "Porches y cocheras de hierro de tamaño contenido para cubrir zonas de paso, vehículos y espacios exteriores. Valoramos las dimensiones, el soporte y el alcance del trabajo.",
     "uses": [
       "Porches de hierro",
       "Cocheras cubiertas",
@@ -91,26 +91,13 @@ export const services = [
     "icon": "panel"
   },
   {
-    "id": "estructuras",
-    "category": "campo",
-    "title": "Estructuras metálicas y naves agrícolas",
-    "desc": "Fabricación de entramados metálicos a medida para fincas, naves y espacios de trabajo. Entre los proyectos publicados hay estructuras destinadas a guardar tractores, maquinaria y aperos del olivar.",
-    "uses": [
-      "Estructuras de hierro",
-      "Naves agrícolas",
-      "Espacios para maquinaria y aperos"
-    ],
-    "post": "DUybpXHDD6x",
-    "icon": "frame"
-  },
-  {
     "id": "cerramientos",
     "category": "campo",
     "title": "Cerramientos y chapados metálicos",
-    "desc": "Fabricación y montaje de cerramientos de chapa para cerrar laterales y frentes de naves, además de trabajos sobre estructuras ya existentes. Se valoran las medidas, los accesos y el tipo de chapa de cada encargo.",
+    "desc": "Chapados y cerramientos de chapa de alcance limitado sobre soportes existentes. Valoramos las medidas, los accesos y el tipo de chapa. No realizamos el montaje de naves completas.",
     "uses": [
-      "Chapados de naves",
-      "Cerramientos laterales y frontales",
+      "Chapados sobre estructuras existentes",
+      "Cerramientos de tamaño contenido",
       "Revestimientos de chapa"
     ],
     "post": "DUycOa6jPZ_",
@@ -166,4 +153,4 @@ export const services = [
     "icon": "gate"
   }
 ];
-export const groups = [{id:'vivienda',title:'Vivienda y decoración',intro:'Hierro a medida para los accesos, la protección y los detalles de tu casa.'},{id:'cubiertas',title:'Cubiertas y tejados',intro:'Soluciones para cubrir patios, porches, cocheras y otros espacios.'},{id:'campo',title:'Campo, naves y cerramientos',intro:'Trabajos metálicos para fincas, el olivar, la ganadería y los negocios.'},{id:'taller',title:'Soldadura y trabajos especiales',intro:'Desde un pequeño arreglo hasta una pieza hecha expresamente para ti.'}];
+export const groups = [{id:'vivienda',title:'Vivienda y decoración',intro:'Hierro a medida para los accesos, la protección y los detalles de tu casa.'},{id:'cubiertas',title:'Cubiertas y tejados',intro:'Soluciones para cubrir patios, porches, cocheras y otros espacios.'},{id:'campo',title:'Campo y cerramientos',intro:'Puertas, cerramientos y trabajos de hierro para fincas, ganadería y negocios.'},{id:'taller',title:'Soldadura y trabajos especiales',intro:'Desde un pequeño arreglo hasta una pieza hecha expresamente para ti.'}];
