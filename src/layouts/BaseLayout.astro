@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/manrope';
+import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import { seoPages } from '../data/seo.mjs';
 import { isIndexableSite, productionUrl, isIndexableRoute } from '../data/site.mjs';
@@ -28,6 +29,7 @@ const indexable = isProduction && isIndexableRoute(route === '/' ? '' : route,se
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin="anonymous" />
     {route === '/' && <link rel="preconnect" href="https://images.pexels.com" />}
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href={basePath+"favicon.svg"} />

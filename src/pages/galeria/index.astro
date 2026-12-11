@@ -33,7 +33,7 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
           <article class="project-card" id={p.code} data-project data-category={p.category}>
             <div class="project-media" data-embed-media={!p.image ? "" : undefined}>
               {p.image ? <img src={home+p.image} alt={p.title} loading="lazy" decoding="async"/> :
-              <div class="embed-preview"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="9"/><circle cx="24" cy="24" r="8"/><circle cx="34" cy="14" r="1.5" fill="currentColor"/></svg><p>Publicación original de Instagram</p><a class="pill embed-load" href={postUrl(p.code)} target="_blank" rel="noopener noreferrer" aria-label={'Abrir publicación de Instagram: '+p.title}>Ver en Instagram <span aria-hidden="true">↗</span></a><small>Se abre un servicio externo en otra pestaña. Consulta la política de cookies y privacidad.</small></div>}
+              <div class="embed-preview"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="9"/><circle cx="24" cy="24" r="8"/><circle cx="34" cy="14" r="1.5" fill="currentColor"/></svg><p>Publicación original de Instagram</p><a class="pill embed-load" href={postUrl(p.code)} target="_blank" rel="noopener noreferrer" aria-label={'Ver en Instagram: '+p.title}>Ver en Instagram <span aria-hidden="true">↗</span></a><small>Se abre un servicio externo en otra pestaña. Consulta la política de cookies y privacidad.</small></div>}
             </div>
             <div class="project-info">
               <p class="project-tag">{label(p.category)}</p>
@@ -115,7 +115,7 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
   .embed-preview .pill{min-height:44px;background:#fff;color:#26332b;max-width:100%;text-align:center;justify-content:center}
   .embed-preview svg{flex:none;color:#526c60}
   .project-info{display:flex;flex-direction:column;flex:1;padding:clamp(17px,1.8vw,25px)}
-  .project-tag{margin:0 0 8px;color:#61776a;font-size:11px;font-weight:750;letter-spacing:.02em}
+  .project-tag{margin:0 0 8px;color:#506558;font-size:11px;font-weight:750;letter-spacing:.02em}
   .project-info h3{margin:0 0 10px;font-size:var(--section-card-heading);font-weight:650;line-height:1.2;letter-spacing:-.04em}
   .project-description{margin:0 0 17px;color:#4c5950;font-size:var(--section-card-copy);line-height:1.55}
   .project-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:13px;border-top:1px solid #dfe5df}

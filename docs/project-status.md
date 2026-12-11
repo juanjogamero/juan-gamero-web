@@ -17,7 +17,9 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Inventario de 9 posiciones de portada y 8 proyectos de galería; instrucciones para recoger originales autorizados.
 - [ ] Recibir fotografías propias autorizadas, optimizarlas y retirar imágenes de muestra.
 - [x] Preparar auditoría Lighthouse de 7 rutas en móvil y escritorio (14 mediciones previstas).
-- [ ] Verificar primera ejecución y analizar puntuaciones/oportunidades.
+- [x] Primera auditoría Lighthouse: 14/14 mediciones válidas (48771799389); informe completo revisado.
+- [x] Implementar precarga de Manrope y correcciones de contraste/nombres accesibles señaladas en la auditoría.
+- [ ] Verificar segunda auditoría y comparar CLS, LCP y accesibilidad; si persisten problemas, corregirlos.
 - [ ] Repetir Lighthouse/PageSpeed con fotos definitivas y dominio real.
 
 ## Legal y datos del cliente

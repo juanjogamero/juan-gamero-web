@@ -42,6 +42,9 @@ export async function checkPerformance(browser){
         const response=await page.goto(base+route,{waitUntil:'load'});
         assert.equal(response?.status(),200);
         await page.evaluate(()=>document.fonts.ready);
+        const preloads=await page.locator('head link[rel="preload"][as="font"]').evaluateAll(els=>els.map(el=>el.href));
+        assert.equal(preloads.length,1,'Expected one critical font preload '+route);
+        assert.ok(localFonts.includes(preloads[0]),'Preloaded font not reused '+route);
         assert.equal(remoteFonts.length,0,'Remote font requests '+route);
         assert.ok(localFonts.length>0,'Local font not requested '+route);
         const fontLoaded=await page.evaluate(()=>[...document.fonts].some(face=>face.family.includes('Manrope Variable')&&face.status==='loaded'));

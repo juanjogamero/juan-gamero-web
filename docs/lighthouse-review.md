@@ -14,6 +14,25 @@ Los artefactos incluyen JSON originales, summary.json (puntuaciones, métricas, 
 
 ## Estado
 - [x] Automatización configurada.
-- [ ] Primera ejecución terminada, informes revisados y prioridades documentadas.
-- [ ] Optimizar incidencias materiales identificadas.
+- [x] Primera ejecución terminada, informes revisados y prioridades documentadas.
+- [x] Primera intervención: precarga de Manrope, contraste y nombres accesibles.
+- [ ] Verificar resultados de la segunda ejecución y optimizar problemas restantes.
 - [ ] Repetir con fotografías propias y producción real.
+
+## Línea base — ejecución 48771799389, commit 6372f70
+
+14/14 informes válidos. Rendimiento medio de siete rutas: móvil 91,1 y escritorio 94,9 (media aritmética de una ejecución por ruta, no datos de campo).
+
+| Ruta | Rend. móvil | Rend. escritorio | CLS móvil | CLS escritorio |
+|---|---:|---:|---:|---:|
+| Inicio | 86 | 100 | 0.020 | 0.010 |
+| Servicios | 100 | 100 | 0.015 | 0.029 |
+| Galería | 88 | 77 | 0.243 | 0.673 |
+| Contacto | 94 | 87 | 0.146 | 0.251 |
+| Rejas | 90 | 100 | 0.213 | 0.000 |
+| Casariche | 90 | 100 | 0.208 | 0.000 |
+| Lora de Estepa | 90 | 100 | 0.209 | 0.045 |
+
+Portada móvil LCP 3036 ms, TBT 341 ms. Accesibilidad 95–100; buenas prácticas 77 portada y 100 interiores. SEO 60–63, con noindex intencional; no equivale a posicionamiento. Lighthouse identificó Manrope como causa de desplazamiento en contacto escritorio; el resto de CLS requiere confirmación tras precarga. Identificó avisos de cookies de Pexels y posibles ahorros de imagen: no se descarta la advertencia y no se modifica el tratamiento ni se presentan fotos ajenas como propias. Sustituir Pexels por originales autorizados y revisar inventario de cookies antes de publicar.
+
+Correcciones: precarga del archivo latino de Manrope desde el mismo origen, contraste de etiquetas de galería, numeración del catálogo, leyendas de fotografías y marca decorativa del pie; nombres accesibles alineados con textos visibles en cabecera, galería, portfolio y rejas. El color de marca decorativa del pie pasa a un verde grisáceo más oscuro para alcanzar contraste; no es una modificación de estructura. Verificar de nuevo sin alterar noindex ni prometer puntuaciones.
