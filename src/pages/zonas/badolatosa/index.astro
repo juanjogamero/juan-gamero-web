@@ -8,7 +8,7 @@ const phone='+34675731867';
 const whatsapp='https://wa.me/34675731867?text='+encodeURIComponent('Hola Juan, tengo un encargo en Badolatosa y me gustaría consultar presupuesto para un trabajo de hierro o un arreglo.');
 const title="Carpintería metálica en Badolatosa | Juan Gamero";
 const description='Puertas, cancelas, rejas y pequeños arreglos de hierro para viviendas y fincas de Badolatosa, Sevilla. Consulta al taller de Juan Gamero en Casariche.';
-const canonical='https://metalicasgamero.es/zonas/badolatosa/';
+const canonical='https://metalicagamero.es/zonas/badolatosa/';
 const servicePaths:Record<string,string>={rejas:'rejas-de-hierro',puertas:'puertas-de-hierro',barandas:'barandas-de-hierro',forja:'forja',tejados:'tejados-de-chapa',porches:'porches-metalicos',translucidas:'cubiertas-translucidas',cerramientos:'cerramientos-metalicos',ganaderia:'puertas-para-granjas',soldadura:'soldadura-y-reparaciones',piezas:'piezas-metalicas',automaticas:'puertas-automaticas'};
 const localGroups=[
  {title:'Accesos para casas y fincas',ids:['puertas','ganaderia','rejas','barandas'],note:'Puertas de patio, cancelas de campo, rejas para ventanas y barandas a medida.'},
@@ -25,10 +25,10 @@ const faqs=[
  {q:'¿Qué fotos envío si necesito un pequeño arreglo?',a:'Envía una imagen general de la puerta o pieza, otra de la unión o zona deteriorada y las medidas aproximadas. Si está instalada, indica dónde se encuentra. Si es transportable, consulta antes de llevarla al taller.'}
 ];
 const schema={'@context':'https://schema.org','@graph':[
- {'@type':'WebPage','@id':canonical+'#pagina',url:canonical,name:title,description,about:{'@id':'https://metalicasgamero.es/#negocio'},mainEntity:{'@id':canonical+'#servicio'}},
- {'@type':'Service','@id':canonical+'#servicio',name:'Carpintería metálica y pequeños trabajos de hierro en Badolatosa',serviceType:'Fabricación a medida y reparaciones de hierro',areaServed:{'@type':'City',name:'Badolatosa',containedInPlace:{'@type':'AdministrativeArea',name:'Sevilla, España'}},provider:{'@id':'https://metalicasgamero.es/#negocio'},url:canonical},
- {'@type':'HomeAndConstructionBusiness','@id':'https://metalicasgamero.es/#negocio',name:'Carpintería Metálica Juan Gamero',url:'https://metalicasgamero.es/',telephone:phone,address:{'@type':'PostalAddress',addressLocality:'Casariche',addressRegion:'Sevilla',addressCountry:'ES'},sameAs:['https://www.instagram.com/carpinteriametalica.juangamero/']},
- {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Inicio',item:'https://metalicasgamero.es/'},{'@type':'ListItem',position:2,name:'Badolatosa',item:canonical}]}
+ {'@type':'WebPage','@id':canonical+'#pagina',url:canonical,name:title,description,about:{'@id':'https://metalicagamero.es/#negocio'},mainEntity:{'@id':canonical+'#servicio'}},
+ {'@type':'Service','@id':canonical+'#servicio',name:'Carpintería metálica y pequeños trabajos de hierro en Badolatosa',serviceType:'Fabricación a medida y reparaciones de hierro',areaServed:{'@type':'City',name:'Badolatosa',containedInPlace:{'@type':'AdministrativeArea',name:'Sevilla, España'}},provider:{'@id':'https://metalicagamero.es/#negocio'},url:canonical},
+ {'@type':'HomeAndConstructionBusiness','@id':'https://metalicagamero.es/#negocio',name:'Carpintería Metálica Juan Gamero',url:'https://metalicagamero.es/',telephone:phone,address:{'@type':'PostalAddress',addressLocality:'Casariche',addressRegion:'Sevilla',addressCountry:'ES'},sameAs:['https://www.instagram.com/carpinteriametalica.juangamero/']},
+ {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Inicio',item:'https://metalicagamero.es/'},{'@type':'ListItem',position:2,name:'Badolatosa',item:canonical}]}
 ]};
 ---
 <BaseLayout title={title} description={description}>

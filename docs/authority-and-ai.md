@@ -9,7 +9,7 @@
 
 ## Acceso y entidad del negocio
 - Revisión del código: la compilación produce robots.txt con Allow: /; sitemap solo en producción. La vista previa tiene noindex,nofollow; nunca retirar para medir IA. Noindex no es autenticación ni garantiza exclusión en todos los productos. Si se necesita confidencialidad, utilizar un entorno privado.
-- La portada ya declara HomeAndConstructionBusiness con ID https://metalicasgamero.es/#negocio. Se alinea el mismo ID en contacto y el catálogo, sin añadir dirección, horarios, reseñas, precios ni otros datos no confirmados. Comprobar la CI y la representación tras publicar.
+- La portada ya declara HomeAndConstructionBusiness con ID https://metalicagamero.es/#negocio. Se alinea el mismo ID en contacto y el catálogo, sin añadir dirección, horarios, reseñas, precios ni otros datos no confirmados. Comprobar la CI y la representación tras publicar.
 - Cuando se publique, comprobar respuesta real del host, robots.txt raíz, canonical, sitemap y contenido HTML sin JS; revisar bloqueos del CDN/WAF. OAI-SearchBot permite descubrimiento para ChatGPT Search; GPTBot representa una decisión de uso para entrenamiento separada. No cambiar preferencias de entrenamiento por iniciativa propia. Revisar PerplexityBot y Googlebot conforme a sus instrucciones vigentes. La elegibilidad no garantiza recomendación ni cita.
 - Google Search indica que llms.txt y marcado especial no son necesarios para sus funciones generativas. Se conserva el marcado existente por su utilidad semántica y se prioriza contenido para clientes. No fabricar FAQ, reseñas, backlinks o menciones para manipular motores.
 

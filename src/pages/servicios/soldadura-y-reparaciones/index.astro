@@ -23,10 +23,10 @@ const faqs=[
   {q:'¿Reparáis cualquier tipo de metal o maquinaria?',a:'Nos centramos en trabajos de hierro propios de la carpintería metálica. Consulta el material y la función de la pieza; no todos los daños se pueden reparar mediante soldadura ni todos los encargos son adecuados para el taller.'},
   {q:'¿Trabajáis en pueblos cercanos a Casariche?',a:'Atendemos encargos en Casariche, Herrera, Estepa, Pedrera, La Roda de Andalucía, Puente Genil y Osuna. Para otros municipios, consulta la disponibilidad y el tipo de arreglo.'}
 ];
-const canonical='https://metalicasgamero.es/servicios/soldadura-y-reparaciones/';
+const canonical='https://metalicagamero.es/servicios/soldadura-y-reparaciones/';
 const schema={'@context':'https://schema.org','@graph':[
- {'@type':'Service','@id':canonical+'#servicio',name:'Soldadura, arreglos y reparaciones de hierro',serviceType:'Soldadura y pequeños arreglos de carpintería metálica',description,url:canonical,provider:{'@type':'HomeAndConstructionBusiness','@id':'https://metalicasgamero.es/#negocio',name:'Carpintería Metálica Juan Gamero',url:'https://metalicasgamero.es/',telephone:phone,sameAs:[profile]},areaServed:towns.map(name=>({'@type':'City',name}))},
- {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Inicio',item:'https://metalicasgamero.es/'},{'@type':'ListItem',position:2,name:'Servicios',item:'https://metalicasgamero.es/servicios/'},{'@type':'ListItem',position:3,name:'Soldadura y reparaciones',item:canonical}]}
+ {'@type':'Service','@id':canonical+'#servicio',name:'Soldadura, arreglos y reparaciones de hierro',serviceType:'Soldadura y pequeños arreglos de carpintería metálica',description,url:canonical,provider:{'@type':'HomeAndConstructionBusiness','@id':'https://metalicagamero.es/#negocio',name:'Carpintería Metálica Juan Gamero',url:'https://metalicagamero.es/',telephone:phone,sameAs:[profile]},areaServed:towns.map(name=>({'@type':'City',name}))},
+ {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Inicio',item:'https://metalicagamero.es/'},{'@type':'ListItem',position:2,name:'Servicios',item:'https://metalicagamero.es/servicios/'},{'@type':'ListItem',position:3,name:'Soldadura y reparaciones',item:canonical}]}
 ]};
 ---
 <BaseLayout title={title} description={description}>

@@ -8,7 +8,7 @@ const phone='+34675731867';
 const whatsapp='https://wa.me/34675731867?text='+encodeURIComponent('Hola Juan, tengo un encargo en Puente Genil y me gustaría consultar presupuesto para un trabajo de hierro o un arreglo.');
 const title="Carpintería metálica en Puente Genil | Juan Gamero";
 const description="Carpintería metálica para Puente Genil, Córdoba: rejas, puertas, barandas y pequeños arreglos de hierro. Consulta disponibilidad y presupuesto.";
-const canonical='https://metalicasgamero.es/zonas/puente-genil/';
+const canonical='https://metalicagamero.es/zonas/puente-genil/';
 const servicePaths:Record<string,string>={rejas:'rejas-de-hierro',puertas:'puertas-de-hierro',barandas:'barandas-de-hierro',forja:'forja',tejados:'tejados-de-chapa',porches:'porches-metalicos',translucidas:'cubiertas-translucidas',cerramientos:'cerramientos-metalicos',ganaderia:'puertas-para-granjas',soldadura:'soldadura-y-reparaciones',piezas:'piezas-metalicas',automaticas:'puertas-automaticas'};
 const localGroups=[
   {
@@ -75,10 +75,10 @@ const faqs=[
   }
 ];
 const schema={'@context':'https://schema.org','@graph':[
- {'@type':'WebPage','@id':canonical+'#pagina',url:canonical,name:title,description,about:{'@id':'https://metalicasgamero.es/#negocio'},mainEntity:{'@id':canonical+'#servicio'}},
- {'@type':'Service','@id':canonical+'#servicio',name:'Carpintería metálica y pequeños trabajos de hierro en Puente Genil',serviceType:'Fabricación a medida y reparaciones de hierro',areaServed:{'@type':'City',name:'Puente Genil',containedInPlace:{'@type':'AdministrativeArea',name:"Córdoba, España"}},provider:{'@id':'https://metalicasgamero.es/#negocio'},url:canonical},
- {'@type':'HomeAndConstructionBusiness','@id':'https://metalicasgamero.es/#negocio',name:'Carpintería Metálica Juan Gamero',url:'https://metalicasgamero.es/',telephone:phone,address:{'@type':'PostalAddress',addressLocality:'Casariche',addressRegion:'Sevilla',addressCountry:'ES'},sameAs:['https://www.instagram.com/carpinteriametalica.juangamero/']},
- {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Inicio',item:'https://metalicasgamero.es/'},{'@type':'ListItem',position:2,name:'Puente Genil',item:canonical}]}
+ {'@type':'WebPage','@id':canonical+'#pagina',url:canonical,name:title,description,about:{'@id':'https://metalicagamero.es/#negocio'},mainEntity:{'@id':canonical+'#servicio'}},
+ {'@type':'Service','@id':canonical+'#servicio',name:'Carpintería metálica y pequeños trabajos de hierro en Puente Genil',serviceType:'Fabricación a medida y reparaciones de hierro',areaServed:{'@type':'City',name:'Puente Genil',containedInPlace:{'@type':'AdministrativeArea',name:"Córdoba, España"}},provider:{'@id':'https://metalicagamero.es/#negocio'},url:canonical},
+ {'@type':'HomeAndConstructionBusiness','@id':'https://metalicagamero.es/#negocio',name:'Carpintería Metálica Juan Gamero',url:'https://metalicagamero.es/',telephone:phone,address:{'@type':'PostalAddress',addressLocality:'Casariche',addressRegion:'Sevilla',addressCountry:'ES'},sameAs:['https://www.instagram.com/carpinteriametalica.juangamero/']},
+ {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Inicio',item:'https://metalicagamero.es/'},{'@type':'ListItem',position:2,name:'Puente Genil',item:canonical}]}
 ]};
 ---
 <BaseLayout title={title} description={description}>

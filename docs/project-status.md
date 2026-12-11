@@ -44,7 +44,7 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Preparar comprobador HTTP/HTTPS del dominio definitivo, 37 rutas, canonical, robots, sitemap y 404; no ejecuta cambios externos.
 - [x] Validar prueba sintética del comprobador en CI: 48782904624, éxito.
 - [ ] Ejecutar comprobación real después de publicar.
-- [x] Dominio metalicasgamero.es registrado en DonDominio, confirmado por el usuario el 11/12/2026.
+- [x] Dominio metalicagamero.es registrado en DonDominio, confirmado por el usuario el 11/12/2026.
 - [x] Confirmar que DonDominio solo contiene el dominio, sin alojamiento web; el usuario prefiere GitHub Pages gratuito.
 - [ ] Confirmar elegibilidad del uso comercial en GitHub Pages antes de producción; comprobar zona DNS efectiva y si existe sitio histórico.
 - [ ] Verificar titularidad del dominio en GitHub mediante TXT real de la cuenta.
@@ -73,3 +73,7 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [ ] Medición real de competidores y seguimiento periódico.
 
 Ver también [checklist de lanzamiento](launch-checklist.md) y [plan de migración](migration-plan.md). No se ha activado la indexación de producción.
+
+## Incidencia DNS — 11/12/2026
+- [x] Corregir dominio sin S: metalicagamero.es, confirmado por capturas de DonDominio y Pages. Los cinco registros web coinciden con la configuración esperada; ANAME y comodín de parking retirados según capturas.
+- [ ] Resolver NotServedByPagesError; comprobar resolución pública, DNS autoritativos, HTTPS y titularidad mediante TXT. La consulta pública no devolvió resultados verificables. No activar indexación todavía.

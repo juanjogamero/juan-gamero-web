@@ -5,7 +5,7 @@ Preparación sin cambios externos. La búsqueda pública de la denominación no 
 
 - Nombre comercial propuesto: Carpintería Metálica Juan Gamero (confirmar que coincide con la denominación usada de forma real en rótulos/documentos; no añadir términos SEO).
 - Base: Casariche, Sevilla. Teléfono que figura en el sitio: +34 675 731 867 (confirmación del titular pendiente).
-- Sitio futuro: https://metalicasgamero.es/ — añadir cuando el sitio sea público y esté listo.
+- Sitio futuro: https://metalicagamero.es/ — añadir cuando el sitio sea público y esté listo.
 - Instagram existente en el código: https://www.instagram.com/carpinteriametalica.juangamero/ — confirmar titularidad.
 - Categoría principal propuesta: buscar en el selector español la categoría de carpintería metálica o herrería que mejor represente el negocio; confirmar disponibilidad, no añadir categorías no prestadas.
 - Dirección, horario, cita previa y atención en taller: pendientes. Si el cliente recibe visitas en un taller con rótulo y atención en el horario declarado, valorar ficha híbrida. Si trabaja en casa de clientes y no los recibe en su dirección, configurar área de servicio sin mostrar dirección. Solo una ficha para una base real.

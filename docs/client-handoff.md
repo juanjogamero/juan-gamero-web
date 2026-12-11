@@ -1,6 +1,6 @@
 # Metálicas Gamero — información necesaria para terminar la web
 
-**Estado a 11/12/2026:** desarrollo y estrategia SEO preparados; vista previa: https://juanjogamero.github.io/juan-gamero-web/. El dominio definitivo previsto es https://metalicasgamero.es/. No se ha aprobado ni publicado la versión comercial. Este documento es una lista de recogida, no debe rellenarse con datos personales en GitHub. Enviar originales y documentación por canal privado autorizado; no enviar contraseñas, códigos 2FA ni claves API.
+**Estado a 11/12/2026:** desarrollo y estrategia SEO preparados; vista previa: https://juanjogamero.github.io/juan-gamero-web/. El dominio definitivo previsto es https://metalicagamero.es/. No se ha aprobado ni publicado la versión comercial. Este documento es una lista de recogida, no debe rellenarse con datos personales en GitHub. Enviar originales y documentación por canal privado autorizado; no enviar contraseñas, códigos 2FA ni claves API.
 
 ## A. Información que debe confirmar Juan
 
@@ -18,7 +18,7 @@ Enviar originales, no capturas comprimidas: una foto horizontal para portada, fo
 
 ## C. Dominio y alojamiento
 
-- Dominio metalicasgamero.es comprado en DonDominio, confirmado por el usuario. El usuario confirma que no tiene alojamiento web contratado allí y prefiere GitHub Pages gratuito. Confirmar acceso a la zona DNS y compatibilidad del uso comercial con las condiciones del servicio.
+- Dominio metalicagamero.es comprado en DonDominio, confirmado por el usuario. El usuario confirma que no tiene alojamiento web contratado allí y prefiere GitHub Pages gratuito. Confirmar acceso a la zona DNS y compatibilidad del uso comercial con las condiciones del servicio.
 - Confirmar si hubo una web anterior, cuál era su URL y si hay datos de Search Console; solicitar copia/exportación si procede.
 - Confirmar si el dominio se utiliza para correo y quién gestiona los registros MX, SPF, DKIM y DMARC.
 - Elegir alojamiento estático con HTTPS, soporte de 404 y redirecciones 301 cuando proceda. No asumir proveedor. Dar acceso por invitación/rol, no compartir contraseña.
@@ -33,4 +33,4 @@ Aprobar textos, servicios y zonas, fotos, datos publicables, presupuesto de aloj
 
 ## Mensaje breve para Juan (borrador)
 
-Hola Juan, la web ya está prácticamente preparada. Para poder terminarla y publicarla necesito que me pases la confirmación del teléfono y WhatsApp y las fotos originales de tus trabajos (rejas, puertas, barandas, pequeños porches y cubiertas, soldadura y arreglos). Si tienes las fotos de los trabajos de Instagram, mejor. Dime también si tienes ya comprado el dominio metalicasgamero.es, con qué proveedor, y si tienes ficha de Google Maps. Los accesos los revisamos por privado; no me envíes contraseñas. Con eso terminamos la revisión legal, las fotos y el lanzamiento.
+Hola Juan, la web ya está prácticamente preparada. Para poder terminarla y publicarla necesito que me pases la confirmación del teléfono y WhatsApp y las fotos originales de tus trabajos (rejas, puertas, barandas, pequeños porches y cubiertas, soldadura y arreglos). Si tienes las fotos de los trabajos de Instagram, mejor. Dime también si tienes ya comprado el dominio metalicagamero.es, con qué proveedor, y si tienes ficha de Google Maps. Los accesos los revisamos por privado; no me envíes contraseñas. Con eso terminamos la revisión legal, las fotos y el lanzamiento.

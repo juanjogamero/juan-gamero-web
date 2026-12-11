@@ -15,7 +15,7 @@ Estado: borradores legales y preparación técnica. No se ha modificado DNS ni p
 
 ## Dominio y publicación
 
-- [ ] Confirmar proveedor de hosting y control de metalicasgamero.es (no se ha asumido la plataforma).
+- [ ] Confirmar proveedor de hosting y control de metalicagamero.es (no se ha asumido la plataforma).
 - [ ] Guardar copia de la web y DNS actuales; inventariar URLs anteriores y crear redirecciones 301 equivalentes cuando proceda.
 - [ ] Mantener registros de correo MX, SPF, DKIM y DMARC intactos; cambiar solo los registros web que indique el proveedor.
 - [ ] Configurar HTTPS y redirecciones HTTP→HTTPS, www→dominio canónico y variantes de barra final; validar que no haya bucles.

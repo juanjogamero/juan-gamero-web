@@ -50,6 +50,7 @@ async function inspectBuild(browser, root, production){
   try{
     for(const route of routes){
       const html = readFileSync(join(root,route,'index.html'),'utf8');
+      assert.ok(!html.includes('metalicas'+'gamero.es'),'Incorrect former domain '+route);
       const record = await page.evaluate(html=>{
         const doc = new DOMParser().parseFromString(html,'text/html');
         const attrs = (selector,attribute) => [...doc.querySelectorAll(selector)].map(el=>el.getAttribute(attribute));

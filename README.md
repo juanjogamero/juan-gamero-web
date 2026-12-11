@@ -115,4 +115,4 @@ El comprobador `scripts/check-live-site.mjs --live` está preparado para validar
 
 ## Dominio personalizado en GitHub Pages
 
-El usuario ha guardado metalicasgamero.es en Settings > Pages. Las tres CI usan DEPLOY_TARGET=github-domain y PUBLIC_SITE_STAGE=preview: raíz /, noindex, sin sitemap de producción. El objetivo github sigue disponible para reproducir la antigua base de proyecto. Pendiente comprobar DNS, titularidad, HTTPS y elegibilidad del uso comercial. No se han modificado registros de DonDominio ni se ha autorizado la indexación.
+El usuario ha guardado metalicagamero.es en Settings > Pages. Las tres CI usan DEPLOY_TARGET=github-domain y PUBLIC_SITE_STAGE=preview: raíz /, noindex, sin sitemap de producción. El objetivo github sigue disponible para reproducir la antigua base de proyecto. Pendiente comprobar DNS, titularidad, HTTPS y elegibilidad del uso comercial. No se han modificado registros de DonDominio ni se ha autorizado la indexación.
