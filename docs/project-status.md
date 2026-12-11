@@ -45,7 +45,10 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Validar prueba sintética del comprobador en CI: 48782904624, éxito.
 - [ ] Ejecutar comprobación real después de publicar.
 - [x] Dominio metalicasgamero.es registrado en DonDominio, confirmado por el usuario el 11/12/2026.
-- [ ] Confirmar si el plan incluye alojamiento web, comprobar DNS efectivos y si existe sitio histórico.
+- [x] Confirmar que DonDominio solo contiene el dominio, sin alojamiento web; el usuario prefiere GitHub Pages gratuito.
+- [ ] Confirmar elegibilidad del uso comercial en GitHub Pages antes de producción; comprobar zona DNS efectiva y si existe sitio histórico.
+- [ ] Verificar titularidad del dominio en GitHub mediante TXT real de la cuenta.
+- [ ] Preparar y validar compilación para raíz del dominio y coordinar cambio de Pages y DNS; no activar indexación antes de la aprobación.
 - [ ] Verificar inventario histórico y redirecciones cuando procedan.
 - [ ] Copia de seguridad, DNS y HTTPS; preservar correo.
 - [ ] Aprobar y publicar build de producción; verificar 37 páginas, 404, sitemap y canonical.
