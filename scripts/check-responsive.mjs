@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import { seoPages } from '../src/data/seo.mjs';
 
 const base = 'http://127.0.0.1:4321/juan-gamero-web/';
-const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/', 'servicios/puertas-de-hierro/', 'servicios/barandas-de-hierro/', 'servicios/forja/', 'servicios/tejados-de-chapa/', 'servicios/porches-metalicos/', 'servicios/cubiertas-translucidas/', 'servicios/cerramientos-metalicos/', 'servicios/puertas-para-granjas/', 'servicios/soldadura-y-reparaciones/', 'servicios/piezas-metalicas/', 'servicios/puertas-automaticas/', 'zonas/casariche/', 'zonas/herrera/', 'zonas/estepa/', 'zonas/badolatosa/'];
+const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/', 'servicios/puertas-de-hierro/', 'servicios/barandas-de-hierro/', 'servicios/forja/', 'servicios/tejados-de-chapa/', 'servicios/porches-metalicos/', 'servicios/cubiertas-translucidas/', 'servicios/cerramientos-metalicos/', 'servicios/puertas-para-granjas/', 'servicios/soldadura-y-reparaciones/', 'servicios/piezas-metalicas/', 'servicios/puertas-automaticas/', 'zonas/casariche/', 'zonas/herrera/', 'zonas/estepa/', 'zonas/badolatosa/', 'zonas/pedrera/', 'zonas/la-roda-de-andalucia/', 'zonas/puente-genil/', 'zonas/osuna/'];
 const executablePath = ['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].find(existsSync);
 const browser = await chromium.launch({headless:true,...(executablePath?{executablePath}:{}),args:['--no-sandbox']});
 assert.deepEqual(Object.keys(seoPages).sort(),[...routes].sort(),'Every page must have an SEO record');
@@ -232,8 +232,18 @@ try {
       assert.equal(await page.locator('.questions details[open]').count(),1);
       await page.locator('.quick-nav a').first().click();
       await page.waitForURL('**/#servicios-locales');
-      await page.locator('.local-service').first().click();
-      await page.waitForURL(base+'servicios/puertas-de-hierro/');
+      for(const [town,slug] of [["Pedrera","pedrera"],["La Roda de Andalucía","la-roda-de-andalucia"],["Puente Genil","puente-genil"],["Osuna","osuna"]]){
+        await nav.getByRole('link',{name:'Contacto',exact:true}).click();
+        await page.waitForURL(base+'contacto/');
+        await page.locator('.contact-area').getByRole('link',{name:town}).click();
+        await page.waitForURL(base+'zonas/'+slug+'/');
+        assert.ok((await page.locator('h1').innerText()).includes('Carpintería metálica en '+town));
+        assert.equal(await page.locator('.local-service').count(),12);
+        assert.equal(new Set(await page.locator('.local-service').evaluateAll(els=>els.map(el=>el.getAttribute('href')))).size,12);
+        assert.match(await page.locator('.contact-actions .wa').getAttribute('href'),/^https:\/\/wa\.me\/34675731867/);
+        await page.locator('.questions summary').first().click();
+        assert.equal(await page.locator('.questions details[open]').count(),1);
+      }
       await nav.getByRole('link',{name:'Inicio',exact:true}).click();
       await page.waitForURL(base+'#inicio');
       const question=page.locator('.faq-question').first();

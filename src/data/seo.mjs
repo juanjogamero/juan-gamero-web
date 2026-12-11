@@ -217,5 +217,49 @@ export const seoPages = {
       "puertas de hierro en Badolatosa"
     ],
     "intent": "Pequeños encargos para casas y fincas de Badolatosa"
+  },
+  "zonas/pedrera/": {
+    "focus": "carpintería metálica en Pedrera",
+    "title": "Carpintería metálica en Pedrera | rejas y barandas | Juan Gamero",
+    "description": "Rejas, barandas, puertas y arreglos de hierro para viviendas de Pedrera, Sevilla. Consulta medidas y presupuesto con Juan Gamero, desde Casariche.",
+    "secondary": [
+      "rejas de hierro en Pedrera",
+      "barandas de hierro en Pedrera",
+      "reparaciones de hierro en Pedrera"
+    ],
+    "intent": "Renovar rejas, barandas y accesos de viviendas"
+  },
+  "zonas/la-roda-de-andalucia/": {
+    "focus": "carpintería metálica en La Roda de Andalucía",
+    "title": "Carpintería metálica en La Roda de Andalucía | puertas y soldadura | Juan Gamero",
+    "description": "Puertas de hierro, cancelas, soldadura y pequeños arreglos en La Roda de Andalucía. Consulta tu encargo y presupuesto al taller de Juan Gamero.",
+    "secondary": [
+      "puertas de hierro en La Roda de Andalucía",
+      "cancelas en La Roda de Andalucía",
+      "soldadura en La Roda de Andalucía"
+    ],
+    "intent": "Consultar accesos y reparación de puertas"
+  },
+  "zonas/puente-genil/": {
+    "focus": "carpintería metálica en Puente Genil",
+    "title": "Carpintería metálica en Puente Genil | rejas y pequeños arreglos | Juan Gamero",
+    "description": "Carpintería metálica para Puente Genil, Córdoba: rejas, puertas, barandas y pequeños arreglos de hierro. Consulta disponibilidad y presupuesto.",
+    "secondary": [
+      "rejas de hierro en Puente Genil",
+      "piezas metálicas en Puente Genil",
+      "soldadura en Puente Genil"
+    ],
+    "intent": "Consultar fabricación de piezas y pequeños trabajos en Córdoba"
+  },
+  "zonas/osuna/": {
+    "focus": "carpintería metálica en Osuna",
+    "title": "Carpintería metálica en Osuna | forja y reparaciones | Juan Gamero",
+    "description": "Forja, rejas, puertas, barandas y pequeños arreglos de hierro en Osuna, Sevilla. Consulta tu encargo a medida con Juan Gamero desde Casariche.",
+    "secondary": [
+      "forja en Osuna",
+      "rejas de hierro en Osuna",
+      "arreglos de hierro en Osuna"
+    ],
+    "intent": "Recuperar y adaptar hierro decorativo y accesos"
   }
 };
