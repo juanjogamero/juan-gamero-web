@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import FooterInteractive from '../../../components/FooterInteractive.astro';
+import { services } from '../../../data/services';
+const home=import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const phone='+34675731867';
+const whatsapp='https://wa.me/34675731867?text='+encodeURIComponent('Hola Juan, tengo un encargo en Herrera y me gustaría consultar presupuesto para un trabajo de hierro.');
+const title='Carpintería metálica en Herrera: rejas, puertas y arreglos | Juan Gamero';
+const description='Carpintería metálica para Herrera, Sevilla, desde nuestro taller en Casariche. Rejas, puertas, barandas, soldadura y pequeños encargos a medida.';
+const canonical='https://metalicasgamero.es/zonas/herrera/';
+const servicePaths:Record<string,string>={rejas:'rejas-de-hierro',puertas:'puertas-de-hierro',barandas:'barandas-de-hierro',forja:'forja',tejados:'tejados-de-chapa',porches:'porches-metalicos',translucidas:'cubiertas-translucidas',cerramientos:'cerramientos-metalicos',ganaderia:'puertas-para-granjas',soldadura:'soldadura-y-reparaciones',piezas:'piezas-metalicas',automaticas:'puertas-automaticas'};
+const localGroups=[
+ {title:'Puertas, rejas y barandas',ids:['puertas','rejas','barandas','forja'],note:'Para renovar accesos, ventanas y escaleras de tu vivienda en Herrera.'},
+ {title:'Reparaciones y piezas sueltas',ids:['soldadura','piezas'],note:'Si falla un cierre o necesitas adaptar una pieza, consulta si se puede recuperar.'},
+ {title:'Patios, cocheras y cubiertas pequeñas',ids:['porches','translucidas','tejados'],note:'Soluciones para cubrir una zona exterior sin plantear una obra de gran tamaño.'},
+ {title:'Fincas y accesos especiales',ids:['ganaderia','cerramientos','automaticas'],note:'Puertas de malla, pequeños chapados y consulta de automatismos en colaboración.'}
+];
+const faqs=[
+ {q:'¿Atendéis encargos de carpintería metálica en Herrera?',a:'Sí. El taller está en Casariche y atendemos consultas para trabajos en Herrera. Según el encargo y las condiciones de montaje, acordamos cómo tomar las medidas y realizar el trabajo.'},
+ {q:'¿Tengo que ir a Casariche para pedir presupuesto?',a:'No es necesario desplazarte para hacer la primera consulta. Envíanos fotos del elemento y medidas aproximadas por WhatsApp o llama a Juan. Si hace falta revisar el acceso o llevar una pieza al taller, lo acordamos antes.'},
+ {q:'¿Podéis adaptar una puerta de hierro que ya tengo en Herrera?',a:'Valoramos el estado de la hoja, el marco, las bisagras y el cierre. Si es posible recuperar la puerta mediante un pequeño arreglo o una adaptación, estudiamos esa opción antes de fabricar otra.'},
+ {q:'¿Puedo encargar una reja para una ventana con medidas especiales?',a:'Sí, trabajamos a medida. Indica el ancho y alto aproximados del hueco, el diseño que te gusta y cómo está situado. Las medidas definitivas y la forma de fijación se valoran antes de fabricar.'},
+ {q:'¿Realizáis pequeños trabajos en patios y fincas de Herrera?',a:'Valoramos pequeñas cubiertas, puertas de campo, sustitución de chapa y arreglos de hierro. No ofrecemos grandes tejados industriales ni el montaje de naves completas.'},
+ {q:'¿Cómo se acuerda el montaje en Herrera?',a:'Si el trabajo requiere instalación, valoramos el acceso, las dimensiones y la disponibilidad antes de confirmar el presupuesto. Si es una pieza transportable, consulta si puedes llevarla al taller de Casariche.'}
+];
+const schema={'@context':'https://schema.org','@graph':[
+ {'@type':'WebPage','@id':canonical+'#pagina',url:canonical,name:title,description,about:{'@id':'https://metalicasgamero.es/#negocio'},mainEntity:{'@id':canonical+'#servicio'}},
+ {'@type':'Service','@id':canonical+'#servicio',name:'Carpintería metálica y pequeños trabajos de hierro en Herrera',serviceType:'Fabricación a medida y reparaciones de hierro',areaServed:{'@type':'City',name:'Herrera',containedInPlace:{'@type':'AdministrativeArea',name:'Sevilla, España'}},provider:{'@id':'https://metalicasgamero.es/#negocio'},url:canonical},
+ {'@type':'HomeAndConstructionBusiness','@id':'https://metalicasgamero.es/#negocio',name:'Carpintería Metálica Juan Gamero',url:'https://metalicasgamero.es/',telephone:phone,address:{'@type':'PostalAddress',addressLocality:'Casariche',addressRegion:'Sevilla',addressCountry:'ES'},sameAs:['https://www.instagram.com/carpinteriametalica.juangamero/']},
+ {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Inicio',item:'https://metalicasgamero.es/'},{'@type':'ListItem',position:2,name:'Herrera',item:canonical}]}
+]};
+---
+<BaseLayout title={title} description={description}>
+  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(schema)} /></Fragment>
+  <Header />
+  <main class="detail-page" id="inicio">
+    <section class="service-lead wrap" aria-labelledby="main-title">
+      <nav class="crumb" aria-label="Ruta de navegación"><a href={home}>Inicio</a><span aria-hidden="true">/</span><span>Zona de trabajo</span><span aria-hidden="true">/</span><span aria-current="page">Herrera</span></nav>
+      <div class="lead-grid">
+        <div class="lead-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> TRABAJOS DE HIERRO · HERRERA, SEVILLA</p>
+          <h1 id="main-title">Carpintería metálica en Herrera, a medida de tu casa.</h1>
+          <p class="intro">Rejas para tus ventanas, puertas de hierro, barandas y pequeños arreglos. Desde nuestro taller en Casariche atendemos encargos en Herrera, adaptando el trabajo al hueco, al uso y al estado de cada elemento.</p>
+          <div class="contact-actions">
+            <a class="pill wa" href={whatsapp} target="_blank" rel="noopener noreferrer"><span class="wa-icon"><img src={home+'icons/whatsapp.svg'} width="22" height="22" alt="" /></span> Pedir presupuesto <span aria-hidden="true">↗</span></a>
+            <a class="pill outline" href={'tel:'+phone}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2l-1.3 1.3a16 16 0 0 0 6.3 6.3l1.3-1.3a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 1.7 2Z"/></svg> 675 731 867</a>
+          </div>
+          <p class="small-note">Presupuesto sin compromiso · Trato directo con Juan</p>
+        </div>
+        <aside class="local-panel" aria-label="Zona de servicio en Herrera">
+          <div class="local-mark"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 49S10 33 10 21a18 18 0 0 1 36 0c0 12-18 28-18 28Z"/><circle cx="28" cy="21" r="6"/></svg><div><p>ATENDEMOS ENCARGOS EN</p><h2>Herrera.</h2><p>Desde nuestro taller en Casariche</p></div></div>
+          <div class="local-facts"><div><strong>Consulta desde Herrera</strong><span>Cuéntanos qué necesitas sin desplazarte para la primera consulta.</span></div><div><strong>Fabricación o reparación</strong><span>Valoramos si conviene aprovechar el hierro que ya tienes.</span></div><div><strong>Montaje según el encargo</strong><span>Acordamos las medidas, el acceso y la disponibilidad.</span></div></div>
+          <a class="local-gallery" href={home+'galeria/'}>Conoce nuestros trabajos <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+      <nav class="quick-nav" aria-label="Contenido de la página"><a href="#servicios-locales">Servicios <span aria-hidden="true">↓</span></a><a href="#pequenos-arreglos">Pequeños arreglos <span aria-hidden="true">↓</span></a><a href="#presupuesto">Presupuesto <span aria-hidden="true">↓</span></a><a href="#dudas">Preguntas <span aria-hidden="true">↓</span></a></nav>
+    </section>
+    <section class="wrap" id="servicios-locales" aria-labelledby="types-title">
+      <div class="section-head"><div><p class="eyebrow"><span aria-hidden="true"></span> QUÉ PODEMOS HACER POR TI</p><h2 id="types-title">Trabajos de hierro para viviendas y fincas de Herrera.</h2></div><p>Consulta los servicios disponibles según el trabajo que quieras realizar. Puedes acceder directamente a cada especialidad.</p></div>
+      <div class="local-services">{localGroups.map(group=><article class="local-service-group"><h3>{group.title}</h3><p>{group.note}</p><ul>{group.ids.map(id=>{const service=services.find(s=>s.id===id)!;return <li><a class="local-service" href={home+'servicios/'+servicePaths[id]+'/'}>{service.title}<span aria-hidden="true">↗</span></a></li>})}</ul></article>)}</div>
+    </section>
+    <section class="wrap repair" id="pequenos-arreglos" aria-labelledby="repair-title">
+      <div><p class="eyebrow"><span aria-hidden="true"></span> APROVECHA EL HIERRO QUE YA TIENES</p><h2 id="repair-title">Renovar una puerta sin cambiarla por completo.</h2><p>Si tienes una puerta de patio que roza, una cancela que no cierra o una reja con una unión deteriorada en Herrera, envíanos fotos del elemento y del problema. Podemos valorar ajustes, soldaduras o pequeñas piezas de sustitución. Si el marco o las fijaciones están dañados, estudiamos el conjunto antes de proponer un arreglo. Nos centramos en encargos pequeños, no en grandes estructuras.</p></div>
+      <a class="pill outline" href={home+'servicios/soldadura-y-reparaciones/'}>Ver soldadura y arreglos <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="wrap budget" id="presupuesto" aria-labelledby="budget-title">
+      <div class="budget-panel">
+        <div><p class="eyebrow"><span aria-hidden="true"></span> CONTACTO DIRECTO</p><h2 id="budget-title">Pide presupuesto desde Herrera.</h2><p>No necesitas venir al taller para contarnos qué quieres hacer. Una primera consulta por teléfono o WhatsApp nos ayuda a distinguir entre un arreglo sencillo, una pieza que puedes traer y un trabajo que necesita revisar las medidas en el lugar.</p><a class="pill wa" href={whatsapp} target="_blank" rel="noopener noreferrer"><span class="wa-icon"><img src={home+'icons/whatsapp.svg'} alt="" width="22" height="22"/></span> Enviar fotos y medidas <span aria-hidden="true">↗</span></a></div>
+        <ol class="budget-list"><li><span>01</span><div><h3>Qué quieres cambiar o reparar</h3><p>Explícanos si es un acceso nuevo, una reja, una puerta que falla o una pieza de sustitución.</p></div></li><li><span>02</span><div><h3>Fotos y medidas</h3><p>Fotografía el hueco, el marco o la pieza existente y añade sus medidas aproximadas, sin exponerte a riesgos.</p></div></li><li><span>03</span><div><h3>Acceso al trabajo en Herrera</h3><p>Indica si el encargo está en una vivienda, finca o negocio de Herrera y si el elemento se puede transportar.</p></div></li></ol>
+      </div>
+    </section>
+    <section class="wrap faq" id="dudas" aria-labelledby="faq-title"><div class="faq-grid"><div><p class="eyebrow"><span aria-hidden="true"></span> ANTES DE CONSULTAR</p><h2 id="faq-title">Preguntas sobre trabajos de hierro en Herrera.</h2><p>Si tienes otra duda, habla directamente con Juan.</p><a class="pill outline" href={home+'contacto/'}>Contactar <span aria-hidden="true">↗</span></a></div><div class="questions">{faqs.map(faq=><details name="herrera-faq"><summary>{faq.q}<span aria-hidden="true">+</span></summary><p>{faq.a}</p></details>)}</div></div></section>
+    <section class="wrap related" aria-labelledby="related-title"><h2 id="related-title">Nuestro taller y otras zonas de trabajo.</h2><p>El taller está en Casariche. Si tu encargo se encuentra en otro pueblo, consulta la disponibilidad.</p><div class="related-links"><a href={home+'zonas/casariche/'}>Taller en Casariche <span aria-hidden="true">↗</span></a><a href={home+'galeria/'}>Galería de trabajos <span aria-hidden="true">↗</span></a><a href={home+'servicios/'}>Todos los servicios <span aria-hidden="true">↗</span></a><a href={home+'contacto/'}>Contacto <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <FooterInteractive />
+</BaseLayout>
+<style>
+  .detail-page{padding-top:82px;background:#fff;color:#18221d}
+  .wrap{max-width:calc(var(--content-max) + 2 * var(--content-gutter));margin-inline:auto;padding-inline:var(--content-gutter);padding-block:var(--section-space);scroll-margin-top:94px}
+  .service-lead{padding-top:clamp(20px,4vh,36px)}
+  .crumb{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:#657269;font-size:12px;line-height:1.6;margin:0 0 22px}
+  .crumb a{color:inherit;text-decoration:none}
+  .lead-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(25px,5vw,75px);align-items:center}
+  .lead-copy{min-width:0}
+  .eyebrow{display:flex;align-items:center;gap:9px;color:#526c60;font-size:11px;font-weight:750;line-height:1.4;margin:0 0 12px}
+  .eyebrow span{background:#617d69;width:9px;height:9px;border-radius:50%;flex:none}
+  h1{font-size:clamp(40px,5.25vw,76px);line-height:1.06;font-weight:640;letter-spacing:-.06em;margin:0;color:#151d18}
+  h2{font-size:var(--section-heading);line-height:var(--section-heading-leading);font-weight:var(--section-heading-weight);letter-spacing:var(--section-heading-tracking);margin:0;color:#151d18}
+  h3{margin:0;font-size:var(--section-card-heading);font-weight:700;letter-spacing:-.035em;line-height:1.25}
+  p{font-size:var(--section-body);line-height:1.6;color:#46534a;margin:13px 0 0}
+  .intro{font-size:clamp(16px,1.3vw,19px);max-width:620px}
+  .contact-actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 15px;border-radius:999px;font-size:14px;font-weight:750;line-height:1.3;text-decoration:none;color:#26332b;white-space:normal}
+  .pill.wa{background:#25d366;color:#fff}
+  .wa-icon{display:grid;place-items:center;flex:none;width:26px;height:26px}
+  .wa-icon img{width:24px;height:24px;display:block}
+  .pill.outline{border:1px solid #aeb9b1;background:#fff}
+  .pill>svg{width:19px;height:19px;flex:none}
+  .pill>span:last-child:not(.wa-icon){font-size:18px;line-height:1}
+  .small-note{font-size:12px;color:#5a6c5e;margin-top:11px}
+  .featured-work{position:relative;min-width:0;display:block;overflow:hidden;text-decoration:none;border-radius:var(--section-card-radius);background:#26332b;color:#fff;padding:19px}
+  .drawing{display:grid;place-items:center;border:1px solid #ffffff20;background:radial-gradient(ellipse at center,#405247,#28372e 80%);border-radius:11px;padding:12px;min-height:190px}
+  .drawing svg{width:min(100%,360px);height:auto;max-height:225px}
+  .featured-info{display:flex;align-items:end;justify-content:space-between;gap:14px;padding-top:16px}
+  .featured-label{font-size:10px;font-weight:750;letter-spacing:.04em;color:#bed0c2;margin:0 0 7px}
+  .featured-info h2{font-size:clamp(21px,2vw,29px);color:#fff;font-weight:650;line-height:1.15;letter-spacing:-.035em}
+  .featured-info p:not(.featured-label){color:#dce7de;font-size:14px;margin-top:6px}
+  .round-arrow{display:grid;place-items:center;flex:none;border-radius:50%;width:35px;height:35px;background:#fff;color:#26332b;font-size:20px;transition:transform .35s ease}
+  .drawing-caption{display:block;color:#b9c9be;font-size:10px;line-height:1.4;margin-top:12px}
+  .quick-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:21px}
+  .quick-nav a,.related-links a{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:48px;padding:10px 13px;border-radius:11px;background:#edf1ed;text-decoration:none;color:#26332b;font-size:14px;font-weight:700}
+  .quick-nav a span,.related-links a span{flex:none}
+  .section-head{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:end;margin-bottom:19px}
+  .section-head p:not(.eyebrow){max-width:500px;margin:0}
+  .type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--section-card-gap)}
+  .type-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px;background:#f4f6f3;border:1px solid #e6ebe6;border-radius:var(--section-card-radius)}
+  .type-icon{display:grid;place-items:center;align-self:start;width:68px;height:58px;background:#fff;color:#526c60;border-radius:10px}
+  .type-icon svg{width:58px;height:48px}
+  .type-card p{font-size:var(--section-card-copy);margin-top:7px;line-height:1.55}
+  .budget-panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,65px);padding:clamp(22px,3.8vw,45px);background:#26332b;border-radius:var(--section-card-radius);color:#fff}
+  .budget-panel h2,.budget-panel h3{color:#fff}
+  .budget-panel p{color:#dce7de}
+  .budget-panel .eyebrow{color:#c3d4c7}
+  .budget-panel .eyebrow span{background:#a7baa9}
+  .budget-panel .pill{margin-top:17px}
+  .budget-list{list-style:none;padding:0;margin:0;display:grid;align-content:center}
+  .budget-list li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;border-top:1px solid #ffffff30;padding:13px 0}
+  .budget-list li:last-child{padding-bottom:0}
+  .budget-list li>span{font-size:23px;color:#a8bcae;line-height:1.2}
+  .budget-list h3{font-size:19px}
+  .budget-list p{font-size:14px;margin-top:5px}
+  .repair,.area{display:grid;grid-template-columns:1fr .8fr;gap:24px;align-items:center}
+  .repair .pill{justify-self:end}
+  .towns{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+  .towns li{display:flex;align-items:center;gap:6px;background:#f3f5f2;border-radius:9px;padding:9px 11px;font-size:14px;font-weight:650;color:#35473b}
+  .towns svg{width:17px;height:17px;flex:none}
+  .faq-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(20px,4vw,50px);border-top:1px solid #e0e5e0;padding-top:22px}
+  .faq-grid .pill{margin-top:15px}
+  .questions{border-top:1px solid #dfe5df;min-width:0}
+  .questions details{border-bottom:1px solid #dfe5df}
+  .questions summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;min-height:54px;padding:13px 0;font-weight:700;line-height:1.4;font-size:16px;cursor:pointer}
+  .questions summary::-webkit-details-marker{display:none}
+  .questions summary span{flex:none;display:grid;place-items:center;width:27px;height:27px;background:#edf1ed;color:#26332b;border-radius:50%;font-size:21px;font-weight:500;transition:transform .3s ease}
+  .questions details[open] summary span{transform:rotate(45deg)}
+  .questions p{font-size:15px;margin:0 0 16px}
+  .related h2{font-size:clamp(24px,2.4vw,35px);margin-bottom:13px}
+  .related-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .detail-page a:focus-visible,.detail-page summary:focus-visible{outline:2px solid #718a78;outline-offset:3px}
+  @media(hover:hover) and (pointer:fine){.pill.wa:hover{background:#20bd5a}.pill.outline:hover,.quick-nav a:hover,.related-links a:hover{background:#dfe8df}.featured-work:hover .round-arrow{transform:translate(1.5px,-1.5px)}}
+  @media(max-width:900px){.lead-grid,.section-head,.repair,.area,.faq-grid{grid-template-columns:1fr;gap:16px}.repair .pill{justify-self:start}.type-grid{grid-template-columns:1fr}.type-card{flex-direction:row;align-items:flex-start}.type-icon{flex:none}.related-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:740px){
+    .detail-page{padding-top:var(--mobile-header-height)}
+    .wrap{padding-block:23px;scroll-margin-top:var(--mobile-anchor-offset)}
+    .service-lead{padding-top:17px}
+    .crumb{margin-bottom:16px}
+    h1{font-size:clamp(35px,8.7vw,46px)}
+    .wide-break{display:none}
+    .intro{font-size:16px;line-height:1.55;margin-top:12px}
+    .contact-actions{margin-top:16px;gap:8px}
+    .contact-actions .pill{flex:1 1 auto;padding:10px 11px;font-size:14px}
+    .small-note{font-size:11px}
+    .lead-grid{gap:15px}
+    .featured-work{padding:12px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center}
+    .drawing{min-height:76px;padding:3px;border-radius:8px}
+    .featured-info{padding:0;align-items:center;gap:7px}
+    .featured-info h2{font-size:18px}
+    .featured-label{font-size:9px;margin-bottom:4px}
+    .featured-info p:not(.featured-label){font-size:12px;margin-top:3px}
+    .round-arrow{width:28px;height:28px;font-size:17px}
+    .drawing-caption{grid-column:1/-1;margin:0;font-size:9px}
+    .quick-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+    .quick-nav a,.related-links a{font-size:13px;padding:10px;min-height:46px}
+    .section-head{gap:8px;margin-bottom:13px}
+    .section-head h2,.budget-panel h2,.repair h2,.area h2,.faq h2{font-size:clamp(27px,7vw,36px)}
+    .type-grid{gap:8px}
+    .type-card{padding:14px 12px;gap:12px}
+    .type-icon{width:55px;height:49px}
+    .type-icon svg{width:45px;height:40px}
+    .type-card h3{font-size:18px}
+    .type-card p{font-size:14px;line-height:1.5}
+    .budget-panel{grid-template-columns:1fr;gap:20px;padding:20px 16px}
+    .budget-panel .pill{width:100%}
+    .budget-list h3{font-size:18px}
+    .budget-list p{font-size:14px}
+    .faq-grid{gap:18px}
+  }
+  @media(max-width:360px){.contact-actions .pill{flex:1 1 100%}.featured-work{grid-template-columns:66px minmax(0,1fr)}.featured-info h2{font-size:16px}.featured-info p:not(.featured-label){font-size:11px}.type-card{gap:9px}.type-icon{width:43px}.type-icon svg{width:37px}}
+  @media(prefers-reduced-motion:reduce){.round-arrow,.questions summary span{transition:none!important}}
+  .considerations-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--section-card-gap)}
+  .considerations-grid article{border-top:1px solid #dfe5df;padding:14px 0}
+  .considerations-grid h3{font-size:20px}
+  .considerations-grid p{font-size:var(--section-card-copy);margin:7px 0 0}
+  @media(max-width:740px){.considerations-grid{grid-template-columns:1fr;gap:0}.considerations-grid h3{font-size:18px}}
+
+  .local-panel{padding:clamp(18px,3vw,34px);background:#26332b;border-radius:var(--section-card-radius);color:#fff}
+  .local-mark{display:flex;align-items:center;gap:15px;margin-bottom:16px}
+  .local-mark svg{width:53px;height:53px;flex:none;color:#b8d0be}
+  .local-mark h2{color:#fff;font-size:clamp(30px,4vw,55px)}
+  .local-mark p{margin:0;color:#d0dfd2;font-size:12px}
+  .local-facts>div{display:grid;gap:4px;padding:12px 0;border-top:1px solid #ffffff30}
+  .local-facts strong{font-size:16px}
+  .local-facts span{font-size:14px;color:#dce7de;line-height:1.45}
+  .local-gallery{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;text-decoration:none;padding-top:13px;border-top:1px solid #ffffff30;font-size:14px;font-weight:700}
+  .local-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--section-card-gap)}
+  .local-service-group{padding:18px;background:#f4f6f3;border:1px solid #e6ebe6;border-radius:var(--section-card-radius)}
+  .local-service-group p{margin:7px 0 12px;font-size:14px}
+  .local-service-group ul{list-style:none;padding:0;margin:0}
+  .local-service-group li{border-top:1px solid #dfe5df}
+  .local-service{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:9px 0;color:#26332b;text-decoration:none;font-size:14px;font-weight:700}
+  .local-service span{flex:none}
+  .related-links{margin-top:13px}
+  @media(hover:hover) and (pointer:fine){.local-service:hover,.local-gallery:hover{text-decoration:underline;text-underline-offset:3px}}
+  @media(max-width:740px){.local-services{grid-template-columns:1fr;gap:9px}.local-service-group{padding:13px}.local-service-group h3{font-size:18px}.local-panel{padding:16px}.local-mark{gap:10px;margin-bottom:10px}.local-mark svg{width:40px;height:40px}.local-facts>div{padding:8px 0}.local-facts strong{font-size:14px}.local-facts span{font-size:13px}}
+</style>

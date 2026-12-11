@@ -1,4 +1,5 @@
 ---
+import { localPages } from '../../data/locations';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import FooterInteractive from '../../components/FooterInteractive.astro';
@@ -45,7 +46,7 @@ const schema={'@context':'https://schema.org','@type':'ContactPage',name:'Contac
     </section>
     <section class="contact-area" aria-labelledby="area-title">
       <div><p class="kicker"><span aria-hidden="true"></span> CERCA DE TI</p><h2 id="area-title">Desde Casariche,<br class="desktop-break"/> para los pueblos cercanos.</h2><p>Atendemos encargos en estas localidades. Si estás en otro municipio, consulta la disponibilidad de tu proyecto.</p><a class="services-link" href={home+'servicios/'}>Conocer los servicios <span aria-hidden="true">↗</span></a></div>
-      <ul class="town-list">{towns.map(town=><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{town==='Casariche'?<a class="local-town-link" href={home+'zonas/casariche/'}>{town} ↗</a>:town}</li>)}</ul>
+      <ul class="town-list">{towns.map(town=><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{localPages[town]?<a class="local-town-link" href={home+'zonas/'+localPages[town]+'/'}>{town} ↗</a>:town}</li>)}</ul>
     </section>
   </main>
   <FooterInteractive />

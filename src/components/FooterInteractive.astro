@@ -1,4 +1,5 @@
 ---
+import { localPages } from '../data/locations';
 const towns = ['Casariche', 'Herrera', 'Estepa', 'Pedrera', 'La Roda de Andalucía', 'Puente Genil', 'Osuna'];
 const phone = '+34675731867';
 const whatsapp = 'https://wa.me/34675731867';
@@ -94,7 +95,7 @@ const nav = [
           </nav>
           <div class="footer-areas">
             <h3>Zona de trabajo</h3>
-            <ul>{towns.map(town=><li>{town==='Casariche'?<a href={home+'zonas/casariche/'}>{town} ↗</a>:town}</li>)}</ul>
+            <ul>{towns.map(town=><li>{localPages[town]?<a href={home+'zonas/'+localPages[town]+'/'}>{town} ↗</a>:town}</li>)}</ul>
           </div>
           <div class="footer-contact">
             <h3>Contacto</h3>
