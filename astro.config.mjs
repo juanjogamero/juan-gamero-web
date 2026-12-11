@@ -1,14 +1,12 @@
 import { defineConfig } from 'astro/config';
 import { writeFile, rm, copyFile } from 'node:fs/promises';
 import { seoPages } from './src/data/seo.mjs';
-import { productionOrigin, productionUrl, isIndexableSite, isIndexableRoute } from './src/data/site.mjs';
+import { siteLocation, productionUrl, isIndexableSite, isIndexableRoute } from './src/data/site.mjs';
 import { legalReady } from './src/data/legal.mjs';
 import { resolve, relative, isAbsolute, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 
-const githubPages = process.env.DEPLOY_TARGET === 'github';
-const site = githubPages ? 'https://juanjogamero.github.io' : productionOrigin;
-const base = githubPages ? '/juan-gamero-web/' : '/';
+const { site, base } = siteLocation(process.env.DEPLOY_TARGET);
 const production = isIndexableSite(process.env.PUBLIC_SITE_STAGE, site, base);
 // CI comprueba una compilación simulada, aislada en el directorio temporal.
 // Nunca permitir una compilación publicable si falta la revisión legal.

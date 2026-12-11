@@ -1,9 +1,10 @@
+import { testBase, testBasePath } from './test-site.mjs';
 import { chromium } from 'playwright';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { seoPages } from '../src/data/seo.mjs';
 
-const base='http://127.0.0.1:4321/juan-gamero-web/';
+const base=testBase;
 const origin=new URL(base).origin;
 const output=process.env.VISUAL_OUTPUT||'visual-review';
 const routes=[...Object.keys(seoPages),'404.html'];

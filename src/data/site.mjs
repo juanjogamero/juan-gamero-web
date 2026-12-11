@@ -4,3 +4,8 @@ export const isIndexableSite = (stage, site, base) => stage === 'production' && 
 export const productionUrl = route => new URL(route, productionOrigin + '/').href;
 
 export const isIndexableRoute = (route, registry) => Boolean(registry[route]) && registry[route].indexable !== false;
+
+// GitHub Pages con dominio personalizado se sirve en la raíz, no en la ruta del repositorio.
+export const siteLocation = (target = process.env.DEPLOY_TARGET) => target === 'github'
+  ? { site: 'https://juanjogamero.github.io', base: '/juan-gamero-web/' }
+  : { site: productionOrigin, base: '/' };

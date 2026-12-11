@@ -112,3 +112,7 @@ Flujo independiente `.github/workflows/lighthouse-review.yml`: 14 mediciones de 
 [Información pendiente del cliente](docs/client-handoff.md) y [procedimiento de lanzamiento y reversión](docs/release-runbook.md). Cuarta auditoría: portada móvil 95 y escritorio 100, tres intentos por perfil; 18/18 mediciones válidas. No publicar hasta contar con originales, datos, revisión y autorización. No guardar datos privados ni credenciales en Git.
 
 El comprobador `scripts/check-live-site.mjs --live` está preparado para validar el dominio definitivo después del lanzamiento. La CI usa `--self-test` sin tráfico externo. Las fotografías quedan aplazadas hasta selección del usuario; no se han cambiado los recursos actuales.
+
+## Dominio personalizado en GitHub Pages
+
+El usuario ha guardado metalicasgamero.es en Settings > Pages. Las tres CI usan DEPLOY_TARGET=github-domain y PUBLIC_SITE_STAGE=preview: raíz /, noindex, sin sitemap de producción. El objetivo github sigue disponible para reproducir la antigua base de proyecto. Pendiente comprobar DNS, titularidad, HTTPS y elegibilidad del uso comercial. No se han modificado registros de DonDominio ni se ha autorizado la indexación.

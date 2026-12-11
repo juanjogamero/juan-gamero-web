@@ -1,3 +1,4 @@
+import { testBase, testBasePath } from './test-site.mjs';
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -5,7 +6,7 @@ import { join } from 'node:path';
 import { seoPages } from '../src/data/seo.mjs';
 
 // Presupuestos internos de regresión; NO equivalen a Lighthouse ni a Core Web Vitals de campo.
-const base='http://127.0.0.1:4321/juan-gamero-web/';
+const base=testBase;
 const origin=new URL(base).origin;
 const kb=bytes=>Math.round(bytes/1024*10)/10;
 export async function checkPerformance(browser){

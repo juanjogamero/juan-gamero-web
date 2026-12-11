@@ -1,7 +1,8 @@
+import { testBase, testBasePath } from './test-site.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { seoPages } from '../src/data/seo.mjs';
-const base='http://127.0.0.1:4321/juan-gamero-web/';
+const base=testBase;
 const origin=new URL(base).origin;
 const phone='+34675731867';
 const luminance=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);

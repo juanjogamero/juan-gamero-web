@@ -32,18 +32,18 @@ jobs:
       - name: Compilar Astro
         run: npm run build
         env:
-          DEPLOY_TARGET: github
+          DEPLOY_TARGET: github-domain
           PUBLIC_SITE_STAGE: preview
 
       - name: Comprobar responsive y navegación en Chromium
         env:
-          DEPLOY_TARGET: github
+          DEPLOY_TARGET: github-domain
           PUBLIC_SITE_STAGE: preview
         run: |
           npm install --no-save --package-lock=false playwright
           if ! command -v google-chrome && ! command -v chromium; then npx playwright install chromium --with-deps; fi
           npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/astro-preview.log 2>&1 &
-          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4321/juan-gamero-web/ >/dev/null && break; sleep 1; done
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4321/ >/dev/null && break; sleep 1; done
           node scripts/prepare-redirects.mjs --check
           node scripts/seo-monitor.mjs --self-test
           node scripts/check-live-site.mjs --self-test

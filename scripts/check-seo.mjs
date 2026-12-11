@@ -4,7 +4,7 @@ import { join, relative, resolve, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { seoPages } from '../src/data/seo.mjs';
-import { productionOrigin, productionUrl, isIndexableRoute } from '../src/data/site.mjs';
+import { productionOrigin, productionUrl, isIndexableRoute, siteLocation } from '../src/data/site.mjs';
 import { legalReady, legalRoutes, publicName, publicPhone } from '../src/data/legal.mjs';
 
 const routes = Object.keys(seoPages);
@@ -23,7 +23,8 @@ for(const route of routes){
 const walk = root => readdirSync(root,{withFileTypes:true}).flatMap(entry => entry.isDirectory() ? walk(join(root,entry.name)) : [join(root,entry.name)]);
 
 async function inspectBuild(browser, root, production){
-  const base = production ? productionOrigin+'/' : 'https://juanjogamero.github.io/juan-gamero-web/';
+  const location = siteLocation(process.env.DEPLOY_TARGET);
+  const base = production ? productionOrigin+'/' : location.site+location.base;
   const basePath = new URL(base).pathname;
   const origin = new URL(base).origin;
   const actualRoutes = walk(root).filter(file => file.endsWith(sep+'index.html')).map(file => relative(root,file).split(sep).join('/').replace(/index\.html$/,''));

@@ -48,7 +48,9 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Confirmar que DonDominio solo contiene el dominio, sin alojamiento web; el usuario prefiere GitHub Pages gratuito.
 - [ ] Confirmar elegibilidad del uso comercial en GitHub Pages antes de producción; comprobar zona DNS efectiva y si existe sitio histórico.
 - [ ] Verificar titularidad del dominio en GitHub mediante TXT real de la cuenta.
-- [ ] Preparar y validar compilación para raíz del dominio y coordinar cambio de Pages y DNS; no activar indexación antes de la aprobación.
+- [x] Dominio personalizado guardado en configuración del repositorio GitHub Pages, según captura del usuario; DNS check pendiente y HTTPS aún no disponible.
+- [x] Adaptar la compilación, despliegue y comprobaciones de GitHub Actions a la raíz del dominio, todavía en modo preview noindex.
+- [ ] Validar nueva ejecución y comprobar acceso real tras DNS y HTTPS; no activar indexación antes de la aprobación.
 - [ ] Verificar inventario histórico y redirecciones cuando procedan.
 - [ ] Copia de seguridad, DNS y HTTPS; preservar correo.
 - [ ] Aprobar y publicar build de producción; verificar 37 páginas, 404, sitemap y canonical.

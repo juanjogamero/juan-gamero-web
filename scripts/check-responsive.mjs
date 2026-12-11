@@ -1,3 +1,4 @@
+import { testBase, testBasePath } from './test-site.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -7,7 +8,7 @@ import { checkPerformance } from './check-performance.mjs';
 import { legalRoutes } from '../src/data/legal.mjs';
 import { checkQuality } from './check-quality.mjs';
 
-const base = 'http://127.0.0.1:4321/juan-gamero-web/';
+const base = testBase;
 const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/', 'servicios/puertas-de-hierro/', 'servicios/barandas-de-hierro/', 'servicios/forja/', 'servicios/tejados-de-chapa/', 'servicios/porches-metalicos/', 'servicios/cubiertas-translucidas/', 'servicios/cerramientos-metalicos/', 'servicios/puertas-para-granjas/', 'servicios/soldadura-y-reparaciones/', 'servicios/piezas-metalicas/', 'servicios/puertas-automaticas/', 'zonas/casariche/', 'zonas/herrera/', 'zonas/estepa/', 'zonas/badolatosa/', 'zonas/pedrera/', 'zonas/la-roda-de-andalucia/', 'zonas/puente-genil/', 'zonas/osuna/', 'zonas/corcoya/', 'zonas/lora-de-estepa/', 'zonas/alameda/', 'zonas/marinaleda/', 'zonas/gilena/', 'zonas/aguadulce/', 'zonas/el-rubio/', 'zonas/sierra-de-yeguas/', 'zonas/palenciana/', 'zonas/benameji/', ...legalRoutes];
 const executablePath = ['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].find(existsSync);
 const browser = await chromium.launch({headless:true,...(executablePath?{executablePath}:{}),args:['--no-sandbox']});
@@ -59,7 +60,7 @@ try {
         assert.ok(await whatsapp.isVisible());
         assert.ok(!(await page.locator('.header-contact').isVisible()));
         assert.match(await whatsapp.getAttribute('href'),/^https:\/\/wa\.me\/34675731867/);
-        assert.equal(await whatsapp.locator('img.whatsapp-brand-icon').getAttribute('src'),'/juan-gamero-web/icons/whatsapp.svg');
+        assert.equal(await whatsapp.locator('img.whatsapp-brand-icon').getAttribute('src'),testBasePath+'icons/whatsapp.svg');
         assert.equal(await whatsapp.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(20, 125, 66)');
         await menu.click();
         assert.equal(await menu.getAttribute('aria-expanded'),'true');

@@ -1,9 +1,10 @@
+import { testBase, testBasePath } from './test-site.mjs';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 
-const base=process.env.LIGHTHOUSE_BASE||'http://127.0.0.1:4321/juan-gamero-web/';
+const base=process.env.LIGHTHOUSE_BASE||testBase;
 assert.ok(base.endsWith('/'),'Base URL must end in /');
 const output=process.env.LIGHTHOUSE_OUTPUT||'lighthouse-review';
 const routes=['','servicios/','galeria/','contacto/','servicios/rejas-de-hierro/','zonas/casariche/','zonas/lora-de-estepa/'];
