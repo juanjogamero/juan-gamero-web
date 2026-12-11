@@ -53,7 +53,8 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Validar compilación en raíz del dominio: CI 48785643089, revisión visual 48785643226 y Lighthouse 48785643283 completadas con éxito.
 - [x] Usuario confirma que ha creado registros DNS en DonDominio; valores efectivos aún no verificados de forma independiente.
 - [x] Confirmar resolución DNS pública y acceso HTTPS de portada.
-- [ ] Activar Enforce HTTPS y verificar todas las rutas; no activar indexación antes de la aprobación.
+- [x] Activar Enforce HTTPS y comprobar redirecciones de portada.
+- [ ] Verificar todas las rutas del dominio y activar indexación solo tras aprobación.
 - [ ] Verificar inventario histórico y redirecciones cuando procedan.
 - [ ] Copia de seguridad, DNS y HTTPS; preservar correo.
 - [ ] Aprobar y publicar build de producción; verificar 37 páginas, 404, sitemap y canonical.
@@ -79,4 +80,5 @@ Ver también [checklist de lanzamiento](launch-checklist.md) y [plan de migraci�
 - [x] Corregir dominio sin S: metalicagamero.es, confirmado por capturas de DonDominio y Pages. Los cinco registros web coinciden con la configuración esperada; ANAME y comodín de parking retirados según capturas.
 - [x] Resolver NotServedByPagesError: captura del usuario muestra DNS check successful. Google DNS devuelve los cuatro A de GitHub, CNAME www y NS de DonDominio correctos. La portada HTTPS responde y www redirige al dominio raíz.
 - [x] Validar corrección del dominio: CI 48789327189, Lighthouse 48789327032 y visual 48789327070 completadas con éxito.
-- [ ] Activar Enforce HTTPS cuando GitHub habilite la casilla y verificar redirección HTTP a HTTPS. Verificación de titularidad mediante TXT pendiente. La portada mantiene noindex, nofollow.
+- [x] Enforce HTTPS activado por el usuario; comprobación externa confirma HTTP y www redirigen a https://metalicagamero.es/. Inicio, servicios, Casariche y contacto accesibles; mantienen noindex, nofollow.
+- [ ] Verificar titularidad GitHub mediante TXT si no se ha completado; verificar propiedad de dominio en Google Search Console mediante TXT propio de Google.
