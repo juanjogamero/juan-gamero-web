@@ -5,7 +5,7 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 ## Desarrollo y SEO en el código
 - [x] 4 páginas generales, 12 servicios y 18 localidades.
 - [x] Footer reducido a seis localidades y enlace al listado completo en Contacto, sin eliminar ninguna página local.
-- [ ] Validar en CI el footer compacto y los 18 enlaces del listado completo.
+- [x] Validar en CI el footer compacto y los 18 enlaces del listado completo: ejecución 48780346380, éxito; vista previa desplegada. Revisión visual 48780346492 y Lighthouse 48780346480 completadas correctamente.
 - [x] Metadatos únicos, enlaces internos, JSON-LD y sitemap de producción de 34 URLs.
 - [x] Auditoría SEO y presupuestos de rendimiento superados en CI previa.
 - [x] Fuentes locales, imágenes adaptativas y galería sin iframes externos.
@@ -32,7 +32,8 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Bloqueo de compilación publicable hasta revisión legal.
 - [x] Simplificar las tres páginas a nombre comercial, zona y teléfono, sin datos fiscales ni campos pendientes visibles, según indicación del usuario.
 - [x] Eliminar campos fiscales del registro del sitio y añadir prueba de contenido de las páginas legales.
-- [ ] Verificar compilación de la simplificación y revisar los textos definitivos antes de publicar.
+- [x] Verificar compilación de la simplificación legal: 48779411766 y 48780346380, éxito.
+- [ ] Revisar textos definitivos y funcionamiento antes de publicar.
 - [ ] Confirmar teléfono y WhatsApp con el cliente y probar ambos canales.
 - [ ] Inventario real de cookies/proveedores, transferencias, conservación, derechos; revisar con titular/asesoría.
 
