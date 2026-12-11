@@ -7,7 +7,7 @@ const home=import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const phone='+34675731867';
 const whatsapp='https://wa.me/34675731867?text='+encodeURIComponent('Hola Juan, estoy en Casariche y me gustaría consultar un trabajo de hierro a medida o un arreglo.');
 const title='Taller de hierro y pequeños arreglos en Casariche | Juan Gamero';
-const description='Taller de carpintería metálica en Casariche, Sevilla. Rejas, puertas, soldadura, arreglos y piezas de hierro a medida. Consulta tu pequeño encargo con Juan Gamero.';
+const description="Taller de hierro en Casariche, Sevilla. Consulta soldaduras, pequeñas reparaciones, piezas a medida y encargos de carpintería metálica sin compromiso.";
 const canonical='https://metalicasgamero.es/zonas/casariche/';
 const servicePaths:Record<string,string>={rejas:'rejas-de-hierro',puertas:'puertas-de-hierro',barandas:'barandas-de-hierro',forja:'forja',tejados:'tejados-de-chapa',porches:'porches-metalicos',translucidas:'cubiertas-translucidas',cerramientos:'cerramientos-metalicos',ganaderia:'puertas-para-granjas',soldadura:'soldadura-y-reparaciones',piezas:'piezas-metalicas',automaticas:'puertas-automaticas'};
 const localGroups=[
@@ -39,7 +39,7 @@ const schema={'@context':'https://schema.org','@graph':[
       <div class="lead-grid">
         <div class="lead-copy">
           <p class="eyebrow"><span aria-hidden="true"></span> NUESTRO TALLER · CASARICHE, SEVILLA</p>
-          <h1 id="main-title">Carpintería metálica en Casariche. También para pequeños encargos.</h1>
+          <h1 id="main-title">Taller de hierro en Casariche. También para pequeños encargos.</h1>
           <p class="intro">Desde una reja o una puerta nueva hasta una bisagra que necesita arreglo. Habla directamente con Juan para consultar tu trabajo de hierro, sin tener que encargar una obra grande.</p>
           <div class="contact-actions">
             <a class="pill wa" href={whatsapp} target="_blank" rel="noopener noreferrer"><span class="wa-icon"><img src={home+'icons/whatsapp.svg'} width="22" height="22" alt="" /></span> Pedir presupuesto <span aria-hidden="true">↗</span></a>

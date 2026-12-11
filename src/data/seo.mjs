@@ -1,0 +1,221 @@
+// Registro de estrategia SEO: objetivos editoriales, no estimaciones de volumen ni meta keywords.
+// Cada ruta usa un título y una descripción propios. Añadir futuras páginas aquí antes de publicar.
+export const seoPages = {
+  "": {
+    "focus": "carpintería metálica en Casariche",
+    "title": "Carpintería metálica en Casariche y alrededores | Juan Gamero",
+    "description": "Carpintería metálica en Casariche: rejas, puertas, barandas, forja, soldadura y pequeños trabajos de hierro. Presupuesto sin compromiso por teléfono o WhatsApp.",
+    "secondary": [
+      "carpintería de hierro Casariche",
+      "herrero en Casariche",
+      "carpintería metálica Sevilla sur"
+    ],
+    "intent": "Encontrar el taller y conocer su actividad general"
+  },
+  "servicios/": {
+    "focus": "servicios de carpintería metálica",
+    "title": "Servicios de carpintería metálica en Casariche | Juan Gamero",
+    "description": "Rejas, puertas, barandas, forja, pequeños tejados de chapa, cerramientos, soldadura, arreglos y piezas de hierro a medida en Casariche y alrededores.",
+    "secondary": [
+      "trabajos de hierro a medida",
+      "servicios de herrería"
+    ],
+    "intent": "Explorar el catálogo de 12 especialidades"
+  },
+  "galeria/": {
+    "focus": "trabajos de carpintería metálica realizados",
+    "title": "Galería de trabajos de hierro | Carpintería Juan Gamero",
+    "description": "Descubre trabajos reales de Juan Gamero: rejas, puertas de hierro, tejados de chapa, porches y cerramientos en Casariche y alrededores.",
+    "secondary": [
+      "ejemplos de rejas de hierro",
+      "fotos de trabajos de hierro"
+    ],
+    "intent": "Consultar ejemplos reales publicados por el taller"
+  },
+  "contacto/": {
+    "focus": "presupuesto de carpintería metálica en Casariche",
+    "title": "Presupuesto de carpintería metálica en Casariche | Juan Gamero",
+    "description": "Pide presupuesto sin compromiso a Juan Gamero por teléfono o WhatsApp. Cuéntanos qué reja, puerta, arreglo o pequeño trabajo de hierro necesitas.",
+    "secondary": [
+      "teléfono carpintería Juan Gamero",
+      "pedir presupuesto de hierro"
+    ],
+    "intent": "Contactar y solicitar un presupuesto"
+  },
+  "servicios/rejas-de-hierro/": {
+    "focus": "rejas de hierro a medida en Casariche",
+    "title": "Rejas de hierro a medida en Casariche | Juan Gamero",
+    "description": "Fabricación de rejas de hierro a medida para ventanas y viviendas en Casariche y alrededores. Rejas de seguridad, forja y arreglos. Pide presupuesto por teléfono o WhatsApp.",
+    "secondary": [
+      "rejas para ventanas",
+      "rejas de seguridad",
+      "rejas de hierro para casas"
+    ],
+    "intent": "Encargar rejas a medida"
+  },
+  "servicios/puertas-de-hierro/": {
+    "focus": "puertas de hierro a medida en Casariche",
+    "title": "Puertas y cancelas de hierro a medida en Casariche | Juan Gamero",
+    "description": "Puertas y cancelas de hierro a medida en Casariche y alrededores. Accesos de viviendas, patios, cocheras y fincas. Presupuesto por teléfono o WhatsApp.",
+    "secondary": [
+      "cancelas de hierro",
+      "puertas metálicas de entrada",
+      "puertas de patio"
+    ],
+    "intent": "Fabricar puertas y cancelas manuales"
+  },
+  "servicios/barandas-de-hierro/": {
+    "focus": "barandas de hierro en Casariche",
+    "title": "Barandas y pasamanos de hierro en Casariche | Juan Gamero",
+    "description": "Fabricación de barandas, barandillas y pasamanos de hierro a medida para balcones, terrazas y escaleras en Casariche y alrededores. Pide presupuesto.",
+    "secondary": [
+      "barandillas de hierro para escaleras",
+      "pasamanos de hierro",
+      "barandas para balcones"
+    ],
+    "intent": "Encargar barandas y pasamanos"
+  },
+  "servicios/forja/": {
+    "focus": "forja decorativa en Casariche",
+    "title": "Forja y trabajos decorativos de hierro en Casariche | Juan Gamero",
+    "description": "Forja decorativa y trabajos de hierro a medida en Casariche y alrededores. Rejas ornamentales, detalles para puertas y barandas, y pequeñas piezas personalizadas.",
+    "secondary": [
+      "adornos de hierro",
+      "detalles de forja",
+      "rejas decorativas"
+    ],
+    "intent": "Personalizar y recuperar elementos ornamentales"
+  },
+  "servicios/tejados-de-chapa/": {
+    "focus": "tejados de chapa en Casariche",
+    "title": "Tejados de chapa e imitación teja en Casariche | Juan Gamero",
+    "description": "Pequeños tejados de chapa y chapa imitación teja en Casariche y alrededores. Cubiertas para patios, viviendas y cocheras. Presupuesto por WhatsApp o teléfono.",
+    "secondary": [
+      "chapa imitación teja",
+      "pequeños tejados metálicos",
+      "renovación de chapa"
+    ],
+    "intent": "Consultar pequeñas cubiertas de chapa, no naves"
+  },
+  "servicios/porches-metalicos/": {
+    "focus": "porches metálicos en Casariche",
+    "title": "Porches de hierro, cocheras y patios en Casariche | Juan Gamero",
+    "description": "Porches de hierro a medida, pequeñas cocheras metálicas y cubiertas para patios y terrazas en Casariche y alrededores. Solicita presupuesto por WhatsApp.",
+    "secondary": [
+      "cocheras de hierro",
+      "porches para patios",
+      "cubiertas pequeñas para coches"
+    ],
+    "intent": "Cubrir espacios domésticos"
+  },
+  "servicios/cubiertas-translucidas/": {
+    "focus": "cubiertas translúcidas para patios en Casariche",
+    "title": "Cubiertas translúcidas para patios en Casariche | Juan Gamero",
+    "description": "Pequeñas cubiertas con paneles translúcidos para patios, terrazas y zonas de paso en Casariche y alrededores. Renovación de paneles y presupuesto por WhatsApp.",
+    "secondary": [
+      "techo translúcido para patio",
+      "paneles translúcidos",
+      "sustitución de paneles"
+    ],
+    "intent": "Conservar luz natural en pequeñas cubiertas"
+  },
+  "servicios/cerramientos-metalicos/": {
+    "focus": "cerramientos metálicos en Casariche",
+    "title": "Cerramientos y chapados metálicos en Casariche | Juan Gamero",
+    "description": "Pequeños cerramientos y chapados de chapa sobre estructuras existentes en Casariche y alrededores. Sustitución de chapa y presupuesto por teléfono o WhatsApp.",
+    "secondary": [
+      "chapados metálicos",
+      "cerramientos laterales de chapa",
+      "sustitución de chapa"
+    ],
+    "intent": "Pequeños cerramientos sobre soportes existentes"
+  },
+  "servicios/puertas-para-granjas/": {
+    "focus": "puertas para granjas en Casariche",
+    "title": "Puertas para granjas y cancelas de campo en Casariche | Juan Gamero",
+    "description": "Puertas de malla para granjas, cancelas de hierro para fincas y pequeños cerramientos ganaderos en Casariche y alrededores. Presupuesto por WhatsApp.",
+    "secondary": [
+      "puertas de malla para ganado",
+      "cancelas para fincas",
+      "pequeños cerramientos ganaderos"
+    ],
+    "intent": "Fabricar y adaptar accesos de campo"
+  },
+  "servicios/soldadura-y-reparaciones/": {
+    "focus": "soldadura y reparaciones de hierro en Casariche",
+    "title": "Soldadura y reparaciones de hierro en Casariche | Juan Gamero",
+    "description": "Soldadura y pequeños arreglos de hierro en Casariche y alrededores. Reparación de puertas, rejas, barandas, bisagras y piezas metálicas. Pide presupuesto.",
+    "secondary": [
+      "soldador en Casariche",
+      "arreglos de hierro",
+      "reparación de puertas metálicas"
+    ],
+    "intent": "Reparar elementos existentes"
+  },
+  "servicios/piezas-metalicas/": {
+    "focus": "piezas de hierro a medida en Casariche",
+    "title": "Piezas de hierro a medida en Casariche | Juan Gamero",
+    "description": "Fabricación de piezas de hierro a medida, soportes, adaptaciones y pequeños encargos de carpintería metálica en Casariche y alrededores. Pide presupuesto.",
+    "secondary": [
+      "fabricación de piezas metálicas",
+      "soportes de hierro a medida",
+      "pequeños trabajos de hierro"
+    ],
+    "intent": "Fabricar una pieza o adaptar un elemento"
+  },
+  "servicios/puertas-automaticas/": {
+    "focus": "puertas automáticas en Casariche",
+    "title": "Puertas automáticas y motorización en Casariche | Juan Gamero",
+    "description": "Consulta puertas automáticas y motorización de garajes y cancelas en Casariche y alrededores. Servicio en colaboración con profesionales especializados.",
+    "secondary": [
+      "motorizar puerta de garaje",
+      "automatización de cancelas",
+      "motorización de puertas correderas"
+    ],
+    "intent": "Consultar automatización en colaboración"
+  },
+  "zonas/casariche/": {
+    "focus": "taller de hierro en Casariche",
+    "title": "Taller de hierro y pequeños arreglos en Casariche | Juan Gamero",
+    "description": "Taller de hierro en Casariche, Sevilla. Consulta soldaduras, pequeñas reparaciones, piezas a medida y encargos de carpintería metálica sin compromiso.",
+    "secondary": [
+      "taller de herrería en Casariche",
+      "pequeños encargos de hierro en Casariche",
+      "llevar una pieza al taller"
+    ],
+    "intent": "Información práctica del taller, pequeñas piezas y primera consulta; distinta de la portada general"
+  },
+  "zonas/herrera/": {
+    "focus": "carpintería metálica en Herrera",
+    "title": "Carpintería metálica en Herrera: rejas, puertas y arreglos | Juan Gamero",
+    "description": "Carpintería metálica para Herrera, Sevilla, desde nuestro taller en Casariche. Rejas, puertas, barandas, soldadura y pequeños encargos a medida.",
+    "secondary": [
+      "rejas en Herrera",
+      "puertas de hierro en Herrera",
+      "soldadura en Herrera"
+    ],
+    "intent": "Solicitar trabajos y reparaciones en Herrera"
+  },
+  "zonas/estepa/": {
+    "focus": "carpintería metálica en Estepa",
+    "title": "Carpintería metálica en Estepa: rejas, forja y arreglos | Juan Gamero",
+    "description": "Rejas, puertas, barandillas, forja y pequeños arreglos de hierro en Estepa, Sevilla. Trabajos a medida desde el taller de Juan Gamero en Casariche.",
+    "secondary": [
+      "rejas de hierro en Estepa",
+      "forja en Estepa",
+      "arreglos de hierro en Estepa"
+    ],
+    "intent": "Renovación y recuperación de hierro en Estepa"
+  },
+  "zonas/badolatosa/": {
+    "focus": "carpintería metálica en Badolatosa",
+    "title": "Carpintería metálica en Badolatosa: puertas y arreglos | Juan Gamero",
+    "description": "Puertas, cancelas, rejas y pequeños arreglos de hierro para viviendas y fincas de Badolatosa, Sevilla. Consulta al taller de Juan Gamero en Casariche.",
+    "secondary": [
+      "cancelas en Badolatosa",
+      "soldadura en Badolatosa",
+      "puertas de hierro en Badolatosa"
+    ],
+    "intent": "Pequeños encargos para casas y fincas de Badolatosa"
+  }
+};

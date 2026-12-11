@@ -9,7 +9,7 @@ const phone='+34675731867';
 const label=(category:string)=>categories.find(c=>c.id===category)?.label || category;
 const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Galería de trabajos de Carpintería Metálica Juan Gamero',description:'Rejas, puertas, cubiertas y cerramientos realizados por el taller de Casariche.',mainEntity:{'@type':'ItemList',itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork',name:p.title,description:p.description,url:profile+'p/'+p.code+'/'}}))}};
 ---
-<BaseLayout title="Galería de trabajos de carpintería metálica en Casariche | Juan Gamero" description="Descubre trabajos reales de Juan Gamero: rejas, puertas de hierro, tejados de chapa, porches y cerramientos en Casariche y alrededores.">
+<BaseLayout title="Galería de trabajos de hierro | Carpintería Juan Gamero" description="Descubre trabajos reales de Juan Gamero: rejas, puertas de hierro, tejados de chapa, porches y cerramientos en Casariche y alrededores.">
   <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(schema)} /></Fragment>
   <Header />
   <main class="gallery-page" id="inicio">

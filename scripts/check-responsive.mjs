@@ -1,11 +1,18 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
+import { seoPages } from '../src/data/seo.mjs';
 
 const base = 'http://127.0.0.1:4321/juan-gamero-web/';
 const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/', 'servicios/puertas-de-hierro/', 'servicios/barandas-de-hierro/', 'servicios/forja/', 'servicios/tejados-de-chapa/', 'servicios/porches-metalicos/', 'servicios/cubiertas-translucidas/', 'servicios/cerramientos-metalicos/', 'servicios/puertas-para-granjas/', 'servicios/soldadura-y-reparaciones/', 'servicios/piezas-metalicas/', 'servicios/puertas-automaticas/', 'zonas/casariche/', 'zonas/herrera/', 'zonas/estepa/', 'zonas/badolatosa/'];
 const executablePath = ['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].find(existsSync);
 const browser = await chromium.launch({headless:true,...(executablePath?{executablePath}:{}),args:['--no-sandbox']});
+assert.deepEqual(Object.keys(seoPages).sort(),[...routes].sort(),'Every page must have an SEO record');
+for(const key of ['focus','title','description']){
+  const values=Object.values(seoPages).map(entry=>entry[key]);
+  assert.ok(values.every(value=>typeof value==='string'&&value.trim().length>0),'Empty SEO '+key);
+  assert.equal(new Set(values).size,values.length,'Duplicate SEO '+key);
+}
 let checked=0;
 try {
   for(const width of [320,360,390,430,768,1280]){
@@ -17,6 +24,20 @@ try {
       const response=await page.goto(base+path,{waitUntil:'domcontentloaded'});
       assert.equal(response?.status(),200,path);
       await page.locator('h1').first().waitFor({state:'visible'});
+      if(width===390){
+        const expected=seoPages[path];
+        assert.equal(await page.title(),expected.title,'Title '+path);
+        assert.equal(await page.locator('head meta[name="description"]').count(),1,'Description count '+path);
+        assert.equal(await page.locator('head meta[name="description"]').getAttribute('content'),expected.description,'Description '+path);
+        assert.equal(await page.locator('head meta[property="og:title"]').getAttribute('content'),expected.title,'OG title '+path);
+        assert.equal(await page.locator('head meta[property="og:description"]').getAttribute('content'),expected.description,'OG description '+path);
+        assert.equal(await page.locator('h1').count(),1,'H1 '+path);
+        assert.equal(await page.locator('head meta[name="robots"]').getAttribute('content'),'noindex, nofollow','Preview protection '+path);
+        assert.equal(await page.locator('head link[rel="canonical"]').count(),0,'Preview canonical '+path);
+        const schemas=await page.locator('head script[type="application/ld+json"]').allTextContents();
+        assert.ok(schemas.length>0,'Missing structured data '+path);
+        for(const schema of schemas)assert.equal(JSON.parse(schema)['@context'],'https://schema.org','JSON-LD '+path);
+      }
       const layout=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
       assert.ok(layout.scroll<=layout.w+2,JSON.stringify({width,path,...layout}));
       if(width<=740){
@@ -168,7 +189,7 @@ try {
       assert.match(await page.locator('.channel-whatsapp').getAttribute('href'),/^https:\/\/wa\.me\/34675731867/);
       await page.locator('.contact-area').getByRole('link',{name:'Casariche'}).click();
       await page.waitForURL(base+'zonas/casariche/');
-      assert.match(await page.locator('h1').innerText(),/Carpintería metálica en Casariche/);
+      assert.match(await page.locator('h1').innerText(),/Taller de hierro en Casariche/);
       assert.equal(await nav.locator('[aria-current="page"]').innerText(),'Servicios');
       assert.equal(await page.locator('.local-service').count(),12);
       assert.equal(new Set(await page.locator('.local-service').evaluateAll(els=>els.map(el=>el.getAttribute('href')))).size,12);

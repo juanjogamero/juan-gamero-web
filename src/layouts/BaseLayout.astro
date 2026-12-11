@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { seoPages } from '../data/seo.mjs';
 
 interface Props {
   title?: string;
@@ -7,11 +8,17 @@ interface Props {
 }
 
 const {
-  title = 'Carpintería Metálica Juan Gamero',
-  description = 'Carpintería metálica y trabajos de hierro a medida en Casariche y alrededores.'
+  title: fallbackTitle = 'Carpintería Metálica Juan Gamero',
+  description: fallbackDescription = 'Carpintería metálica y trabajos de hierro a medida en Casariche y alrededores.'
 } = Astro.props;
 
+const basePath = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const route = Astro.url.pathname.startsWith(basePath) ? Astro.url.pathname.slice(basePath.length).replace(/\/?$/, '/') : Astro.url.pathname.replace(/^\//, '').replace(/\/?$/, '/');
+const pageSEO = seoPages[route === '/' ? '' : route];
+const title = pageSEO?.title ?? fallbackTitle;
+const description = pageSEO?.description ?? fallbackDescription;
 const isProduction = import.meta.env.PUBLIC_SITE_STAGE === 'production';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
 <html lang="es">
@@ -23,9 +30,15 @@ const isProduction = import.meta.env.PUBLIC_SITE_STAGE === 'production';
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Carpintería Metálica Juan Gamero" />
+    {isProduction && <meta property="og:url" content={canonical} />}
     {!isProduction && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
-    {isProduction && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
+    {isProduction && <link rel="canonical" href={canonical} />}
     <slot name="head" />
   </head>
   <body>
