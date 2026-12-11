@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 
 const base = 'http://127.0.0.1:4321/juan-gamero-web/';
-const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/', 'servicios/puertas-de-hierro/', 'servicios/barandas-de-hierro/', 'servicios/forja/', 'servicios/tejados-de-chapa/', 'servicios/porches-metalicos/', 'servicios/cubiertas-translucidas/', 'servicios/cerramientos-metalicos/', 'servicios/puertas-para-granjas/', 'servicios/soldadura-y-reparaciones/', 'servicios/piezas-metalicas/'];
+const routes = ['', 'servicios/', 'galeria/', 'contacto/', 'servicios/rejas-de-hierro/', 'servicios/puertas-de-hierro/', 'servicios/barandas-de-hierro/', 'servicios/forja/', 'servicios/tejados-de-chapa/', 'servicios/porches-metalicos/', 'servicios/cubiertas-translucidas/', 'servicios/cerramientos-metalicos/', 'servicios/puertas-para-granjas/', 'servicios/soldadura-y-reparaciones/', 'servicios/piezas-metalicas/', 'servicios/puertas-automaticas/'];
 const executablePath = ['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].find(existsSync);
 const browser = await chromium.launch({headless:true,...(executablePath?{executablePath}:{}),args:['--no-sandbox']});
 let checked=0;
@@ -150,6 +150,14 @@ try {
       await page.locator('.related-links').getByRole('link',{name:'Piezas y trabajos a medida'}).click();
       await page.waitForURL(base+'servicios/piezas-metalicas/');
       assert.match(await page.locator('h1').innerText(),/Piezas y pequeños trabajos de hierro/);
+      assert.equal(await nav.locator('[aria-current="page"]').innerText(),'Servicios');
+      assert.ok(await page.locator('.pill.wa').evaluateAll(els=>els.every(el=>getComputedStyle(el).color==='rgb(255, 255, 255)')));
+      await page.locator('.quick-nav a').first().click();
+      await page.waitForURL('**/#tipos');
+      await page.locator('.related-links').getByRole('link',{name:'Puertas automáticas'}).click();
+      await page.waitForURL(base+'servicios/puertas-automaticas/');
+      assert.match(await page.locator('h1').innerText(),/Puertas automáticas y motorización/);
+      assert.match(await page.locator('.lead-copy .intro').innerText(),/colaboración con profesionales especializados/);
       assert.equal(await nav.locator('[aria-current="page"]').innerText(),'Servicios');
       assert.ok(await page.locator('.pill.wa').evaluateAll(els=>els.every(el=>getComputedStyle(el).color==='rgb(255, 255, 255)')));
       await page.locator('.quick-nav a').first().click();
