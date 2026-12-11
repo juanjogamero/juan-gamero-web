@@ -102,3 +102,7 @@ Flujo independiente `.github/workflows/lighthouse-review.yml`: 14 mediciones de 
 ## Autoridad y buscadores IA
 
 [Plan de autoridad externa y visibilidad IA](docs/authority-and-ai.md), [oportunidades de enlaces](docs/link-opportunities.csv) y [consultas de seguimiento](docs/ai-visibility-prompts.csv). Son preparativos, no mediciones de respuestas ni altas realizadas. No alterar noindex ni preferencias de entrenamiento para aumentar visibilidad.
+
+## Seguimiento SEO y solicitudes
+
+[Protocolo de medición](docs/seo-monitoring.md). `node scripts/seo-monitor.mjs --init` prepara datos vacíos en `private-seo/`; `--report` compara periodos de 28 días y genera informes locales. La CI solo ejecuta `--self-test` con ejemplos sintéticos. No se añaden rastreadores, no se conecta ninguna cuenta y no se publican datos reales.

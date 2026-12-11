@@ -48,6 +48,9 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [ ] Verificar CI de esta alineación de datos estructurados.
 - [ ] Confirmar elegibilidad y contactar fuentes externas legítimas tras aprobación del titular.
 - [ ] Medir visibilidad real en respuestas IA tras publicación, sin atribuir tasas ni posiciones ficticias.
-- [ ] Medición de palabras clave, clics, impresiones, conversiones y competidores.
+- [x] Preparar informe privado de seguimiento SEO: 34 objetivos, 12 servicios, 18 localidades, periodos comparables de 28 días, registro agregado de solicitudes y pruebas sintéticas.
+- [ ] Validar el sistema de seguimiento en CI.
+- [ ] Obtener datos reales autorizados de Search Console, ficha empresarial y solicitudes; emitir primer informe tras publicación.
+- [ ] Medición real de competidores y seguimiento periódico.
 
 Ver también [checklist de lanzamiento](launch-checklist.md) y [plan de migración](migration-plan.md). No se ha activado la indexación de producción.
