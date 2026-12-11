@@ -18,7 +18,7 @@ Enviar originales, no capturas comprimidas: una foto horizontal para portada, fo
 
 ## C. Dominio y alojamiento
 
-- Confirmar si metalicasgamero.es está registrado, en qué proveedor y quién puede administrar DNS.
+- Dominio metalicasgamero.es comprado en DonDominio, confirmado por el usuario. Confirmar si dispone de alojamiento web y quién administra DNS.
 - Confirmar si hubo una web anterior, cuál era su URL y si hay datos de Search Console; solicitar copia/exportación si procede.
 - Confirmar si el dominio se utiliza para correo y quién gestiona los registros MX, SPF, DKIM y DMARC.
 - Elegir alojamiento estático con HTTPS, soporte de 404 y redirecciones 301 cuando proceda. No asumir proveedor. Dar acceso por invitación/rol, no compartir contraseña.

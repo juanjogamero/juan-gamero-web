@@ -42,8 +42,10 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Validador/generador 301 sin activar reglas.
 - [x] Preparar orden de lanzamiento, criterios de aceptación y reversión en docs/release-runbook.md; consulta pública del dominio sin respuesta verificable.
 - [x] Preparar comprobador HTTP/HTTPS del dominio definitivo, 37 rutas, canonical, robots, sitemap y 404; no ejecuta cambios externos.
-- [ ] Validar prueba sintética del comprobador en CI; ejecutar comprobación real después de publicar.
-- [ ] Confirmar dominio, proveedor y control DNS, y si existe sitio histórico.
+- [x] Validar prueba sintética del comprobador en CI: 48782904624, éxito.
+- [ ] Ejecutar comprobación real después de publicar.
+- [x] Dominio metalicasgamero.es registrado en DonDominio, confirmado por el usuario el 11/12/2026.
+- [ ] Confirmar si el plan incluye alojamiento web, comprobar DNS efectivos y si existe sitio histórico.
 - [ ] Verificar inventario histórico y redirecciones cuando procedan.
 - [ ] Copia de seguridad, DNS y HTTPS; preservar correo.
 - [ ] Aprobar y publicar build de producción; verificar 37 páginas, 404, sitemap y canonical.
