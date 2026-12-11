@@ -35,7 +35,7 @@ jobs:
           npm install -g lighthouse@13.8.0
           lighthouse --version
           if command -v google-chrome; then echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"; elif command -v chromium; then echo "CHROME_PATH=$(command -v chromium)" >> "$GITHUB_ENV"; else echo "No hay Chrome instalado" >&2; exit 1; fi
-      - name: Medir siete rutas en ambos perfiles
+      - name: Medir siete rutas en ambos perfiles (portada por triplicado)
         run: |
           npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/astro-lighthouse.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4321/juan-gamero-web/ >/dev/null && break; sleep 1; done

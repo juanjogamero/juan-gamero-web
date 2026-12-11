@@ -20,7 +20,9 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Primera auditoría Lighthouse: 14/14 mediciones válidas (48771799389); informe completo revisado.
 - [x] Implementar precarga de Manrope y correcciones de contraste/nombres accesibles señaladas en la auditoría.
 - [x] Segunda auditoría Lighthouse 48772621711: 14/14 válidas; CLS 0 y accesibilidad 100 en todas; seis interiores 100 en ambos perfiles. CI y revisión visual también superadas.
-- [ ] Optimizar y volver a medir portada móvil (66, LCP 3295 ms, TBT 1572 ms en esta ejecución), priorizar imágenes reales locales y comprobar repetibilidad.
+- [x] Tercera auditoría 48774685223: portada móvil 82 (LCP 2989 ms, TBT 502 ms), advertencia de CPU lenta; escritorio 100.
+- [x] Reducir prioridad de 8 fotos secundarias, retirar filtro de imagen a pantalla completa solo en móvil y diferir cálculo del pie hasta visibilidad; preparar 3 repeticiones de portada por perfil.
+- [ ] Verificar nueva auditoría de 18 mediciones, medianas de portada, capturas y CI; seguir optimizando con fotos locales definitivas.
 - [ ] Repetir Lighthouse/PageSpeed con fotos definitivas y dominio real.
 
 ## Legal y datos del cliente
@@ -45,11 +47,11 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [ ] Aplicar plan de reseñas reales y comprobar/crear fichas en directorios autorizados; no se ha enviado ninguna solicitud.
 - [x] Plan de enlaces externos y presencia en buscadores IA, oportunidades institucionales, modelos de contacto y registro de 15 consultas de prueba.
 - [x] Alinear identificador de negocio en datos estructurados de contacto y catálogo con el de portada.
-- [ ] Verificar CI de esta alineación de datos estructurados.
+- [x] Verificar CI de la alineación de datos estructurados: 48774685194, éxito.
 - [ ] Confirmar elegibilidad y contactar fuentes externas legítimas tras aprobación del titular.
 - [ ] Medir visibilidad real en respuestas IA tras publicación, sin atribuir tasas ni posiciones ficticias.
 - [x] Preparar informe privado de seguimiento SEO: 34 objetivos, 12 servicios, 18 localidades, periodos comparables de 28 días, registro agregado de solicitudes y pruebas sintéticas.
-- [ ] Validar el sistema de seguimiento en CI.
+- [x] Validar sistema de seguimiento en CI: 48775139966, prueba sintética y despliegue correctos.
 - [ ] Obtener datos reales autorizados de Search Console, ficha empresarial y solicitudes; emitir primer informe tras publicación.
 - [ ] Medición real de competidores y seguimiento periódico.
 

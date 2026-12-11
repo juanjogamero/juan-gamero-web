@@ -64,7 +64,9 @@ export async function checkPerformance(browser){
           assert.equal(await hero.getAttribute('fetchpriority'),'high');
           assert.equal(await hero.getAttribute('loading'),'eager');
           assert.ok((await hero.getAttribute('srcset')).includes('480w'),'Missing responsive hero');
-          assert.equal(await page.locator('.work-photo[loading="lazy"][srcset],.portfolio-photo img[loading="lazy"][srcset]').count(),8);
+          assert.equal(await page.locator('.work-photo[loading="lazy"][srcset][fetchpriority="low"],.portfolio-photo img[loading="lazy"][srcset][fetchpriority="low"]').count(),8);
+          if(width===390)assert.equal(await hero.evaluate(el=>getComputedStyle(el).filter),'none','Avoid full-screen mobile image filter');
+          else assert.notEqual(await hero.evaluate(el=>getComputedStyle(el).filter),'none','Preserve desktop image treatment');
         }
         if(route==='galeria/'){
           assert.equal(instagramRequests,0,'Instagram connected before consent');

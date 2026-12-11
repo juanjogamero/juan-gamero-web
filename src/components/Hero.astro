@@ -462,7 +462,8 @@ const services = [
     .hero-services a{padding:10px 0;min-height:48px}
     .hero-services strong{font-size:clamp(19px,5.5vw,29px)}
     .hero-services span{font-size:11px;line-height:1.4}
-    .hero-photo img{object-position:58% center}
+    /* Evitar un filtro de imagen a pantalla completa en GPU móvil. El degradado sigue garantizando legibilidad. */
+    .hero-photo img{object-position:58% center;filter:none}
   }
   @media(max-width:390px){.hero-actions .action{flex:1 1 100%}.hero-content{margin-top:24px;margin-bottom:23px}.hero-bottom{margin-bottom:20px}}
 </style>
