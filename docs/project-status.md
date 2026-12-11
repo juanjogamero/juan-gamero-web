@@ -4,6 +4,8 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 
 ## Desarrollo y SEO en el código
 - [x] 4 páginas generales, 12 servicios y 18 localidades.
+- [x] Footer reducido a seis localidades y enlace al listado completo en Contacto, sin eliminar ninguna página local.
+- [ ] Validar en CI el footer compacto y los 18 enlaces del listado completo.
 - [x] Metadatos únicos, enlaces internos, JSON-LD y sitemap de producción de 34 URLs.
 - [x] Auditoría SEO y presupuestos de rendimiento superados en CI previa.
 - [x] Fuentes locales, imágenes adaptativas y galería sin iframes externos.

@@ -45,7 +45,7 @@ const schema={'@context':'https://schema.org','@type':'ContactPage',name:'Contac
         <li><span>03</span><div><h3>Fotos y medidas aproximadas</h3><p>Si las tienes, puedes enviarlas por WhatsApp para explicar mejor tu idea.</p></div></li>
       </ol>
     </section>
-    <section class="contact-area" aria-labelledby="area-title">
+    <section class="contact-area" id="zonas-de-trabajo" aria-labelledby="area-title">
       <div><p class="kicker"><span aria-hidden="true"></span> CERCA DE TI</p><h2 id="area-title">Desde Casariche,<br class="desktop-break"/> para los pueblos cercanos.</h2><p>Atendemos encargos en estas localidades. Si estás en otro municipio, consulta la disponibilidad de tu proyecto.</p><a class="services-link" href={home+'servicios/'}>Conocer los servicios <span aria-hidden="true">↗</span></a></div>
       <ul class="town-list">{towns.map(town=><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{localPages[town]?<a class="local-town-link" href={home+'zonas/'+localPages[town]+'/'}>{town} ↗</a>:town}</li>)}</ul>
     </section>
@@ -86,7 +86,7 @@ const schema={'@context':'https://schema.org','@type':'ContactPage',name:'Contac
   .request-list li>span{font-size:27px;font-weight:550;letter-spacing:-.06em;color:#728477;line-height:1.15}
   .request-list h3{margin:0 0 5px;font-size:var(--section-card-heading);font-weight:650;line-height:1.15;letter-spacing:-.04em}
   .request-list p{margin:0;font-size:var(--section-card-copy);line-height:1.55;color:#52675a}
-  .contact-area{padding-bottom:clamp(32px,5vh,55px);align-items:center}
+  .contact-area{scroll-margin-top:100px;padding-bottom:clamp(32px,5vh,55px);align-items:center}
   .town-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;list-style:none;margin:0;padding:0}
   .town-list li{display:flex;align-items:center;gap:8px;background:#f3f5f2;border-radius:10px;padding:13px;font-size:14px;font-weight:650;color:#35473b;line-height:1.4}
   .town-list svg{color:#657f6c}

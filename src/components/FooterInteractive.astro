@@ -1,6 +1,7 @@
 ---
 import { localPages } from '../data/locations';
-const towns = Object.keys(localPages);
+// Selección breve para el pie. El listado completo sigue en Contacto.
+const towns = ['Casariche','Herrera','Estepa','Badolatosa','Pedrera','Puente Genil'];
 const phone = '+34675731867';
 const whatsapp = 'https://wa.me/34675731867';
 const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
@@ -95,7 +96,8 @@ const nav = [
           </nav>
           <div class="footer-areas">
             <h3>Zona de trabajo</h3>
-            <ul>{towns.map(town=><li>{localPages[town]?<a href={home+'zonas/'+localPages[town]+'/'}>{town} ↗</a>:town}</li>)}</ul>
+            <ul>{towns.map(town=><li><a href={home+'zonas/'+localPages[town]+'/'}>{town} <span aria-hidden="true">↗</span></a></li>)}</ul>
+            <a class="footer-all-areas" href={home+'contacto/#zonas-de-trabajo'}>Ver todas las zonas <span aria-hidden="true">↗</span></a>
           </div>
           <div class="footer-contact">
             <h3>Contacto</h3>
@@ -179,7 +181,7 @@ const nav = [
   .footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
   .footer-contact h3{margin-bottom:3px}
   .faq-link{display:block;margin-top:8px!important}
-  .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #ffffff30;margin-top:clamp(24px,4vh,42px);padding-top:18px}
+  .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #ffffff30;margin-top:12px;padding-top:18px}
   .footer-mark{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#fff;font-size:24px;font-weight:800;letter-spacing:-.055em;line-height:1}
   .footer-mark span{font-size:9px;font-weight:650;letter-spacing:.13em;color:#d0dad2}
   .footer-bottom p{color:#c1cdc4;font-size:11px;margin:0;line-height:1.5}
@@ -239,7 +241,7 @@ const nav = [
     .footer-contact{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;justify-items:center;gap:9px;padding-top:20px}
     .footer-contact h3,.footer-contact p{grid-column:1/-1;margin:0}
     .footer-contact a{width:100%;display:flex;justify-content:center;gap:6px;min-height:48px;padding:9px 5px;border:1px solid #ffffff36;border-radius:999px;font-weight:700;font-size:14px}
-    .footer-bottom{display:grid;grid-template-columns:1fr;justify-items:center;gap:12px;padding-top:22px;margin-top:24px}
+    .footer-bottom{display:grid;grid-template-columns:1fr;justify-items:center;gap:12px;padding-top:18px;margin-top:12px}
     .footer-mark{align-items:center;font-size:25px}
     .footer-bottom p{order:0;max-width:260px;line-height:1.55}
     .back-top{justify-content:center}
@@ -248,8 +250,9 @@ const nav = [
   .footer-whatsapp-mark{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;background:#25D366}
   .footer-whatsapp-mark .whatsapp-brand-icon{width:19px;height:19px;display:block}
   @media(max-width:740px){.footer-contact .footer-whatsapp{background:#147d42;color:#fff;border-color:#147d42}.footer-whatsapp-mark{width:24px;height:24px;background:transparent}.footer-whatsapp-mark .whatsapp-brand-icon{width:21px;height:21px}}
-  /* Mantener compacta la cobertura ampliada en móvil. */
-  @media(max-width:740px){.footer-areas{grid-column:1/-1;grid-row:2}.footer-areas ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.footer-contact{grid-row:3}}
+  .footer-info .footer-all-areas{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+  @media(max-width:740px){.footer-info .footer-all-areas{justify-content:center;min-height:44px;margin-top:0;font-size:13px}.footer-areas li{min-height:40px;padding:0}.footer-areas li a{display:flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:8px 0;line-height:1.35}}
+  @media(max-width:360px){.footer-info .footer-all-areas{gap:3px;font-size:12px}}
   .footer-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:24px;padding-top:12px;border-top:1px solid #ffffff30}
   .footer-legal a{display:inline-flex;align-items:center;min-height:44px;color:#d5ded7;font-size:13px;text-decoration:underline;text-underline-offset:3px}
   .footer-legal a:focus-visible{outline:2px solid #fff;outline-offset:3px}

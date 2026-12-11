@@ -58,7 +58,7 @@ async function inspectBuild(browser, root, production){
           ogTitle:attrs('meta[property="og:title"]','content'), ogDescription:attrs('meta[property="og:description"]','content'),
           twitterTitle:attrs('meta[name="twitter:title"]','content'), twitterDescription:attrs('meta[name="twitter:description"]','content'),
           h1:[...doc.querySelectorAll('h1')].map(el=>el.textContent.trim()), lang:doc.documentElement.lang,
-          ids:attrs('[id]','id'), links:attrs('a[href]','href'), imgs:attrs('img[src]','src'), missingAlt:doc.querySelectorAll('img:not([alt])').length,
+          ids:attrs('[id]','id'), links:attrs('a[href]','href'), footerAreas:attrs('.footer-areas ul a[href]','href'), allAreas:attrs('.footer-all-areas[href]','href'), contactAreas:attrs('.contact-area .local-town-link[href]','href'), imgs:attrs('img[src]','src'), missingAlt:doc.querySelectorAll('img:not([alt])').length,
           schemas:[...doc.querySelectorAll('script[type="application/ld+json"]')].map(el=>el.textContent),
           body:doc.querySelector('main')?.textContent?.replace(/\s+/g,' ').trim()??''
         };
@@ -80,6 +80,9 @@ async function inspectBuild(browser, root, production){
       assert.ok(record.schemas.length,'Missing JSON-LD '+route);
       for(const schema of record.schemas)assert.equal(JSON.parse(schema)['@context'],'https://schema.org','JSON-LD '+route);
       assert.ok(record.body.length>0,'Missing main content '+route);
+      assert.equal(record.footerAreas.length,6,'Compact footer '+route);
+      assert.deepEqual(record.allAreas,[basePath+'contacto/#zonas-de-trabajo'],'Full coverage link '+route);
+      if(route==='contacto/')assert.deepEqual(record.contactAreas.sort(),routes.filter(r=>r.startsWith('zonas/')).map(r=>basePath+r).sort(),'All local pages linked from contact');
       if(legalRoutes.includes(route)){
         assert.ok(record.body.includes(publicName),'Legal commercial name '+route);
         assert.ok(record.body.includes(publicPhone),'Legal contact phone '+route);
