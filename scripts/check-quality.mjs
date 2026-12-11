@@ -40,7 +40,7 @@ export async function checkQuality(browser){
           const wa=links.filter(el=>el.href.startsWith('https://wa.me/')).map(el=>el.href);
           const unsafe=links.filter(el=>el.target==='_blank'&&!el.relList.contains('noopener')&&!el.relList.contains('noreferrer')).map(el=>el.href);
           const unnamed=links.filter(el=>visible(el)&&!name(el)&&!el.getAttribute('aria-labelledby')).map(el=>el.href);
-          const ctas=[...document.querySelectorAll('.pill.wa,.header-whatsapp,.menu-whatsapp,.footer-contact .footer-whatsapp')].filter(el=>visible(el)&&getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)').map(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color}));
+          const ctas=[...document.querySelectorAll('.pill.wa,.header-whatsapp,.menu-whatsapp,.footer-contact .footer-whatsapp')].filter(el=>visible(el)&&getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)').map(el=>({selector:el.className,bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color}));
           return {tel,wa,unsafe,unnamed,ctas,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
         });
         assert.ok(data.tel.length&&data.wa.length,'Missing contact paths '+path);

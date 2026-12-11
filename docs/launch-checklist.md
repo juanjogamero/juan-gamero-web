@@ -33,3 +33,9 @@ La CI permite una compilación de auditoría exclusivamente en un directorio tem
 - [ ] Comprobar navegación con teclado, lectores de pantalla y contraste del resto de contenidos (la CI cubre controles de contacto y salto al contenido, no certificación WCAG).
 - [ ] Probar una llamada y un mensaje de presupuesto con el cliente, sin enviar datos de terceros.
 - [ ] Comprobar respuesta HTTP 404 real en una URL inexistente del alojamiento definitivo y que la página 404 no aparezca en el sitemap.
+
+## Migración: inventario preparado
+
+- [x] Inventario de 37 URLs destino y plan de migración documentado.
+- [x] Validador y generador de reglas 301 preparado sin activación.
+- [ ] Confirmar URLs históricas, dominio y hosting; revisar docs/legacy-redirects.json.

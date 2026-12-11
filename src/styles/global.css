@@ -142,8 +142,8 @@ html {
 .skip-to-content:focus{transform:none;outline:3px solid #18221d;outline-offset:2px}
 html body :is(a,button,summary,select,input,textarea):focus-visible{outline:2px solid #26332b;outline-offset:3px;box-shadow:0 0 0 2px #fff}
 #inicio:focus{outline:none}
-html body .pill.wa,html body .header-whatsapp,html body .header-mobile-nav .menu-whatsapp{background:#147d42;color:#fff}
-@media(max-width:740px){html body .footer-contact .footer-whatsapp{background:#147d42;color:#fff;border-color:#147d42}html body .footer-contact .footer-whatsapp-mark{background:transparent}}
-@media(hover:hover) and (pointer:fine){html body .pill.wa:hover,html body .header-whatsapp:hover,html body .header-mobile-nav .menu-whatsapp:hover,html body .footer-contact .footer-whatsapp:hover{background:#126b38;color:#fff}}
+html body .pill.wa,html body .header-whatsapp,html body .header-mobile-nav .menu-whatsapp{background:#147d42!important;color:#fff!important}
+@media(max-width:740px){html body .footer-contact .footer-whatsapp{background:#147d42!important;color:#fff!important;border-color:#147d42}html body .footer-contact .footer-whatsapp-mark{background:transparent}}
+@media(hover:hover) and (pointer:fine){html body .pill.wa:hover,html body .header-whatsapp:hover,html body .header-mobile-nav .menu-whatsapp:hover,html body .footer-contact .footer-whatsapp:hover{background:#126b38!important;color:#fff!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media(forced-colors:active){html body :is(a,button,summary,select,input,textarea):focus-visible{outline:2px solid Highlight;box-shadow:none}.skip-to-content{forced-color-adjust:auto}}

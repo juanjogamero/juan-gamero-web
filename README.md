@@ -76,3 +76,7 @@ La compilación publicable de producción está bloqueada hasta completar los ca
 ## Control de calidad final
 
 Se añade una página 404 propia (no indexable, fuera del registro editorial y del sitemap), navegación rápida al contenido mediante teclado, estilos de foco visibles, movimiento reducido y contraste reforzado en los botones verdes de contacto. `scripts/check-quality.mjs` revisa todas las páginas y el HTML 404 a 390 y 1280 px, enlaces visibles sin nombre, destinos tel/WhatsApp, enlaces externos en pestañas nuevas, contraste de CTA y errores de JavaScript. No equivale a una auditoría WCAG completa ni comprueba que una llamada o mensaje llegue al titular. El estado HTTP 404 para rutas inexistentes se debe verificar en el alojamiento definitivo.
+
+## Migración SEO
+
+Ver [plan de migración](docs/migration-plan.md), inventario de destinos y registro de redirecciones verificadas en docs/. El comando node scripts/prepare-redirects.mjs --check valida el registro; no se generan reglas publicables mientras el inventario histórico esté sin confirmar. No se ha modificado DNS.
