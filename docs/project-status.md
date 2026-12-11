@@ -52,7 +52,8 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Adaptar la compilación, despliegue y comprobaciones de GitHub Actions a la raíz del dominio, todavía en modo preview noindex.
 - [x] Validar compilación en raíz del dominio: CI 48785643089, revisión visual 48785643226 y Lighthouse 48785643283 completadas con éxito.
 - [x] Usuario confirma que ha creado registros DNS en DonDominio; valores efectivos aún no verificados de forma independiente.
-- [ ] Confirmar propagación DNS y certificado, activar Enforce HTTPS y comprobar acceso real; no activar indexación antes de la aprobación.
+- [x] Confirmar resolución DNS pública y acceso HTTPS de portada.
+- [ ] Activar Enforce HTTPS y verificar todas las rutas; no activar indexación antes de la aprobación.
 - [ ] Verificar inventario histórico y redirecciones cuando procedan.
 - [ ] Copia de seguridad, DNS y HTTPS; preservar correo.
 - [ ] Aprobar y publicar build de producción; verificar 37 páginas, 404, sitemap y canonical.
@@ -76,4 +77,6 @@ Ver también [checklist de lanzamiento](launch-checklist.md) y [plan de migraci�
 
 ## Incidencia DNS — 11/12/2026
 - [x] Corregir dominio sin S: metalicagamero.es, confirmado por capturas de DonDominio y Pages. Los cinco registros web coinciden con la configuración esperada; ANAME y comodín de parking retirados según capturas.
-- [ ] Resolver NotServedByPagesError; comprobar resolución pública, DNS autoritativos, HTTPS y titularidad mediante TXT. La consulta pública no devolvió resultados verificables. No activar indexación todavía.
+- [x] Resolver NotServedByPagesError: captura del usuario muestra DNS check successful. Google DNS devuelve los cuatro A de GitHub, CNAME www y NS de DonDominio correctos. La portada HTTPS responde y www redirige al dominio raíz.
+- [x] Validar corrección del dominio: CI 48789327189, Lighthouse 48789327032 y visual 48789327070 completadas con éxito.
+- [ ] Activar Enforce HTTPS cuando GitHub habilite la casilla y verificar redirección HTTP a HTTPS. Verificación de titularidad mediante TXT pendiente. La portada mantiene noindex, nofollow.
