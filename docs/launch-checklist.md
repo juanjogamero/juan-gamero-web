@@ -39,3 +39,7 @@ La CI permite una compilación de auditoría exclusivamente en un directorio tem
 - [x] Inventario de 37 URLs destino y plan de migración documentado.
 - [x] Validador y generador de reglas 301 preparado sin activación.
 - [ ] Confirmar URLs históricas, dominio y hosting; revisar docs/legacy-redirects.json.
+
+## Seguimiento de tareas
+
+La [checklist general del proyecto](project-status.md) separa las tareas implementadas de las verificaciones pendientes. El enlace de salto al contenido se ha corregido tras el fallo de calidad de la ejecución 48763635554; la nueva CI debe verificarlo.

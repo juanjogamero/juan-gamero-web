@@ -26,10 +26,25 @@ export async function checkQuality(browser){
         assert.equal(await skip.count(),1,'Skip link '+path);
         await page.keyboard.press('Tab');
         assert.equal(await skip.evaluate(el=>document.activeElement===el),true,'First keyboard stop '+path);
-        const focusBox=await skip.boundingBox();
-        assert.ok(focusBox&&focusBox.y>=0&&focusBox.height>=44,'Visible skip control '+path);
+
+        // Esperar al cálculo de estilos y a la carga de la tipografía antes de
+        // medir. El criterio comprueba tamaño, recorte y que ningún elemento tape el enlace.
+        const inspectSkip=el=>{
+          const rect=el.getBoundingClientRect(),style=getComputedStyle(el);
+          const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+          return {x:rect.x,y:rect.y,width:rect.width,height:rect.height,right:rect.right,bottom:rect.bottom,viewportWidth:innerWidth,viewportHeight:innerHeight,clip:style.clipPath,display:style.display,visibility:style.visibility,focused:document.activeElement===el,hit:hit===el||el.contains(hit)};
+        };
+        await page.evaluate(()=>document.fonts.ready);
+        let focusBox;
+        for(let i=0;i<5;i++){
+          await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+          focusBox=await skip.evaluate(inspectSkip);
+          if(focusBox.focused&&focusBox.y>=0&&focusBox.x>=0&&focusBox.height>=44&&focusBox.right<=focusBox.viewportWidth&&focusBox.bottom<=focusBox.viewportHeight&&focusBox.clip==='none'&&focusBox.hit)break;
+        }
+        assert.ok(focusBox.focused&&focusBox.y>=0&&focusBox.x>=0&&focusBox.height>=44&&focusBox.right<=focusBox.viewportWidth&&focusBox.bottom<=focusBox.viewportHeight&&focusBox.clip==='none'&&focusBox.visibility==='visible'&&focusBox.hit,'Visible skip control '+path+' '+JSON.stringify(focusBox));
         await page.keyboard.press('Enter');
-        assert.equal(await page.locator('#inicio').evaluate(el=>document.activeElement===el),true,'Skip destination '+path);
+        assert.equal(await page.locator('main').evaluate(el=>document.activeElement===el),true,'Skip destination '+path);
+        assert.equal(await skip.evaluate(el=>getComputedStyle(el).clipPath),'inset(50%)','Skip control recrops after leaving focus '+path);
         assert.equal(await page.locator('main').count(),1,'Main landmark '+path);
         assert.equal(await page.locator('h1').count(),1,'H1 '+path);
         const data=await page.evaluate(()=>{

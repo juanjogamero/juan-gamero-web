@@ -80,3 +80,7 @@ Se añade una página 404 propia (no indexable, fuera del registro editorial y d
 ## Migración SEO
 
 Ver [plan de migración](docs/migration-plan.md), inventario de destinos y registro de redirecciones verificadas en docs/. El comando node scripts/prepare-redirects.mjs --check valida el registro; no se generan reglas publicables mientras el inventario histórico esté sin confirmar. No se ha modificado DNS.
+
+## Seguimiento del proyecto
+
+Consultar [checklist de estado y tareas pendientes](docs/project-status.md). Las comprobaciones de accesibilidad se mantienen como requisito de publicación; no se desactivan por un fallo de la CI.

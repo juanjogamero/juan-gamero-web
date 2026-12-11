@@ -138,10 +138,12 @@ html {
 /* Accesibilidad transversal: acceso directo al contenido y contraste de los CTA.
    Se conserva el verde brillante de la marca en los pictogramas decorativos,
    con verde oscuro en superficies que llevan texto o un control interactivo. */
-.skip-to-content{position:fixed;z-index:1000;top:8px;left:8px;max-width:calc(100% - 16px);min-height:44px;display:inline-flex;align-items:center;padding:10px 16px;border:2px solid #fff;border-radius:8px;background:#26332b;color:#fff;font-size:15px;font-weight:750;text-decoration:none;transform:translateY(calc(-100% - 16px))}
-.skip-to-content:focus{transform:none;outline:3px solid #18221d;outline-offset:2px}
+/* Mantener el enlace en el orden de tabulación sin desplazarlo fuera del viewport.
+   Al recibir foco, se desrecorta inmediatamente y conserva su altura mínima real. */
+html body a.skip-to-content{position:fixed;z-index:1000;top:8px;left:8px;max-width:calc(100% - 16px);width:max-content;min-height:48px;display:inline-flex;align-items:center;padding:10px 16px;border:2px solid #fff;border-radius:8px;background:#26332b;color:#fff;font-size:15px;font-weight:750;line-height:1.4;text-decoration:none;clip-path:inset(50%);transform:none;transition:none!important;animation:none!important}
+html body a.skip-to-content:focus{clip-path:none;outline:3px solid #18221d;outline-offset:2px}
 html body :is(a,button,summary,select,input,textarea):focus-visible{outline:2px solid #26332b;outline-offset:3px;box-shadow:0 0 0 2px #fff}
-#inicio:focus{outline:none}
+#inicio:focus,#contenido-principal:focus{outline:none}
 html body .pill.wa,html body .header-whatsapp,html body .header-mobile-nav .menu-whatsapp{background:#147d42!important;color:#fff!important}
 @media(max-width:740px){html body .footer-contact .footer-whatsapp{background:#147d42!important;color:#fff!important;border-color:#147d42}html body .footer-contact .footer-whatsapp-mark{background:transparent}}
 @media(hover:hover) and (pointer:fine){html body .pill.wa:hover,html body .header-whatsapp:hover,html body .header-mobile-nav .menu-whatsapp:hover,html body .footer-contact .footer-whatsapp:hover{background:#126b38!important;color:#fff!important}}

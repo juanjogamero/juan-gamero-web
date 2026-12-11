@@ -1,0 +1,39 @@
+# Checklist de trabajo — Metálicas Gamero
+
+Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado; las comprobaciones pendientes no se marcan como superadas. Último estado conocido: 11/12/2026.
+
+## Desarrollo y SEO en el código
+- [x] 4 páginas generales, 12 servicios y 18 localidades.
+- [x] Metadatos únicos, enlaces internos, JSON-LD y sitemap de producción de 34 URLs.
+- [x] Auditoría SEO y presupuestos de rendimiento superados en CI previa.
+- [x] Fuentes locales, imágenes adaptativas y galería sin iframes externos.
+- [x] Página 404 personalizada y mejoras de contraste y navegación por teclado incorporadas.
+- [x] Corregir el fallo del enlace de salto al contenido detectado en CI: CSS sin desplazamiento, destino main y comprobación de visibilidad real. Pendiente resultado de nueva ejecución.
+- [ ] Verificar CI completa después de las correcciones de accesibilidad.
+- [ ] Revisión visual final (móvil, escritorio y otros navegadores) y lectores de pantalla.
+- [ ] Fotografías propias autorizadas y optimizadas; retirar imágenes de muestra.
+- [ ] Lighthouse/PageSpeed con recursos reales.
+
+## Legal y datos del cliente
+- [x] Tres borradores legales, enlaces en footer y aviso de privacidad.
+- [x] Bloqueo de compilación publicable hasta revisión legal.
+- [ ] Confirmar nombre fiscal, NIF, domicilio, correo y restantes campos de src/data/legal.mjs.
+- [ ] Confirmar teléfono y WhatsApp con el cliente y probar ambos canales.
+- [ ] Inventario real de cookies/proveedores, transferencias, conservación, derechos; revisar con titular/asesoría.
+
+## Dominio, migración y lanzamiento
+- [x] Inventario de 37 URLs destino y plan de migración.
+- [x] Validador/generador 301 sin activar reglas.
+- [ ] Confirmar dominio, proveedor y control DNS, y si existe sitio histórico.
+- [ ] Verificar inventario histórico y redirecciones cuando procedan.
+- [ ] Copia de seguridad, DNS y HTTPS; preservar correo.
+- [ ] Aprobar y publicar build de producción; verificar 37 páginas, 404, sitemap y canonical.
+
+## Posicionamiento externo y medición
+- [ ] Verificar Google Search Console y enviar sitemap tras lanzamiento.
+- [ ] Verificar/optimizar Google Business Profile.
+- [ ] Plan de reseñas reales y directorios relevantes.
+- [ ] Plan de enlaces externos y presencia en buscadores IA.
+- [ ] Medición de palabras clave, clics, impresiones, conversiones y competidores.
+
+Ver también [checklist de lanzamiento](launch-checklist.md) y [plan de migración](migration-plan.md). No se ha activado la indexación de producción.

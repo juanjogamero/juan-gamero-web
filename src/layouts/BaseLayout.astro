@@ -53,9 +53,12 @@ const indexable = isProduction && isIndexableRoute(route === '/' ? '' : route,se
 </html>
 <script>
   const skip = document.querySelector<HTMLAnchorElement>('.skip-to-content');
-  const target = document.getElementById('inicio');
+  // El destino es el landmark principal incluso si #inicio pertenece al hero.
+  const target = document.querySelector<HTMLElement>('main');
   if (skip && target) {
     target.tabIndex = -1;
+    if (!target.id) target.id = 'contenido-principal';
+    skip.href = '#' + target.id;
     skip.addEventListener('click', event => {
       event.preventDefault();
       target.focus({preventScroll:true});
