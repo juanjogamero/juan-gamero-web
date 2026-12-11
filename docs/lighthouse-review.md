@@ -16,7 +16,8 @@ Los artefactos incluyen JSON originales, summary.json (puntuaciones, métricas, 
 - [x] Automatización configurada.
 - [x] Primera ejecución terminada, informes revisados y prioridades documentadas.
 - [x] Primera intervención: precarga de Manrope, contraste y nombres accesibles.
-- [ ] Verificar resultados de la segunda ejecución y optimizar problemas restantes.
+- [x] Verificar resultados de la segunda ejecución.
+- [ ] Optimizar y repetir portada móvil; sustituir fotos externas cuando se disponga de originales.
 - [ ] Repetir con fotografías propias y producción real.
 
 ## Línea base — ejecución 48771799389, commit 6372f70
@@ -36,3 +37,7 @@ Los artefactos incluyen JSON originales, summary.json (puntuaciones, métricas, 
 Portada móvil LCP 3036 ms, TBT 341 ms. Accesibilidad 95–100; buenas prácticas 77 portada y 100 interiores. SEO 60–63, con noindex intencional; no equivale a posicionamiento. Lighthouse identificó Manrope como causa de desplazamiento en contacto escritorio; el resto de CLS requiere confirmación tras precarga. Identificó avisos de cookies de Pexels y posibles ahorros de imagen: no se descarta la advertencia y no se modifica el tratamiento ni se presentan fotos ajenas como propias. Sustituir Pexels por originales autorizados y revisar inventario de cookies antes de publicar.
 
 Correcciones: precarga del archivo latino de Manrope desde el mismo origen, contraste de etiquetas de galería, numeración del catálogo, leyendas de fotografías y marca decorativa del pie; nombres accesibles alineados con textos visibles en cabecera, galería, portfolio y rejas. El color de marca decorativa del pie pasa a un verde grisáceo más oscuro para alcanzar contraste; no es una modificación de estructura. Verificar de nuevo sin alterar noindex ni prometer puntuaciones.
+
+## Segunda auditoría — 48772621711, commit 533355b
+
+14/14 mediciones válidas; 100 de accesibilidad y CLS 0 en las 14. Las seis rutas interiores obtienen rendimiento 100 en ambos perfiles; portada escritorio 100, portada móvil 66 (antes 86). Media aritmética móvil 95,14 y escritorio 100. Portada móvil: LCP 3295 ms, TBT 1572 ms, transferencia 787141 bytes. La portada conserva advertencias de cookies de terceros y entrega de imágenes; buenas prácticas 77. No se puede atribuir todo el TBT a las fotos ni inferir una regresión reproducible de una sola ejecución. Prioridad: originales locales, revisar trabajo del hilo principal y repetir al menos tres veces por perfil en condiciones comparables. Los resultados no representan datos de campo ni garantía de rendimiento. CI 48772622955 y visual 48772621888 correctas; 114/114 capturas, 0 incidencias automáticas. Mantener noindex en preview.

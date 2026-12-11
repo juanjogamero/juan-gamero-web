@@ -19,7 +19,8 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Preparar auditoría Lighthouse de 7 rutas en móvil y escritorio (14 mediciones previstas).
 - [x] Primera auditoría Lighthouse: 14/14 mediciones válidas (48771799389); informe completo revisado.
 - [x] Implementar precarga de Manrope y correcciones de contraste/nombres accesibles señaladas en la auditoría.
-- [ ] Verificar segunda auditoría y comparar CLS, LCP y accesibilidad; si persisten problemas, corregirlos.
+- [x] Segunda auditoría Lighthouse 48772621711: 14/14 válidas; CLS 0 y accesibilidad 100 en todas; seis interiores 100 en ambos perfiles. CI y revisión visual también superadas.
+- [ ] Optimizar y volver a medir portada móvil (66, LCP 3295 ms, TBT 1572 ms en esta ejecución), priorizar imágenes reales locales y comprobar repetibilidad.
 - [ ] Repetir Lighthouse/PageSpeed con fotos definitivas y dominio real.
 
 ## Legal y datos del cliente
@@ -39,8 +40,9 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 
 ## Posicionamiento externo y medición
 - [ ] Verificar Google Search Console y enviar sitemap tras lanzamiento.
-- [ ] Verificar/optimizar Google Business Profile.
-- [ ] Plan de reseñas reales y directorios relevantes.
+- [x] Preparar ficha Google Business Profile, texto, servicios y verificación; documentación de reseñas genuinas y registro de directorios.
+- [ ] Confirmar existencia y acceso autorizado a la ficha, datos reales, categoría disponible y configuración; publicar solo tras aprobación.
+- [ ] Aplicar plan de reseñas reales y comprobar/crear fichas en directorios autorizados; no se ha enviado ninguna solicitud.
 - [ ] Plan de enlaces externos y presencia en buscadores IA.
 - [ ] Medición de palabras clave, clics, impresiones, conversiones y competidores.
 

@@ -94,3 +94,7 @@ Resultado de la revisión visual del 11/12/2026: 114/114 capturas sin incidencia
 ## Lighthouse
 
 Flujo independiente `.github/workflows/lighthouse-review.yml`: 14 mediciones de laboratorio con recursos de la vista previa, informes JSON y resumen. Ver [protocolo Lighthouse](docs/lighthouse-review.md). No sustituye PageSpeed del dominio definitivo ni datos reales de usuarios.
+
+## SEO externo
+
+[Plan de ficha empresarial, reseñas y citaciones](docs/local-seo.md), [registro de directorios](docs/local-seo-citations.csv). Preparación sin cambios en perfiles de terceros. Confirmar datos, titularidad y dominio publicado antes de aplicar. Segunda auditoría Lighthouse verificada, pendiente la portada móvil y las fotos definitivas.
