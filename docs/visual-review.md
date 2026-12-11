@@ -16,3 +16,12 @@ El flujo de GitHub Actions **Revisión visual — móvil, tablet y escritorio** 
 - [ ] Resolver incidencias del informe o documentar causa (por ejemplo, red externa).
 
 La generación de capturas no acredita una inspección visual humana ni cumplimiento WCAG. El informe indica anchura, posibles desbordamientos, estado HTTP, imágenes visibles sin cargar y errores JavaScript, no todos los defectos posibles. El artefacto se guarda durante 14 días. No contiene archivos de producción indexables.
+
+## Resultado comprobado — 11/12/2026
+
+- Commit revisado: 7e68c8721ed75aad6469202997b1ef94d665cea9.
+- [Ejecución visual](https://github.com/juanjogamero/juan-gamero-web/actions/runs/48769449704): 114/114 capturas, 0 vistas con incidencias automáticas, 0 desbordamientos horizontales, 0 imágenes visibles sin cargar.
+- [Ejecución de despliegue](https://github.com/juanjogamero/juan-gamero-web/actions/runs/48769449773): éxito; 222 vistas responsive, 494 apariciones de enlaces de contacto y 196 comprobaciones de contraste; 1458 enlaces internos comprobados por cada compilación de SEO.
+- Artefacto descargado y examinado: comparación de la primera pantalla de las 38 plantillas en los tres tamaños, más página completa de portada, catálogo, galería, contacto, rejas, Casariche, Lora de Estepa, aviso legal y 404 en móvil y escritorio. No se aprecia una ruptura general de la composición en esta muestra. No se acredita la revisión detallada de cada sección en cada tamaño.
+- Pendientes visibles: galería con tarjetas provisionales enlazadas a Instagram; nueve posiciones ilustrativas de portada (ocho fotografías de stock distintas); títulos y botones conservan una jerarquía coherente. No atribuir imágenes de stock al taller. Solicitar originales según [inventario fotográfico](photo-inventory.csv).
+- La prueba de 404 cargó el archivo directamente (200); aún debe comprobarse una ruta inexistente en el alojamiento definitivo para obtener HTTP 404. La comprobación de llamadas/WhatsApp valida destinos, no entrega real. No es una certificación de accesibilidad.

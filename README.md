@@ -88,3 +88,5 @@ Consultar [checklist de estado y tareas pendientes](docs/project-status.md). Las
 ## Revisión visual
 
 El flujo independiente `.github/workflows/visual-review.yml` captura 38 plantillas a tres resoluciones con `scripts/capture-visual.mjs` y guarda un informe de imágenes, desbordamientos y errores. Consultar [protocolo de revisión](docs/visual-review.md). La generación de capturas no sustituye la inspección visual manual.
+
+Resultado de la revisión visual del 11/12/2026: 114/114 capturas sin incidencias automáticas. Revisadas las primeras pantallas y una muestra representativa de páginas completas. El [inventario de fotos](docs/photo-inventory.csv) y las [instrucciones de recogida](docs/photo-intake.md) preparan el reemplazo de las imágenes ilustrativas y tarjetas provisionales; no se han recibido originales.

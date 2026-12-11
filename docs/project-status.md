@@ -10,11 +10,12 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Página 404 personalizada y mejoras de contraste y navegación por teclado incorporadas.
 - [x] Corregir el fallo del enlace de salto al contenido detectado en CI: CSS sin desplazamiento, destino main y comprobación de visibilidad real. La ejecución 48767454757 superó esa comprobación en portada y catálogo, pero se detuvo al comprobar los enlaces dentro de acordeones cerrados.
 - [x] Ajustar prueba del catálogo para usar el árbol de accesibilidad real de Chromium, comprobar los 12 acordeones abiertos/cerrados con teclado y añadir nombres específicos a los enlaces de trabajos reales.
-- [ ] Verificar CI completa después de las correcciones de accesibilidad.
+- [x] Verificar CI completa después de las correcciones de accesibilidad: ejecución 48769449773 completada con éxito (222 vistas responsive, 494 enlaces de contacto y 196 controles de contraste).
 - [x] Preparar flujo de capturas y diagnóstico visual en 3 tamaños para las 37 páginas y 404.
-- [ ] Verificar generación de las 114 vistas y revisar el informe y capturas.
-- [ ] Revisión visual final (móvil, escritorio y otros navegadores) y lectores de pantalla.
-- [ ] Fotografías propias autorizadas y optimizadas; retirar imágenes de muestra.
+- [x] Verificar generación de 114/114 vistas, informe sin incidencias y revisión de cabeceras en las 114 capturas más 18 vistas de página completa representativas (móvil/escritorio), ejecución 48769449704.
+- [ ] Revisión visual final con fotos propias, dispositivos reales, Safari/Firefox y lectores de pantalla.
+- [x] Inventario de 9 posiciones de portada y 8 proyectos de galería; instrucciones para recoger originales autorizados.
+- [ ] Recibir fotografías propias autorizadas, optimizarlas y retirar imágenes de muestra.
 - [ ] Lighthouse/PageSpeed con recursos reales.
 
 ## Legal y datos del cliente

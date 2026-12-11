@@ -1,0 +1,11 @@
+# Recogida de fotografías reales del taller
+
+Utilizar [inventario fotográfico](photo-inventory.csv): nueve posiciones de portada (una imagen puede reutilizarse si encaja), ocho publicaciones ya enlazadas desde galería. Son posiciones, no exigencia de 17 originales diferentes. Priorizar además una baranda, un trabajo de soldadura y una pieza a medida, que aportarán variedad a la galería.
+
+Pedir al titular archivos originales JPG, PNG o HEIC con la máxima calidad disponible; preferir 2400 px de ancho para portada y 1600 px para tarjetas. No hace falta que el cliente recorte o comprima los archivos. Identificar tipo de trabajo, autorización para publicar, localidad solo si es cierta y publicable, y correspondencia con la publicación si procede. Evitar matrículas, personas identificables, direcciones privadas, documentos y otros datos sin autorización. No usar fotos de grandes naves como promoción de un servicio retirado. No descargar ni atribuir fotos de Instagram sin confirmar derechos.
+
+Al recibir originales: revisar contenido, retirar EXIF/GPS, recortar respetando el trabajo, generar WebP/AVIF o JPEG de respaldo y tamaños adaptativos, servir desde el sitio, redactar alt según el contenido real, sustituir Pexels y actualizar las notas de privacidad y procedencia. No inventar localidades, materiales, fechas ni autoría. Añadir ruta local a los proyectos confirmados, conservando enlaces a la publicación original cuando proceda. Volver a ejecutar SEO, rendimiento y visual; medir Lighthouse con recursos finales. No cambiar las imágenes actuales hasta recibir originales aptos y autorizados.
+
+## Mensaje para solicitar las fotos (borrador)
+
+Hola Juan, para terminar la web necesito algunas fotos originales de tus trabajos: una buena foto horizontal de una puerta, cancela o porche para la portada, y fotos de rejas, barandas, puertas, cubiertas pequeñas, soldadura y reparaciones. Si tienes las fotos originales de los trabajos que subiste a Instagram, pásamelas también. No hace falta que las recortes ni las comprimas. Indícame cuáles podemos publicar en la web y, si quieres incluir el pueblo, dime dónde se hizo cada trabajo. Evitamos fotos con personas, matrículas o datos privados sin permiso. Gracias.
