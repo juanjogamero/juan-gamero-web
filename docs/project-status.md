@@ -28,8 +28,9 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 ## Legal y datos del cliente
 - [x] Tres borradores legales, enlaces en footer y aviso de privacidad.
 - [x] Bloqueo de compilación publicable hasta revisión legal.
-- [x] Consolidar solicitud de datos del titular, originales, alojamiento y permisos en docs/client-handoff.md; mostrar el alojamiento confirmado en las plantillas legales.
-- [ ] Confirmar nombre fiscal, NIF, domicilio, correo y restantes campos de src/data/legal.mjs por canal privado.
+- [x] Simplificar las tres páginas a nombre comercial, zona y teléfono, sin datos fiscales ni campos pendientes visibles, según indicación del usuario.
+- [x] Eliminar campos fiscales del registro del sitio y añadir prueba de contenido de las páginas legales.
+- [ ] Verificar compilación de la simplificación y revisar los textos definitivos antes de publicar.
 - [ ] Confirmar teléfono y WhatsApp con el cliente y probar ambos canales.
 - [ ] Inventario real de cookies/proveedores, transferencias, conservación, derechos; revisar con titular/asesoría.
 

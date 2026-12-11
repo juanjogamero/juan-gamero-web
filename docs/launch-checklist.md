@@ -4,14 +4,14 @@ Estado: borradores legales y preparación técnica. No se ha modificado DNS ni p
 
 ## Titular y tratamientos (bloqueantes)
 
-- [ ] Confirmar razón social/nombre fiscal, NIF, domicilio profesional completo, correo de contacto y canal para derechos.
-- [ ] Confirmar registro mercantil/autorizaciones cuando correspondan.
+- [x] Presentación simplificada solicitada: nombre comercial, zona de trabajo y teléfono, sin formularios fiscales ni datos pendientes visibles.
+- [ ] Revisar los textos informativos definitivos y el canal de privacidad con el titular.
 - [ ] Identificar alojamiento definitivo y proveedores; revisar contratos de encargo, destinatarios, transferencias y garantías.
 - [ ] Confirmar finalidades, bases jurídicas y plazos de conservación de consultas, presupuestos, facturación y registros; otros tratamientos/DPD cuando procedan.
 - [ ] Sustituir fotografías de Pexels por originales autorizados y optimizados localmente; comprobar también licencias.
 - [ ] Inventariar cookies, almacenamiento local, peticiones y registros en navegador limpio antes y después de interacciones. Revisar WhatsApp, Instagram, alojamiento y Pexels. Actualmente Instagram es enlace externo, no iframe.
 - [ ] Si existen tecnologías no necesarias, bloquearlas hasta consentimiento; ofrecer aceptar/rechazar en igualdad y retirada sencilla. Revisar con asesoría.
-- [ ] Revisar páginas legales con titular y asesoría; rellenar src/data/legal.mjs y marcar reviewed únicamente después de completar la revisión.
+- [ ] Revisar páginas legales con titular y asesoría; registrar reviewed y reviewDate en src/data/legal.mjs únicamente después de completar la revisión.
 
 ## Dominio y publicación
 

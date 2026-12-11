@@ -11,10 +11,10 @@ const site = githubPages ? 'https://juanjogamero.github.io' : productionOrigin;
 const base = githubPages ? '/juan-gamero-web/' : '/';
 const production = isIndexableSite(process.env.PUBLIC_SITE_STAGE, site, base);
 // CI comprueba una compilación simulada, aislada en el directorio temporal.
-// Nunca permitir una compilación publicable si faltan los datos/revisión legal.
+// Nunca permitir una compilación publicable si falta la revisión legal.
 const auditDir = process.env.SEO_OUTPUT_DIR ? relative(resolve(tmpdir()),resolve(process.env.SEO_OUTPUT_DIR)) : '';
 const isolatedAudit = process.env.SEO_AUDIT_BUILD==='1' && !!auditDir && !isAbsolute(auditDir) && !auditDir.startsWith('..') && auditDir.split(sep)[0].startsWith('gamero-seo-');
-if (production && !legalReady && !isolatedAudit) throw new Error('Publicación bloqueada: completar y revisar src/data/legal.mjs antes del lanzamiento.');
+if (production && !legalReady && !isolatedAudit) throw new Error('Publicación bloqueada: registrar la revisión en src/data/legal.mjs antes del lanzamiento.');
 const escapeXml = value => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 export default defineConfig({

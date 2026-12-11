@@ -3,7 +3,7 @@
 Preparado el 11/12/2026. No es autorización de publicación ni prueba de un dominio operativo. Se conserva la vista previa noindex.
 
 ## 1. Condiciones de paso
-- [ ] Titular y asesoría confirman datos y documentos; comprobar legalReady (no sustituye la aprobación).
+- [ ] Revisión de los textos informativos simplificados y del funcionamiento final; comprobar legalReady (no sustituye la aprobación). No se solicitan campos fiscales en el código.
 - [ ] Fotografías propias locales autorizadas, textos y datos aprobados; retirar Pexels y actualizar referencias legales, preconnect y notas de procedencia en la misma intervención. Verificar los recursos y tecnologías del sitio final.
 - [ ] Teléfono, WhatsApp y horario/área de servicio confirmados.
 - [ ] Proveedor y dominio confirmados; si hay sitio anterior, exportar URLs, Search Console y respaldo; inventario 301 revisado. Si nunca hubo web, documentarlo.

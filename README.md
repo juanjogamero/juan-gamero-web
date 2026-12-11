@@ -69,9 +69,9 @@ Base en Casariche. Cobertura en pueblos cercanos como Herrera, Estepa, Pedrera, 
 
 ## Preparación legal y lanzamiento
 
-Se han añadido aviso legal, política de privacidad y política de cookies como borradores de vista previa, accesibles desde el footer. La página de contacto incluye información básica de tratamiento. Las rutas legales quedan noindex y fuera del sitemap de contenido (34 URLs). Favicon SVG local provisional de iniciales JG.
+Aviso legal, política de privacidad y política de cookies accesibles desde el footer, simplificados por indicación del usuario: nombre comercial, zona, teléfono e información general, sin campos fiscales ni avisos de borrador visibles. La revisión de lanzamiento se registra por separado. La página de contacto incluye información básica de tratamiento. Las rutas legales quedan noindex y fuera del sitemap de contenido (34 URLs). Favicon SVG local provisional de iniciales JG.
 
-La compilación publicable de producción está bloqueada hasta completar los campos y revisión de `src/data/legal.mjs`. La CI comprueba el bloqueo y utiliza una compilación de auditoría aislada en un directorio temporal. La vista previa se sigue desplegando con noindex. No se han cambiado DNS, hosting ni HTTPS. Véase [checklist de lanzamiento](docs/launch-checklist.md).
+La compilación publicable de producción está bloqueada hasta registrar la revisión efectiva en `src/data/legal.mjs`. La CI comprueba el bloqueo y utiliza una compilación de auditoría aislada en un directorio temporal. La vista previa se sigue desplegando con noindex. No se han cambiado DNS, hosting ni HTTPS. Véase [checklist de lanzamiento](docs/launch-checklist.md).
 
 ## Control de calidad final
 

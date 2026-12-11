@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import FooterInteractive from './FooterInteractive.astro';
-import { legal, legalReady, publicPhone } from '../data/legal.mjs';
+import { publicName, publicPhone, publicTel } from '../data/legal.mjs';
 import { seoPages } from '../data/seo.mjs';
 import { productionUrl } from '../data/site.mjs';
 const { kind } = Astro.props as {kind:'aviso-legal'|'politica-de-privacidad'|'politica-de-cookies'};
@@ -21,55 +21,41 @@ const schema={'@context':'https://schema.org','@type':'WebPage',name:heading,des
       <p class="kicker">INFORMACIÓN LEGAL</p>
       <h1 id="legal-title">{heading}</h1>
       <p class="intro">{description}</p>
-      {!legalReady && <aside class="draft" role="note"><strong>Documento provisional de la web de pruebas.</strong> Pendiente de confirmar los datos del titular, los proveedores definitivos y la revisión jurídica antes de la publicación comercial.</aside>}
-      {legalReady && <p class="updated">Revisión: {legal.reviewDate}</p>}
+      <dl class="business-contact">
+        <dt>Nombre comercial</dt><dd>{publicName}</dd>
+        <dt>Zona de trabajo</dt><dd>Casariche y alrededores</dd>
+        <dt>Teléfono</dt><dd><a href={'tel:'+publicTel}>{publicPhone}</a></dd>
+      </dl>
       {kind==='aviso-legal' ? <>
-        <h2>1. Titularidad y contacto</h2>
-        <p>Nombre comercial: Carpintería Metálica Juan Gamero. Actividad: fabricación, adaptación y reparación de elementos de hierro a medida en Casariche y alrededores.</p>
-        <dl>
-          <dt>Titular o razón social</dt><dd>{legal.legalName || 'Pendiente de confirmación'}</dd>
-          <dt>NIF</dt><dd>{legal.taxId || 'Pendiente de confirmación'}</dd>
-          <dt>Domicilio profesional</dt><dd>{legal.businessAddress || 'Casariche, Sevilla (domicilio completo pendiente)'}</dd>
-          <dt>Correo electrónico</dt><dd>{legal.contactEmail ? <a href={'mailto:'+legal.contactEmail}>{legal.contactEmail}</a> : 'Pendiente de confirmación'}</dd>
-          <dt>Teléfono</dt><dd><a href="tel:+34675731867">{publicPhone}</a></dd>
-          <dt>Registro y autorizaciones, si proceden</dt><dd>{legal.registration || 'Pendiente de confirmar'} · {legal.authorization || 'Pendiente de confirmar'}</dd>
-        </dl>
-        <h2>2. Objeto de la web y presupuestos</h2>
-        <p>El sitio presenta los trabajos, servicios y zonas de atención del taller. No dispone de compra ni pago en línea. El envío de una consulta no constituye por sí mismo la aceptación de un encargo: se concretarán sus condiciones, precio, impuestos y disponibilidad en el presupuesto correspondiente.</p>
+        <h2>1. Información del sitio</h2>
+        <p>Esta web presenta los servicios de carpintería metálica y trabajos de hierro a medida de {publicName}, en Casariche y alrededores.</p>
+        <h2>2. Servicios y presupuestos</h2>
+        <p>Las consultas y solicitudes de presupuesto se atienden por teléfono o WhatsApp. La web no permite comprar ni pagar en línea. Las condiciones de cada trabajo se concretan en su presupuesto.</p>
         <h2>3. Uso y contenido</h2>
-        <p>Utiliza la web de forma lícita y respetando los derechos de otras personas. Los textos, elementos gráficos y fotografías están sujetos a los derechos y licencias que correspondan a sus titulares. Las imágenes de banco de fotografías están identificadas como ilustrativas; las publicaciones de Instagram enlazan a su origen.</p>
-        <h2>4. Enlaces externos y legislación</h2>
-        <p>Los enlaces a plataformas ajenas permiten consultar información o contactar con el taller. Esas plataformas cuentan con sus propias condiciones y políticas. Este aviso se prepara de acuerdo con la legislación española aplicable, sin limitar los derechos imperativos de consumidores y usuarios.</p>
-        <p>Consulta la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758" target="_blank" rel="noopener noreferrer">Ley 34/2002 (LSSI-CE)</a>.</p>
+        <p>Los textos, fotografías y elementos gráficos están sujetos a los derechos y licencias que correspondan. Las imágenes ilustrativas y los enlaces a trabajos publicados en Instagram permiten conocer los servicios del taller.</p>
+        <h2>4. Enlaces externos</h2>
+        <p>Los servicios externos enlazados desde esta web tienen sus propias condiciones y políticas. Para cualquier consulta sobre el sitio, puedes contactar con nosotros por teléfono.</p>
       </> : kind==='politica-de-privacidad' ? <>
-        <h2>1. Responsable y contacto</h2>
-        <p>El responsable de las consultas comerciales es el titular identificado en el <a href={home+'aviso-legal/'}>aviso legal</a>. {legal.legalName || 'Su identidad fiscal completa está pendiente de confirmación.'} {legal.contactEmail ? 'Contacto de privacidad: '+legal.contactEmail : 'Canal de contacto disponible: '+publicPhone+'. Correo específico pendiente de confirmar.'}</p>
-        <h2>2. Datos, finalidades y base jurídica</h2>
-        <p>Al contactar por teléfono o WhatsApp podrás facilitar nombre, teléfono, ubicación del encargo, medidas, fotografías y otros datos necesarios para comprender tu solicitud. {legalReady ? 'Esos datos se tratan para responder, preparar presupuestos y, si se acepta el encargo, gestionar su ejecución. La base jurídica es la aplicación de medidas precontractuales solicitadas por ti y la ejecución del contrato, cuando proceda;' : 'Se prevé tratar esos datos para responder, preparar presupuestos y, si se acepta el encargo, gestionar su ejecución. La base jurídica prevista es la aplicación de medidas precontractuales solicitadas por ti y la ejecución del contrato, cuando proceda;'} las obligaciones fiscales y legales que correspondan tendrán su propia base.</p>
-        <p>El alojamiento puede generar registros técnicos para entregar el sitio y proteger su funcionamiento. No se han incorporado formularios web, cuentas de usuario, pagos en línea ni etiquetas propias de analítica o publicidad. Envía únicamente datos necesarios; evita imágenes de terceras personas o documentos personales que no se necesiten para el trabajo.</p>
-        <h2>3. Conservación y destinatarios</h2>
-        <p>{legal.retention || 'Pendiente de concretar los plazos de conservación de consultas, presupuestos, facturación y registros del alojamiento con el titular.'}</p>
-        <p>{legal.recipients || 'Pendiente de confirmar los proveedores, encargados y destinatarios efectivos.'}</p>
-        <p>Alojamiento: {legal.hosting || 'La web de pruebas se aloja en GitHub Pages; el alojamiento definitivo está por confirmar.'}</p>
-        <h2>4. Servicios externos y transferencias</h2>
-        <p>WhatsApp e Instagram se abren mediante enlaces externos. Las fotografías ilustrativas de portada se solicitan a Pexels, que puede recibir datos técnicos como la dirección IP. {legal.transfers || 'Las condiciones, ubicaciones de tratamiento y garantías de posibles transferencias internacionales deben verificarse antes del lanzamiento.'}</p>
+        <h2>1. Contacto y finalidad</h2>
+        <p>En {publicName}, las consultas se realizan por teléfono o WhatsApp. Los datos que facilites al solicitar información, fotografías de un trabajo o un presupuesto se utilizan para atender tu solicitud y, cuando corresponda, gestionar el encargo.</p>
+        <h2>2. Datos y conservación</h2>
+        <p>Facilita únicamente la información necesaria para valorar el trabajo. Las consultas y los presupuestos pueden requerir medidas, fotografías y datos de contacto. La conservación debe limitarse a lo necesario para gestionar el encargo y atender las obligaciones que correspondan.</p>
+        <p>La web no incorpora formularios, cuentas de usuario, pagos en línea ni etiquetas propias de analítica o publicidad. El alojamiento puede generar registros técnicos de funcionamiento.</p>
+        <h2>3. Servicios externos</h2>
+        <p>WhatsApp e Instagram se abren mediante enlaces externos. Las fotografías ilustrativas de portada se solicitan a Pexels, que puede recibir datos técnicos de conexión. Estos servicios cuentan con sus propias políticas de privacidad.</p>
         <p>Consulta las políticas de <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">WhatsApp</a>, <a href="https://privacycenter.instagram.com/policy/" target="_blank" rel="noopener noreferrer">Meta</a> y <a href="https://www.pexels.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Pexels</a>.</p>
-        <h2>5. Tus derechos</h2>
-        <p>Puedes solicitar acceso, rectificación, supresión, limitación, oposición y portabilidad cuando corresponda, así como retirar el consentimiento en los tratamientos que se basen en él. También puedes presentar una reclamación ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos</a>. {legal.contactEmail ? 'Dirige las solicitudes a '+legal.contactEmail+'.' : 'El canal definitivo para el ejercicio de derechos está pendiente de confirmación; mientras tanto puedes consultar al teléfono indicado.'}</p>
-        <h2>6. Otra información relevante</h2>
-        <p>{legal.additionalProcessing || 'Pendiente de confirmar el tratamiento comercial efectivo, posibles comunicaciones comerciales, delegado de protección de datos si procede y cualquier otro tratamiento no reflejado en la web.'}</p>
-        <p>Marco de referencia: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/spa" target="_blank" rel="noopener noreferrer">Reglamento General de Protección de Datos</a> y <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673" target="_blank" rel="noopener noreferrer">Ley Orgánica 3/2018</a>.</p>
+        <h2>4. Derechos de privacidad</h2>
+        <p>Para consultar el tratamiento de tus datos o solicitar el ejercicio de tus derechos de acceso, rectificación, supresión, limitación, oposición o portabilidad, cuando correspondan, contacta con el taller en el teléfono indicado. También puedes acudir a la <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos</a>.</p>
       </> : <>
         <h2>1. Qué son las cookies</h2>
-        <p>Las cookies y otras tecnologías de almacenamiento permiten guardar o recuperar información del dispositivo. Algunas son necesarias para prestar un servicio y otras pueden utilizarse para medición, personalización o publicidad.</p>
-        <h2>2. Configuración de la web actual</h2>
-        <p>La web estática no incorpora etiquetas propias de medición ni publicidad, ni guarda preferencias en cookies o almacenamiento local mediante sus scripts actuales. Las fuentes tipográficas se sirven desde la propia web. Esta descripción del código no sustituye una inspección del navegador y del alojamiento definitivo.</p>
-        <h2>3. Proveedores externos</h2>
-        <dl><dt>Alojamiento</dt><dd>{legal.hosting || 'La vista previa se sirve desde GitHub Pages. El proveedor definitivo y sus registros técnicos están pendientes de confirmar.'}</dd><dt>Pexels</dt><dd>Las imágenes ilustrativas de portada se solicitan a un servidor externo; pueden comunicar datos de conexión. Debe comprobarse si el proveedor utiliza almacenamiento no exento.</dd><dt>Instagram y WhatsApp</dt><dd>Se ofrecen como enlaces externos, sin iframes activos ni conexión automática de Instagram. Al abrirlos, la plataforma aplica sus propias políticas.</dd></dl>
-        <p>{legal.cookieInventory || 'Inventario de cookies, finalidades, proveedores y duraciones: pendiente de verificar sobre el dominio definitivo. No se presupone que todos los recursos externos estén exentos de consentimiento.'}</p>
-        <h2>4. Preferencias y consentimiento</h2>
-        <p>En esta versión no se ofrece un panel general de consentimiento porque no se han habilitado tecnologías opcionales propias. Si la comprobación detecta cookies no necesarias, deberán mantenerse bloqueadas hasta contar con una elección informada, con opciones de aceptar, rechazar y retirar el consentimiento. Puedes revisar o eliminar el almacenamiento de los sitios visitados en los ajustes de tu navegador.</p>
-        <p>Más información: <a href="https://www.aepd.es/preguntas-frecuentes/17-internet-y-redes-sociales/FAQ-1707-importancia-de-las-cookies-en-la-proteccion-de-datos" target="_blank" rel="noopener noreferrer">AEPD: cookies y protección de datos</a>.</p>
+        <p>Las cookies y otras tecnologías de almacenamiento permiten guardar o recuperar información del dispositivo. Pueden tener finalidades técnicas, de medición, personalización o publicidad.</p>
+        <h2>2. Funcionamiento de esta web</h2>
+        <p>Los scripts propios de esta web no incorporan etiquetas de analítica o publicidad ni guardan preferencias en cookies o almacenamiento local. Las fuentes tipográficas se sirven desde la propia web.</p>
+        <h2>3. Recursos y enlaces externos</h2>
+        <p>Las fotografías ilustrativas de portada se cargan desde Pexels. WhatsApp e Instagram se ofrecen mediante enlaces externos, sin publicaciones de Instagram incrustadas. Estos proveedores pueden utilizar tecnologías propias conforme a sus políticas.</p>
+        <h2>4. Preferencias del navegador</h2>
+        <p>Puedes consultar y gestionar las cookies y el almacenamiento de los sitios visitados desde la configuración de tu navegador. Para más información sobre esta web, contacta con {publicName} en el teléfono indicado.</p>
+        <p>Consulta la información sobre cookies de la <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos</a>.</p>
       </>}
       <nav class="related" aria-label="Más información legal"><a href={home+'aviso-legal/'}>Aviso legal</a><a href={home+'politica-de-privacidad/'}>Privacidad</a><a href={home+'politica-de-cookies/'}>Cookies</a><a href={home+'contacto/'}>Contacto</a></nav>
     </article>

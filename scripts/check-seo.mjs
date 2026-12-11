@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { seoPages } from '../src/data/seo.mjs';
 import { productionOrigin, productionUrl, isIndexableRoute } from '../src/data/site.mjs';
-import { legalReady } from '../src/data/legal.mjs';
+import { legalReady, legalRoutes, publicName, publicPhone } from '../src/data/legal.mjs';
 
 const routes = Object.keys(seoPages);
 const keys = ['focus','title','description'];
@@ -80,6 +80,11 @@ async function inspectBuild(browser, root, production){
       assert.ok(record.schemas.length,'Missing JSON-LD '+route);
       for(const schema of record.schemas)assert.equal(JSON.parse(schema)['@context'],'https://schema.org','JSON-LD '+route);
       assert.ok(record.body.length>0,'Missing main content '+route);
+      if(legalRoutes.includes(route)){
+        assert.ok(record.body.includes(publicName),'Legal commercial name '+route);
+        assert.ok(record.body.includes(publicPhone),'Legal contact phone '+route);
+        assert.doesNotMatch(record.body,/\bNIF\b|\bCIF\b|razón social|domicilio profesional|pendiente de confirmación|documento provisional|identidad fiscal/i,'Unwanted fiscal fields or draft placeholders '+route);
+      }
       records.set(route,record);
     }
     assert.equal(new Set([...records.values()].map(record=>record.body)).size,routes.length,'Identical main content');

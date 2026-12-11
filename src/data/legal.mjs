@@ -1,21 +1,10 @@
-// Información pública del titular: completar únicamente con datos confirmados.
-// Los borradores de preview no constituyen una revisión jurídica final.
-export const legal = {
-  reviewed: false,
-  legalName: '',
-  taxId: '',
-  businessAddress: '',
-  contactEmail: '',
-  registration: '', // datos registrales o «No procede», según forma jurídica
-  authorization: '', // autorizaciones/colegiación si corresponde o «No procede»
-  hosting: '',
-  retention: '',
-  recipients: '',
-  transfers: '',
-  additionalProcessing: '', // publicidad, DPD, decisiones automatizadas, etc., según proceda
-  cookieInventory: '', // comprobación del despliegue definitivo y proveedores
-  reviewDate: ''
-};
-export const legalRoutes = ['aviso-legal/','politica-de-privacidad/','politica-de-cookies/'];
-export const legalReady = legal.reviewed === true && Object.entries(legal).every(([key,value])=>key==='reviewed'||(typeof value==='string'&&value.trim().length>0));
+// Datos comerciales que se muestran en las tres páginas informativas.
+// No almacenar NIF, domicilios particulares ni documentación privada en Git.
+export const publicName = 'Carpintería Metálica Juan Gamero';
 export const publicPhone = '+34 675 731 867';
+export const publicTel = '+34675731867';
+export const legalRoutes = ['aviso-legal/','politica-de-privacidad/','politica-de-cookies/'];
+// La revisión se registra por separado del contenido visible.
+// No marcar como revisado sin aprobación efectiva de los textos definitivos.
+export const legal = { reviewed: false, reviewDate: '' };
+export const legalReady = legal.reviewed === true && /^\d{4}-\d{2}-\d{2}$/.test(legal.reviewDate);
