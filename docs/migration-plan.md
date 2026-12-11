@@ -2,7 +2,7 @@
 
 ## Estado verificado
 - URL prevista: https://metalicasgamero.es/ (sin www).
-- Consulta pública de portada, robots.txt, sitemap.xml, www y registros DNS mediante el servicio disponible: sin respuesta verificable. Búsqueda site:metalicasgamero.es: sin resultados devueltos. No demuestra que el dominio no exista, esté libre o no tenga páginas indexadas.
+- Nueva consulta pública del 11/12/2026 a https://metalicasgamero.es/, /robots.txt, /sitemap.xml y https://www.metalicasgamero.es/: el servicio de consulta no pudo acceder. Búsqueda de la denominación exacta del dominio: sin resultados devueltos. No demuestra que el dominio no exista, esté libre, carezca de DNS o no tenga páginas indexadas. DNS, registrador y alojamiento no verificados.
 - Hosting, registrador, DNS, propiedad Search Console y existencia de sitio anterior: pendientes de confirmación.
 - Inventario de destino: 37 páginas, 34 comerciales indexables en producción y 3 legales noindex; 404 fuera del sitemap.
 - No se han aplicado redirecciones ni modificado DNS. La vista previa permanece noindex.

@@ -22,19 +22,21 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Segunda auditoría Lighthouse 48772621711: 14/14 válidas; CLS 0 y accesibilidad 100 en todas; seis interiores 100 en ambos perfiles. CI y revisión visual también superadas.
 - [x] Tercera auditoría 48774685223: portada móvil 82 (LCP 2989 ms, TBT 502 ms), advertencia de CPU lenta; escritorio 100.
 - [x] Reducir prioridad de 8 fotos secundarias, retirar filtro de imagen a pantalla completa solo en móvil y diferir cálculo del pie hasta visibilidad; preparar 3 repeticiones de portada por perfil.
-- [ ] Verificar nueva auditoría de 18 mediciones, medianas de portada, capturas y CI; seguir optimizando con fotos locales definitivas.
+- [x] Cuarta auditoría 48776717087: 18/18 válidas; portada móvil 95 en los tres intentos y escritorio 100; mediana LCP móvil 2911 ms, TBT 0, CLS 0. Visual 48776717208: 114/114, 0 incidencias automáticas; CI 48776717103 superada.
 - [ ] Repetir Lighthouse/PageSpeed con fotos definitivas y dominio real.
 
 ## Legal y datos del cliente
 - [x] Tres borradores legales, enlaces en footer y aviso de privacidad.
 - [x] Bloqueo de compilación publicable hasta revisión legal.
-- [ ] Confirmar nombre fiscal, NIF, domicilio, correo y restantes campos de src/data/legal.mjs.
+- [x] Consolidar solicitud de datos del titular, originales, alojamiento y permisos en docs/client-handoff.md; mostrar el alojamiento confirmado en las plantillas legales.
+- [ ] Confirmar nombre fiscal, NIF, domicilio, correo y restantes campos de src/data/legal.mjs por canal privado.
 - [ ] Confirmar teléfono y WhatsApp con el cliente y probar ambos canales.
 - [ ] Inventario real de cookies/proveedores, transferencias, conservación, derechos; revisar con titular/asesoría.
 
 ## Dominio, migración y lanzamiento
 - [x] Inventario de 37 URLs destino y plan de migración.
 - [x] Validador/generador 301 sin activar reglas.
+- [x] Preparar orden de lanzamiento, criterios de aceptación y reversión en docs/release-runbook.md; consulta pública del dominio sin respuesta verificable.
 - [ ] Confirmar dominio, proveedor y control DNS, y si existe sitio histórico.
 - [ ] Verificar inventario histórico y redirecciones cuando procedan.
 - [ ] Copia de seguridad, DNS y HTTPS; preservar correo.

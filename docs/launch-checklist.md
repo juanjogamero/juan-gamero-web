@@ -42,4 +42,4 @@ La CI permite una compilación de auditoría exclusivamente en un directorio tem
 
 ## Seguimiento de tareas
 
-La [checklist general del proyecto](project-status.md) separa las tareas implementadas de las verificaciones pendientes. El enlace de salto al contenido se ha corregido tras el fallo de calidad de la ejecución 48763635554; la nueva CI debe verificarlo.
+La [checklist general del proyecto](project-status.md) separa las tareas implementadas de las verificaciones pendientes. Las pruebas de accesibilidad y responsive ya se han superado en CI 48776717103. La recepción de datos, fotos y permisos está reunida en [documento de entrega al cliente](client-handoff.md). El [procedimiento de lanzamiento](release-runbook.md) define controles y reversión. No dar por aprobado ningún dato que no haya confirmado el titular.

@@ -106,3 +106,7 @@ Flujo independiente `.github/workflows/lighthouse-review.yml`: 14 mediciones de 
 ## Seguimiento SEO y solicitudes
 
 [Protocolo de medición](docs/seo-monitoring.md). `node scripts/seo-monitor.mjs --init` prepara datos vacíos en `private-seo/`; `--report` compara periodos de 28 días y genera informes locales. La CI solo ejecuta `--self-test` con ejemplos sintéticos. No se añaden rastreadores, no se conecta ninguna cuenta y no se publican datos reales.
+
+## Entrega y lanzamiento
+
+[Información pendiente del cliente](docs/client-handoff.md) y [procedimiento de lanzamiento y reversión](docs/release-runbook.md). Cuarta auditoría: portada móvil 95 y escritorio 100, tres intentos por perfil; 18/18 mediciones válidas. No publicar hasta contar con originales, datos, revisión y autorización. No guardar datos privados ni credenciales en Git.
