@@ -9,6 +9,8 @@ import { seoPages } from '../src/data/seo.mjs';
 const base=testBase;
 const origin=new URL(base).origin;
 const kb=bytes=>Math.round(bytes/1024*10)/10;
+const projectCount=(readFileSync('src/data/projects.ts','utf8').match(/"code":/g)||[]).length;
+assert.ok(projectCount>=8,'Gallery projects missing');
 export async function checkPerformance(browser){
   const dist='dist';
   const walk=root=>readdirSync(root,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(join(root,entry.name)):[join(root,entry.name)]);
@@ -59,7 +61,7 @@ export async function checkPerformance(browser){
         },origin);
         assert.ok(metrics.scriptStyleBytes<=350*1024,'CSS/JS budget '+route);
         assert.ok(metrics.fontBytes>0&&metrics.fontBytes<=100*1024,'Font budget '+route);
-        const maxLocalBytes=route==='galeria/'?1100*1024:500*1024; // Gallery includes eight genuine WebP thumbnails.
+        const maxLocalBytes=route==='galeria/'?1100*1024:500*1024; // Gallery includes local genuine WebP thumbnails.
         assert.ok(metrics.localBytes<=maxLocalBytes,'Local transfer budget '+route+' ('+Math.round(metrics.localBytes/1024)+' KiB)');
         if(route===''){
           const hero=page.locator('.hero-photo img');
@@ -77,9 +79,9 @@ export async function checkPerformance(browser){
           assert.equal(await page.locator('.project-media iframe').count(),0);
           assert.equal(await page.locator('[data-load-embed]').count(),0);
           const links=await page.locator('.project-cover').evaluateAll(nodes=>nodes.map(node=>({href:node.getAttribute('href'),target:node.getAttribute('target')})));
-          assert.equal(links.length,8);
+          assert.equal(links.length,projectCount);
           assert.ok(links.every(link=>/^https:\/\/www\.instagram\.com\/p\//.test(link.href)&&link.target==='_blank'));
-          assert.equal(await page.locator('.project-media img').count(),8);
+          assert.equal(await page.locator('.project-media img').count(),projectCount);
           const photoPaths=await page.locator('.project-media img').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('src')));
           assert.ok(photoPaths.every(path=>path?.includes('/images/trabajos/')),'Gallery images must be local');
           assert.equal(instagramRequests,0,'No Instagram requests without leaving site');

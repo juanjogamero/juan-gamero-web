@@ -94,3 +94,5 @@ Ver también [checklist de lanzamiento](launch-checklist.md) y [plan de migraci�
 
 - [x] Importación de cuatro miniaturas adicionales completada en GitHub Actions (50252603302); las doce imágenes están presentes en `public/images/trabajos/`.
 - [ ] Verificar el despliegue posterior a la importación: el build inicial arrancó antes de recibir las fotos y falló; se solicita nueva ejecución sobre el commit que ya contiene las doce imágenes.
+
+- [x] Reparar la prueba de rendimiento que esperaba 8 tarjetas fijas: ahora comprueba el total real del catálogo de forma automática, sin bloquear futuras ampliaciones. Despliegue pendiente de nueva CI.
