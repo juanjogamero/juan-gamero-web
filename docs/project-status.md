@@ -91,3 +91,6 @@ Ver también [checklist de lanzamiento](launch-checklist.md) y [plan de migraci�
 - [x] Preparar descarga de las cuatro nuevas miniaturas y añadir sus fichas al catálogo, pendientes de validar importación y despliegue.
 - [ ] Completar las publicaciones restantes: Instagram informa de 43 publicaciones en el perfil, pero la vista pública accesible devuelve solo las primeras 12; no afirmar que están todas sin inventario completo.
 - [ ] Activar indexación y Search Console después de la revisión de lanzamiento.
+
+- [x] Importación de cuatro miniaturas adicionales completada en GitHub Actions (50252603302); las doce imágenes están presentes en `public/images/trabajos/`.
+- [ ] Verificar el despliegue posterior a la importación: el build inicial arrancó antes de recibir las fotos y falló; se solicita nueva ejecución sobre el commit que ya contiene las doce imágenes.
