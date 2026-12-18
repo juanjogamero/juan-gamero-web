@@ -19,7 +19,8 @@ Se actualiza tras cada fase. [x] solo cuando el trabajo descrito se ha realizado
 - [x] Inventario de 9 posiciones de portada y 8 proyectos de galería; instrucciones para recoger originales autorizados.
 - [x] Descargar ocho fotografías originales de publicaciones públicas del Instagram del taller y guardarlas optimizadas en WebP, sin generación de IA ni supresión de marcas del negocio.
 - [x] Sustituir ocho imágenes de stock de los bloques Nuestro oficio y Trabajos de hierro por fotografías reales; mostrar fotos reales en ocho tarjetas de galería.
-- [ ] Validar CI y despliegue de la galería real; las fotos originales adicionales y selección final podrán añadirse más adelante.
+- [x] Validación de fotos reales: 114/114 capturas, 0 incidencias (50250406077); CI y despliegue en GitHub Pages superados (50250593059). Comprobación externa: las ocho miniaturas locales aparecen en https://metalicagamero.es/galeria/.
+- [ ] Selección posterior de nuevas fotos por el titular. La fotografía principal Hero de portada sigue siendo ilustrativa y está identificada.
 - [x] Preparar auditoría Lighthouse de 7 rutas en móvil y escritorio (14 mediciones previstas).
 - [x] Primera auditoría Lighthouse: 14/14 mediciones válidas (48771799389); informe completo revisado.
 - [x] Implementar precarga de Manrope y correcciones de contraste/nombres accesibles señaladas en la auditoría.
