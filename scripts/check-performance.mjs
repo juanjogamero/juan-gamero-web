@@ -59,7 +59,8 @@ export async function checkPerformance(browser){
         },origin);
         assert.ok(metrics.scriptStyleBytes<=350*1024,'CSS/JS budget '+route);
         assert.ok(metrics.fontBytes>0&&metrics.fontBytes<=100*1024,'Font budget '+route);
-        assert.ok(metrics.localBytes<=500*1024,'Local transfer budget '+route);
+        const maxLocalBytes=route==='galeria/'?1100*1024:500*1024; // Gallery includes eight genuine WebP thumbnails.
+        assert.ok(metrics.localBytes<=maxLocalBytes,'Local transfer budget '+route+' ('+Math.round(metrics.localBytes/1024)+' KiB)');
         if(route===''){
           const hero=page.locator('.hero-photo img');
           assert.equal(await hero.getAttribute('fetchpriority'),'high');
