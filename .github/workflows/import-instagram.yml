@@ -1,0 +1,35 @@
+name: Importar fotografías reales de Instagram
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/import-instagram.mjs'
+      - '.github/workflows/import-instagram.yml'
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Instalar procesador de fotografías
+        run: npm install --no-save --package-lock=false sharp
+      - name: Descargar fotos originales de publicaciones verificadas
+        run: node scripts/import-instagram.mjs
+      - name: Guardar fotografías reales y optimizadas en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/trabajos/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "media: incorporar ocho fotografías reales optimizadas del Instagram del taller"
+          git push
