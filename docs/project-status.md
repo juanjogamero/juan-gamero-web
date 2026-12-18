@@ -85,3 +85,9 @@ Ver también [checklist de lanzamiento](launch-checklist.md) y [plan de migraci�
 - [x] Validar corrección del dominio: CI 48789327189, Lighthouse 48789327032 y visual 48789327070 completadas con éxito.
 - [x] Enforce HTTPS activado por el usuario; comprobación externa confirma HTTP y www redirigen a https://metalicagamero.es/. Inicio, servicios, Casariche y contacto accesibles; mantienen noindex, nofollow.
 - [ ] Verificar titularidad GitHub mediante TXT si no se ha completado; verificar propiedad de dominio en Google Search Console mediante TXT propio de Google.
+
+## Ampliación de galería (18/12/2026)
+- [x] Localizar otras cuatro publicaciones públicas de Instagram, distintas de las ocho ya publicadas, y documentar sus enlaces.
+- [x] Preparar descarga de las cuatro nuevas miniaturas y añadir sus fichas al catálogo, pendientes de validar importación y despliegue.
+- [ ] Completar las publicaciones restantes: Instagram informa de 43 publicaciones en el perfil, pero la vista pública accesible devuelve solo las primeras 12; no afirmar que están todas sin inventario completo.
+- [ ] Activar indexación y Search Console después de la revisión de lanzamiento.

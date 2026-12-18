@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 
 // Public, individually verified posts of the workshop; no generative alteration or watermark removal.
-const codes = ['DVTaD5HjL3A','DUycs_VDCgH','DUydCX7jKOe','DUycOa6jPZ_','DUyaZOjjLx_','DUyaKrDDF2Y','DUya1uKjFed','DUybMcLDO3F'];
+const codes = ['DVTaD5HjL3A','DUycs_VDCgH','DUydCX7jKOe','DUycOa6jPZ_','DUyaZOjjLx_','DUyaKrDDF2Y','DUya1uKjFed','DUybMcLDO3F','DUxzJvvjGCM','DUxzEkVjKiS','DUxy-FsjBzq','DUybpXHDD6x'];
 const base = 'public/images/trabajos';
 const ua='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const headers={ 'User-Agent':ua, 'Accept-Language':'es-ES,es;q=0.9,en;q=0.8' };

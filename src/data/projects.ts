@@ -65,6 +65,38 @@ export const projects: Project[] = [
     "service": "tejados",
     "description": "Trabajo de cubierta metálica con acabado de aspecto tradicional.",
     "image": "images/trabajos/DUybMcLDO3F.webp"
+  },
+  {
+    "code": "DUxzJvvjGCM",
+    "title": "Cerramientos a medida",
+    "category": "cerramientos",
+    "service": "cerramientos",
+    "description": "Publicación del taller sobre soluciones de cerramiento personalizadas.",
+    "image": "images/trabajos/DUxzJvvjGCM.webp"
+  },
+  {
+    "code": "DUxzEkVjKiS",
+    "title": "Presentación del taller",
+    "category": "arreglos",
+    "service": "soldadura",
+    "description": "Presentación de Carpintería Metálica Juan Gamero y su trabajo en Casariche.",
+    "image": "images/trabajos/DUxzEkVjKiS.webp"
+  },
+  {
+    "code": "DUxy-FsjBzq",
+    "title": "Detalles del oficio y soldadura",
+    "category": "arreglos",
+    "service": "soldadura",
+    "description": "Publicación sobre el cuidado de las soldaduras y los acabados del hierro.",
+    "image": "images/trabajos/DUxy-FsjBzq.webp"
+  },
+  {
+    "code": "DUybpXHDD6x",
+    "title": "Estructura agrícola de archivo",
+    "category": "cerramientos",
+    "service": "cerramientos",
+    "description": "Fotografía de archivo de una estructura agrícola publicada por el taller. No forma parte de los servicios actuales ofrecidos.",
+    "image": "images/trabajos/DUybpXHDD6x.webp"
   }
 ];
 export const categories = [{id:'todos',label:'Todos'},{id:'rejas',label:'Rejas y forja'},{id:'puertas',label:'Puertas y cancelas'},{id:'barandas',label:'Barandas'},{id:'cubiertas',label:'Tejados y porches'},{id:'cerramientos',label:'Cerramientos'},{id:'arreglos',label:'Arreglos y piezas'}];
