@@ -1,26 +1,26 @@
 ---
-import { imageSrcSet } from '../data/responsive-images';
-const gallery = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'galeria/';
+const home=import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const gallery = home + 'galeria/';
 const instagram = 'https://www.instagram.com/carpinteriametalica.juangamero/';
 const images = {
   roof: {
-    src: 'https://images.pexels.com/photos/10682522/pexels-photo-10682522.jpeg?auto=compress&cs=tinysrgb&w=1050',
-    alt: 'Fotografía ilustrativa de una cubierta con estructura de acero',
+    src: 'images/trabajos/DUybMcLDO3F.webp',
+    alt: 'Cubierta de chapa con acabado en teja realizada por el taller',
     label: 'Tejados y porches'
   },
   grille: {
-    src: 'https://images.pexels.com/photos/19962638/pexels-photo-19962638.jpeg?auto=compress&cs=tinysrgb&w=1050',
-    alt: 'Fotografía ilustrativa de una ventana con reja de hierro forjado',
+    src: 'images/trabajos/DVTaD5HjL3A.webp',
+    alt: 'Reja de seguridad de hierro fabricada por el taller',
     label: 'Rejas y forja'
   },
   railing: {
-    src: 'https://images.pexels.com/photos/10790283/pexels-photo-10790283.jpeg?auto=compress&cs=tinysrgb&w=1050',
-    alt: 'Fotografía ilustrativa de un balcón con baranda de hierro',
-    label: 'Barandas de hierro'
+    src: 'images/trabajos/DUyaKrDDF2Y.webp',
+    alt: 'Cubierta metálica translúcida para patio realizada por el taller',
+    label: 'Cubiertas translúcidas'
   },
   gate: {
-    src: 'https://images.pexels.com/photos/39743614/pexels-photo-39743614.jpeg?auto=compress&cs=tinysrgb&w=1350',
-    alt: 'Fotografía ilustrativa de una vivienda con cancela de hierro',
+    src: 'images/trabajos/DUycs_VDCgH.webp',
+    alt: 'Puerta de servicio metálica fabricada a medida por el taller',
     label: 'Puertas y cancelas'
   }
 };
@@ -34,26 +34,26 @@ const images = {
           <p>Rejas, puertas, barandas, pequeñas cubiertas, porches y trabajos de hierro en Casariche y alrededores.</p>
         </div>
         <a class="portfolio-photo portfolio-roof" href={gallery} aria-label="Ver galería de trabajos de tejados y porches">
-          <img src={images.roof.src} srcset={imageSrcSet(images.roof.src,[320,480,640,760,960,1080,1440])} sizes="(max-width:359px) calc(100vw - 32px), (max-width:740px) 48vw, 34vw" alt={images.roof.alt} width="850" height="1050" loading="lazy" fetchpriority="low" decoding="async"/>
+          <img src={home+images.roof.src} alt={images.roof.alt} width="850" height="1050" loading="lazy" fetchpriority="low" decoding="async"/>
           <span class="photo-label">{images.roof.label}</span>
           <span class="photo-arrow" aria-hidden="true"><span class="arrow-glyph">↗</span></span>
         </a>
       </div>
       <div class="portfolio-col portfolio-col-center">
         <a class="portfolio-photo portfolio-grille" href={gallery} aria-label="Ver galería de trabajos de rejas y forja">
-          <img src={images.grille.src} srcset={imageSrcSet(images.grille.src,[320,480,640,760,960,1080,1440])} sizes="(max-width:359px) calc(100vw - 32px), (max-width:740px) 48vw, 34vw" alt={images.grille.alt} width="850" height="740" loading="lazy" fetchpriority="low" decoding="async"/>
+          <img src={home+images.grille.src} alt={images.grille.alt} width="850" height="740" loading="lazy" fetchpriority="low" decoding="async"/>
           <span class="photo-label">{images.grille.label}</span>
           <span class="photo-arrow" aria-hidden="true"><span class="arrow-glyph">↗</span></span>
         </a>
-        <a class="portfolio-photo portfolio-railing" href={gallery} aria-label="Barandas de hierro, ver galería de trabajos">
-          <img src={images.railing.src} srcset={imageSrcSet(images.railing.src,[320,480,640,760,960,1080,1440])} sizes="(max-width:359px) calc(100vw - 32px), (max-width:740px) 48vw, 34vw" alt={images.railing.alt} width="850" height="640" loading="lazy" fetchpriority="low" decoding="async"/>
+        <a class="portfolio-photo portfolio-railing" href={gallery} aria-label="Cubiertas translúcidas, ver galería de trabajos">
+          <img src={home+images.railing.src} alt={images.railing.alt} width="850" height="640" loading="lazy" fetchpriority="low" decoding="async"/>
           <span class="photo-label">{images.railing.label}</span>
           <span class="photo-arrow" aria-hidden="true"><span class="arrow-glyph">↗</span></span>
         </a>
       </div>
       <div class="portfolio-col portfolio-col-right">
         <a class="portfolio-photo portfolio-gate" href={gallery} aria-label="Ver galería de trabajos de puertas y cancelas">
-          <img src={images.gate.src} srcset={imageSrcSet(images.gate.src,[320,480,640,760,960,1080,1440])} sizes="(max-width:359px) calc(100vw - 32px), (max-width:740px) 48vw, 34vw" alt={images.gate.alt} width="850" height="1140" loading="lazy" fetchpriority="low" decoding="async"/>
+          <img src={home+images.gate.src} alt={images.gate.alt} width="850" height="1140" loading="lazy" fetchpriority="low" decoding="async"/>
           <span class="photo-label">{images.gate.label}</span>
           <span class="photo-arrow" aria-hidden="true"><span class="arrow-glyph">↗</span></span>
         </a>
@@ -63,7 +63,7 @@ const images = {
         </a>
       </div>
     </div>
-    <p class="portfolio-note">Fotos de ejemplo de Pexels; no son trabajos del taller. Consulta sus proyectos reales en Instagram.</p>
+    <p class="portfolio-note">Fotografías de trabajos reales publicados por el taller en Instagram.</p>
   </div>
 </section>
 <style>

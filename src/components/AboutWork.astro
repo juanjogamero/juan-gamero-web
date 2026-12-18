@@ -1,36 +1,33 @@
 ---
-import { imageSrcSet } from '../data/responsive-images';
-/**
- * Fotografías de muestra de Pexels: no representan obras del taller.
- * Sustituir por fotos reales cuando el cliente facilite sus originales.
- */
+const home=import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// Imágenes auténticas del Instagram del taller, optimizadas y alojadas en esta web.
 const workCards = [
   {
     title: 'Tu idea y presupuesto',
     description: '¿Necesitas una puerta, una reja o un trabajo diferente? Cuéntanos qué tienes en mente y lo valoramos.',
-    photo: 'https://images.pexels.com/photos/14355575/pexels-photo-14355575.jpeg?auto=compress&cs=tinysrgb&w=760',
-    alt: 'Cancela de hierro en la entrada de una vivienda, fotografía ilustrativa de banco de imágenes',
+    photo: 'images/trabajos/DUya1uKjFed.webp',
+    alt: 'Porche metálico real para vehículos, publicado por el taller',
     icon: 'chat'
   },
   {
     title: 'Experiencia en hierro',
     description: 'Muchos años de oficio trabajando el hierro, la forja y la soldadura para soluciones que se usan a diario.',
-    photo: 'https://images.pexels.com/photos/19962638/pexels-photo-19962638.jpeg?auto=compress&cs=tinysrgb&w=760',
-    alt: 'Reja decorativa de hierro en una ventana, fotografía ilustrativa de banco de imágenes',
+    photo: 'images/trabajos/DVTaD5HjL3A.webp',
+    alt: 'Reja de seguridad de hierro fabricada por el taller',
     icon: 'shield'
   },
   {
     title: 'Trabajos a medida',
     description: 'Adaptamos puertas, barandas, pequeñas cubiertas y piezas de hierro a las medidas y necesidades de cada espacio.',
-    photo: 'https://images.pexels.com/photos/26872298/pexels-photo-26872298.jpeg?auto=compress&cs=tinysrgb&w=760',
-    alt: 'Estructura metálica de un tejado, fotografía ilustrativa de banco de imágenes',
+    photo: 'images/trabajos/DUycs_VDCgH.webp',
+    alt: 'Puerta metálica de servicio fabricada a medida por el taller',
     icon: 'check'
   },
   {
     title: 'Soldadura y arreglos',
     description: 'Además de fabricar, realizamos reparaciones y encargos de hierro para viviendas, fincas y naves.',
-    photo: 'https://images.pexels.com/photos/15016479/pexels-photo-15016479.jpeg?auto=compress&cs=tinysrgb&w=760',
-    alt: 'Profesional soldando una pieza metálica, fotografía ilustrativa de banco de imágenes',
+    photo: 'images/trabajos/DUyaZOjjLx_.webp',
+    alt: 'Puerta de malla metálica para instalaciones ganaderas, trabajo del taller',
     icon: 'tool'
   }
 ];
@@ -53,9 +50,7 @@ const workCards = [
         <article class="work-card">
           <img
             class="work-photo"
-            src={card.photo}
-            srcset={imageSrcSet(card.photo,[320,480,640,760,960,1080])}
-            sizes="(max-width:530px) calc(100vw - 36px), (max-width:959px) 48vw, 27vw"
+            src={home+card.photo}
             alt={card.alt}
             loading="lazy"
             fetchpriority="low"
@@ -97,7 +92,7 @@ const workCards = [
         </article>
       ))}
     </div>
-    <p class="photo-caption">Imágenes ilustrativas de banco de fotografías. No muestran trabajos realizados por el taller.</p>
+    <p class="photo-caption">Fotografías de trabajos reales de Carpintería Metálica Juan Gamero, publicados en Instagram.</p>
   </div>
 </section>
 

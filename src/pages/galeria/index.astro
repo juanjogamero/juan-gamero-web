@@ -27,13 +27,15 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
       <div class="filters" aria-label="Filtrar por tipo de trabajo">
         {categories.map(c=><button type="button" class:list={['filter',{'active':c.id==='todos'}]} data-filter={c.id} aria-pressed={c.id==='todos'?'true':'false'}>{c.label}</button>)}
       </div>
-      <p class="source-note">Selección de publicaciones del Instagram del taller. Abre cada publicación en Instagram para ver las fotos originales. La galería no carga contenido incrustado ni se conecta a Instagram automáticamente. <a href={home+'politica-de-cookies/'}>Información sobre servicios externos</a>.</p>
+      <p class="source-note">Selección de publicaciones del Instagram del taller. Abre cada publicación en Instagram para ver las fotos originales. Las fotos se sirven desde nuestra web: Instagram solo se abre cuando pulsas un enlace. <a href={home+'politica-de-cookies/'}>Información sobre servicios externos</a>.</p>
       <div class="gallery-grid" data-gallery-grid>
         {projects.map((p,i)=>(
           <article class="project-card" id={p.code} data-project data-category={p.category}>
-            <div class="project-media" data-embed-media={!p.image ? "" : undefined}>
-              {p.image ? <img src={home+p.image} alt={p.title} loading="lazy" decoding="async"/> :
-              <div class="embed-preview"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="9"/><circle cx="24" cy="24" r="8"/><circle cx="34" cy="14" r="1.5" fill="currentColor"/></svg><p>Publicación original de Instagram</p><a class="pill embed-load" href={postUrl(p.code)} target="_blank" rel="noopener noreferrer" aria-label={'Ver en Instagram: '+p.title}>Ver en Instagram <span aria-hidden="true">↗</span></a><small>Se abre un servicio externo en otra pestaña. Consulta la política de cookies y privacidad.</small></div>}
+            <div class="project-media">
+              <a class="project-cover" href={postUrl(p.code)} target="_blank" rel="noopener noreferrer" aria-label={'Ver en Instagram: '+p.title}>
+                <img src={home+p.image} alt={p.title+', fotografía real del taller'} loading="lazy" decoding="async" width="880" height="1000" />
+                <span class="cover-label">Ver publicación en Instagram <span aria-hidden="true">↗</span></span>
+              </a>
             </div>
             <div class="project-info">
               <p class="project-tag">{label(p.category)}</p>
@@ -55,7 +57,7 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
   <FooterInteractive />
 </BaseLayout>
 <script>
-  // Las publicaciones se abren mediante enlaces externos; no se crean iframes.
+  // Las fotos son locales; Instagram solo se abre al hacer clic.
   const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
   const cards = [...document.querySelectorAll<HTMLElement>('[data-project]')];
   const counter = document.querySelector<HTMLElement>('[data-result-count]');
@@ -109,6 +111,9 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Gal
   .project-media{background:#edf0ec;position:relative;min-width:0;aspect-ratio:1 / 1.18;overflow:hidden}
   .project-media :global(iframe),.project-media img{width:100%;height:100%;border:0;display:block}
   .project-media img{object-fit:cover}
+  .project-cover{display:block;position:relative;width:100%;height:100%;color:#fff;text-decoration:none}
+  .project-cover::after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(8,18,11,.72));pointer-events:none}
+  .cover-label{position:absolute;z-index:1;bottom:15px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:13px;font-weight:750;color:#fff;text-shadow:0 1px 5px #0009}
   .embed-preview{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:20px;color:#52675a;background:radial-gradient(ellipse at 50% 30%,#f8faf7,#e3eae3)}
   .embed-preview p{font-size:15px;font-weight:650;margin:0;color:#26332b}
   .embed-preview small{font-size:12px;line-height:1.5;max-width:240px}

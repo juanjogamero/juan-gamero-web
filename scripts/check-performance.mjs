@@ -65,7 +65,9 @@ export async function checkPerformance(browser){
           assert.equal(await hero.getAttribute('fetchpriority'),'high');
           assert.equal(await hero.getAttribute('loading'),'eager');
           assert.ok((await hero.getAttribute('srcset')).includes('480w'),'Missing responsive hero');
-          assert.equal(await page.locator('.work-photo[loading="lazy"][srcset][fetchpriority="low"],.portfolio-photo img[loading="lazy"][srcset][fetchpriority="low"]').count(),8);
+          assert.equal(await page.locator('.work-photo[loading="lazy"][fetchpriority="low"],.portfolio-photo img[loading="lazy"][fetchpriority="low"]').count(),8);
+          const photoSrcs=await page.locator('.work-photo,.portfolio-photo img').evaluateAll(imgs=>imgs.map(img=>img.getAttribute('src')));
+          assert.ok(photoSrcs.every(src=>src?.includes('/images/trabajos/')&&!src.includes('pexels.com')),'Home must use genuine local work photos');
           if(width===390)assert.equal(await hero.evaluate(el=>getComputedStyle(el).filter),'none','Avoid full-screen mobile image filter');
           else assert.notEqual(await hero.evaluate(el=>getComputedStyle(el).filter),'none','Preserve desktop image treatment');
         }
@@ -73,9 +75,12 @@ export async function checkPerformance(browser){
           assert.equal(instagramRequests,0,'Instagram connected before consent');
           assert.equal(await page.locator('.project-media iframe').count(),0);
           assert.equal(await page.locator('[data-load-embed]').count(),0);
-          const links=await page.locator('.embed-load').evaluateAll(nodes=>nodes.map(node=>({href:node.getAttribute('href'),target:node.getAttribute('target')})));
+          const links=await page.locator('.project-cover').evaluateAll(nodes=>nodes.map(node=>({href:node.getAttribute('href'),target:node.getAttribute('target')})));
           assert.equal(links.length,8);
           assert.ok(links.every(link=>/^https:\/\/www\.instagram\.com\/p\//.test(link.href)&&link.target==='_blank'));
+          assert.equal(await page.locator('.project-media img').count(),8);
+          const photoPaths=await page.locator('.project-media img').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('src')));
+          assert.ok(photoPaths.every(path=>path?.includes('/images/trabajos/')),'Gallery images must be local');
           assert.equal(instagramRequests,0,'No Instagram requests without leaving site');
           assert.ok(await page.locator('.original-link').first().getAttribute('href'));
         }
